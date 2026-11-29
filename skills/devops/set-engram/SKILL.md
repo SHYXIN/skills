@@ -85,7 +85,7 @@ engram delete <obs_id>                         # 软删；--hard 才真删
 
 ## Step 4.5：幂等写入全局纪律（AGENTS.md，各 agent 通用）
 
-`AGENTS.md` 是跨 agent 的全局指令约定（codex / opencode / DSH 等都读，每会话整份注入）——没有它，agent 不知道 engram 存在，每次都要手动 set。按三分支幂等处理：
+`~/.agents/AGENTS.md` 被 codex / opencode / DSH 等每会话整份注入。按三分支幂等处理：
 
 1. 文件**不存在** → 创建并写入下方纪律块全文
 2. 文件存在但**没有**「## 记忆：engram 已装机」标题 → 把纪律块**追加到文件末尾**（保留既有内容）
@@ -101,10 +101,10 @@ Agent 若另有专属全局文件（如 Claude Code 的 `~/.claude/CLAUDE.md`）
 # 全局纪律
 
 ## 记忆：engram 已装机，先用再动手
-- 本机装有 engram（持久记忆，~/.engram/engram.db）。查：`engram search "<标题关键词>" --all`；存：`engram save "标题" "内容" --type project|reference|feedback --project <库> --scope global`
+- 本机装有 engram（持久记忆，~/.engram/engram.db）。查：`engram search "<标题关键词>" --all`；存：`engram save "标题" "内容" --type project|reference|feedback --project <库> --scope project|global`
 - **何时 search**：涉及本机环境事实（代理/端口/环境变量/已装工具）、历史决策、疑似重复踩坑、或想知道「以前怎么弄的」——先搜再动手
 - **何时 save**：产出持久结论、踩坑教训、用户定过的纪律——主动存；不存对话流水
-- **分库**：机器级事实 → `--project machine`；在某个 git 仓库里干活 → 用仓库短名（如 `dsh-TUI`）；拿不准就 `search --all` 兜底
+- **分库**：机器级事实 → `--project machine`；在某个 git 仓库里干活 → 用仓库短名（如 `dsh-TUI`）；跨项目结论才加 `--scope global`；拿不准就 `search --all` 兜底
 - 装机/升级/接入新 agent：走 `/set-engram` skill；日常用法（save 质量/查重/合并）走 `/engram-usage` skill
 ```
 

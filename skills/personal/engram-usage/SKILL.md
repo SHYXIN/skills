@@ -1,6 +1,6 @@
 ---
 name: engram-usage
-description: engram 记忆库日常使用手册。当要往 engram 存结论/决策/踩坑、判断一条信息值不值得存成记忆、或需要查重/合并/时间线等高级操作时使用。装机/升级/接入走 /set-engram；分库与触发纪律见 ~/.agents/AGENTS.md（缺失则先跑 /set-engram 写入）。
+description: engram 记忆库日常使用手册。当要往 engram 存结论/决策/踩坑、判断一条信息值不值得存成记忆、或需要查重/合并/时间线等高级操作时使用。装机/升级/接入走 /set-engram；分库与触发纪律见 ~/.agents/AGENTS.md（缺失则提示用户先跑 /set-engram 写入）。
 ---
 
 # engram 日常使用
@@ -32,5 +32,5 @@ engram tui                                   # 人肉翻库（search 搜不到�
 
 search 偏关键词：查询词用**记忆标题里出现过的词**，命中率最高；口语描述搜不到不算库坏了。
 
-本手册的分库与触发纪律由 `/set-engram` 装机时幂等写入 `~/.agents/AGENTS.md`；文件里没有这段（新机只装了 skill 还没装机）→ 先跑 `/set-engram` 补上。
+本手册的分库与触发纪律由 `/set-engram` 装机时幂等写入 `~/.agents/AGENTS.md`；文件里没有这段（新机只装了 skill 还没装机）→ 提示用户先跑 `/set-engram` 补上。
 
