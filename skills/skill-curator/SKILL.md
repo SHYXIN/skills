@@ -145,8 +145,9 @@ commit 完成后，**先本地安装试用，满意再 push**。`cn-skills add` 
 
 ```bash
 # 仓库根 = 含 skills/ 目录的那层（本仓库即仓库根目录）
-# 新增/修改 N 个技能时，--skill 逐个列出
-cn-skills add <仓库根路径> --skill <skill-a> --skill <skill-b> --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+# 新增/修改 N 个技能时：每技能一条 add 命令（重复 --skill 后者覆盖前者，见坑 5）
+cn-skills add <仓库根路径> --skill <skill-a> --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add <仓库根路径> --skill <skill-b> --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
 ```
 
 要点：
@@ -154,7 +155,8 @@ cn-skills add <仓库根路径> --skill <skill-a> --skill <skill-b> --copy --yes
 - **`--copy` 是快照语义的硬要求**：cn-skills 默认 installMode 是 symlink；本地路径装快照副本
   必须带 `--copy`（各 agent 目录写独立文件、不依赖软链）。装的是快照副本，之后再改仓库文件
   **不会自动反映**——每轮迭代后都要重跑一次上面的 add 命令刷新
-- 只装改动的技能（`--skill`），别全量重装一遍
+- 只装改动的技能（`--skill`），别全量重装一遍。注意：重复 `--skill` **后者覆盖前者**（见坑 5）——
+  多技能逐条单跑，每条补齐 `--copy --yes --agent`
 - **非交互参数是硬要求**：`--yes` + 显式 `--agent`（逗号分隔列表，需 `cn-skills-cli >= 0.1.16`），
   缺了会弹交互选择，在 agent 代跑（非 TTY）下什么都装不上。上面模板命令已带齐是安全的；
   若因故临时拼命令（如指定 `--skill` 单装），**必须同样补上这两个参数**
@@ -189,6 +191,12 @@ plugin.json 是 JSON，手滑少个逗号 / 引号就废。**始终用 jq 改**�
 ### 坑 4 —— commit msg 自动生成的偏差
 
 commit msg 类型判断（feat / chore / sync）靠 diff 推断，如果同一轮混了增删改，用 `chore: sync registry` 兜底。用户读过 `git log` 可以后改。
+
+### 坑 5 —— 多技能安装重复 `--skill` 后者覆盖前者
+
+一条命令传两次 `--skill`（`--skill a --skill b`）只装最后一个，前者**静默丢弃**（cn-skills-cli
+v0.1.22 实测：2026-11-30 装双技能只上了 1 个）。多技能**逐条单跑**，每条都带齐
+`--copy --yes --agent`；或先单技能试装确认当前版本支持逗号列表（`--skill a,b`）再合并。
 
 ---
 
