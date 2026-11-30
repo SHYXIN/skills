@@ -69,4 +69,11 @@ echo "📦 安装 Agent-Reach (推荐搭配) -> agents: $AGENTS"
 npx skills@latest add Panniantong/Agent-Reach -y --copy -g -a $AGENTS
 echo "⚠️  Agent-Reach 运行时需要 Python CLI（pip install agent-reach）与各平台凭据配置，装完按其 SKILL.md 指引走 doctor 验证"
 
+# CLI-Anything（HKUDS，68.6k★）：agent-native CLI 市场（cli-hub 包管理器 + 151 个真实软件 CLI，按需发现安装）
+# 本体：pip install cli-hub（本机验证 0.4.1）；meta-skill 让 agent 自主发现/安装 per-app CLI（不整灌 151 件）
+echo "📦 安装 CLI-Anything hub + meta-skill (推荐搭配) -> agents: $AGENTS"
+pip install cli-hub
+npx skills@latest add HKUDS/CLI-Anything -y --copy -g -a $AGENTS --skill cli-hub-meta-skill
+echo "⚠️  装完运行 /setup-cli-hub 做 hub 配置与冒烟验证"
+
 echo "✅ 完成。运行 'npx skills list' 查看已安装技能。"
