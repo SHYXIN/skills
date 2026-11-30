@@ -63,4 +63,10 @@ echo "📦 安装 last30days (推荐搭配) -> agents: $AGENTS"
 npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a $AGENTS
 echo "⚠️  last30days 需要 Python 3.12+ 与环境配置，装完运行 /setup-last30days"
 
+# Agent-Reach（Panniantong）：15 平台互联网访问路由（网页搜索/社媒/GitHub/招聘/金融），多后端（OpenCLI/平台 CLI/API）
+# 运行时本体是 Python CLI：pip install agent-reach（各平台凭据配置装完按其 SKILL.md 指引/doctor 走）
+echo "📦 安装 Agent-Reach (推荐搭配) -> agents: $AGENTS"
+npx skills@latest add Panniantong/Agent-Reach -y --copy -g -a $AGENTS
+echo "⚠️  Agent-Reach 运行时需要 Python CLI（pip install agent-reach）与各平台凭据配置，装完按其 SKILL.md 指引走 doctor 验证"
+
 echo "✅ 完成。运行 'npx skills list' 查看已安装技能。"
