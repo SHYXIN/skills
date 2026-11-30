@@ -87,6 +87,8 @@
     "./skills/productivity/dsh-plugin-brief",
     "./skills/productivity/lean-describe-wx",
     "./skills/design/webshot",
-    "./skills/devops/set-dsh-tui-panels"
+    "./skills/devops/set-dsh-tui-panels",
+    "./skills/personal/engram-usage",
+    "./skills/productivity/pathfinder"
   ]
 }

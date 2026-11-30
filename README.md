@@ -436,6 +436,8 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 - **lean-describe-wx** — 用户描述一个东西但信息不足以开工时（丢截图说「加个类似的功能」「帮我看看这个」、描述含糊就要你干活），立即回一组 lean 引导词让用户一轮填空锁定对象，再组装成可复制给任何 agent 的结构化描述；任何领域通用。用户说「引导词」「帮我把这事说清楚」「/lean-describe-wx」时也触发。
 
+- **pathfinder** — 拒绝许愿的任务找路手册：盘点现有弹药 → 写缺口清单 → 找开源复用 → 造 → 带证据回报。
+
 ### DevOps
 
 - **bot-skill-sync** — 把本地技能同步到 bot 宿主（open-superagent DSH 技能目录）：list 对比两端清单、push 覆盖推送（保护远端 .env 与 DEPLOY-NOTES.md，推送前后 md5 校验）、remove 软删到 /tmp 备份并记台账。宿主地址不内置，环境事实从运行时记忆取。升级/下线/盘点 bot 技能时使用。手动调用（/bot-skill-sync）。
@@ -467,6 +469,8 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 - **agent-memory-sync** — 各 agent 历史记忆 → engram 增量同步器：混合扫描（codebuddy 双层记忆 + claude/codex/DSH/WorkBuddy 探测点 + 兜底特征扫描，清单人肉勾选）、按工作区分库（project 名推断）、内容指纹增量只灌新增变更、首跑 --reconcile 对账已有条目、AGENTS.md 指引段幂等生成、跨项目纪律类 global scope 约定。md 源只读，写入只进 engram。换新机迁移记忆、定期同步、接新记忆源时用。手动调用（/agent-memory-sync）。
 
 - **alias** — 通用短名登记：用户嫌实体全名长（专家/仓库/服务器/任务/项目…）时，agent 批量推荐尽量短的名字（❓+➡️ emoji 格式，单字母/单汉字优先，撞名顺延），确认后登记进全局 ~/.alias-registry.json，之后用户直接打短名，agent 查表解析。任何 agent（codebuddy/claude/codex…）通用。
+
+- **engram-usage** — engram 记忆库日常使用手册：存结论/决策/踩坑前先 search 查重；高级操作（查重/合并/时间线/tui）。装机走 /set-engram。
 
 ### 前端开发
 
@@ -533,6 +537,7 @@ skills/
 │   ├── ssh-key-setup/ # 新机器 SSH 密钥初始化 + 多端登记
 │   ├── sync-workbuddy/ # 技能仓库克隆 → WorkBuddy 技能目录复制同步（含脚本）
 │   ├── branch-management/ # 通用 Git 分支管理操作
+│   ├── pathfinder/   # 拒绝许愿的任务找路手册（盘点→缺口→开源→造→证据回报）
 │   ├── worktree/  # Git worktree 隔离工作：.wt- 目录隔离、全生命周期、归属盘点
 │   ├── set-worktrunk/ # worktrunk CLI 一次性安装配置：winget+PATH+shell 集成+Windows 撞名/CoW 说明
 │   ├── consensus-tech-research/ # 基于共识的技术选型调研
@@ -604,6 +609,7 @@ skills/
 │   ├── wx-flow/        # 个人全任务流程驱动器（grill → 隔离 → 开发 → 验证 → 三档停靠提交）
 │   ├── machine-snap/   # 机器级环境快照（CLI+MCP+PATH → manifest，新机 restore）
 │   ├── agent-memory-sync/ # 各 agent 记忆 → engram 增量同步（扫描→勾选→指纹增量→AGENTS.md 指引）
+│   ├── engram-usage/  # engram 记忆库日常使用手册（查重/合并/时间线）
 │   └── alias/          # 通用短名登记（实体起短名 → 全局登记表，跨 agent 解析）
 └── skill-curator/     # 技能市场策展（plugin.json / README / 磁盘三者一致）
 ```
