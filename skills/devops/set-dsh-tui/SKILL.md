@@ -1,6 +1,6 @@
 ---
 name: set-dsh-tui
-description: "在本机安装 DSH CLI 并配置 TUI 终端界面的完整流程。覆盖：npm 装 dsh（选型警告：用 rc 别用 alpha）、profile 体系认知（web/headless/tui 各自独立）、credentials 凭据服务机制、自定义模型 patch（dts + tokenhub 双网关实测配置，含 baseURL/模型名大小写/多模态声明三坑）、TUI 插件两条安装路径（A：全局启动器 dsh-tui 自动自举；B：plugin-manager 手动装 + 版本豁免）、win32 自带全权限说明。用户手动调用（/set-dsh-tui）。换新机器或帮别人配 DSH 时用。"
+description: "在本机安装 DSH CLI 并配置 TUI 终端界面的完整流程。覆盖：npm 装 dsh（选型警告：用 rc 别用 alpha）、profile 体系认知（web/headless/tui 各自独立）、credentials 凭据服务机制、自定义模型 patch（dts + tokenhub 双网关实测配置，含 baseURL/模型名大小写/多模态声明三坑）、TUI 插件两条安装路径（A：全局启动器 dsh-tui 自动自举；B：plugin-manager 手动装 + 版本豁免）、win32 自带全权限说明；侧栏面板四件套（gh/gitlab/gitee/cnb 收件面板）另见 /set-dsh-tui-panels。用户手动调用（/set-dsh-tui）。换新机器或帮别人配 DSH 时用。"
 disable-model-invocation: true
 ---
 
@@ -251,6 +251,8 @@ dsh --profile tui
 
 headless 顺手验证：`dsh --profile headless "回复OK两个字母即可"`，正常返回即全链路通。
 
+> **下一步**：装侧栏面板四件套（GitHub / GitLab / Gitee / CNB 收件面板）见 [`/set-dsh-tui-panels`](../set-dsh-tui-panels/SKILL.md)——需要各平台 CLI 登录/token 与少量 patch 配置，TUI 跑通之后再做。
+
 ## Step 6：web profile 同款配置
 
 web 的模型配置写进 `~/.dsh/profiles/web/cordis.patch.yml`，结构与 tui 同源，两处差异：
@@ -295,7 +297,7 @@ web 的模型配置写进 `~/.dsh/profiles/web/cordis.patch.yml`，结构与 tui
 | 路径 B `installation rejected: incompatible` | 依赖树里有 0.1.x 旧包 | Step 4 路径 B 的 allow-version 豁免 |
 | import 阶段 `does not provide an export named ...` | 装了锁死 0.1.x 的停更包（API 断裂，豁免救不了） | 认准 `@deepseek-harness-tui/dsh-tui` scope |
 | 路径 A 自举被拦（`installation rejected`） | 自举内部也走 plugin-manager，0.1.x 传递依赖被拒 | 按启动器打印的命令跑 allow-version（对 `dsh-tui` profile），重跑 `dsh-tui` |
-| 路径 A `ADAPTER_UNAVAILABLE`（仅 `dsh-tui run`） | 自动化引擎验证基线不含 0.2.2-alpha/rc.x 新版 | 不影响交互式 TUI；无界面自动化改用 `dsh --profile headless` 或路径 B 的 profile |
+| 路径 A `ADAPTER_UNAVAILABLE`（仅 `dsh-tui run`） | 自动化引擎验证基线不含 0.2.2-alpha/rc.x 新版 | 不影响交互式 TUI；无界面自动化改用 `dsh --profile headless` |
 | Web 面板配好模型但 headless/tui 没用上 | profile 配置隔离，各 profile 的 patch 独立 | 每个 profile 单独写 Step 3 / Step 6 |
 | TUI 启动报 `entry did not activate` | 插件与本机 dsh 版本 API 不匹配 | 查插件 peerDeps 是否覆盖你的 dsh 版本，不覆盖就换包 |
 

@@ -86,6 +86,7 @@
     "./skills/personal/agent-memory-sync",
     "./skills/productivity/dsh-plugin-brief",
     "./skills/productivity/lean-describe-wx",
-    "./skills/design/webshot"
+    "./skills/design/webshot",
+    "./skills/devops/set-dsh-tui-panels"
   ]
 }
