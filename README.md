@@ -448,8 +448,8 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 - **set-lightpanda** — 在一台有 Docker + Nginx 的 Linux 服务器上部署 Lightpanda Browser（Zig 写的 headless 浏览器，专为 AI agent 设计）的 MCP 服务，并接入本机 agent CLI。覆盖：镜像离线搬运（服务器直连 Docker Hub 慢时本地中转）、MCP-only 容器启动、Nginx 反代（硬编码 Host 校验坑：域名必须改写 Host 头）、IP 白名单（MCP 无鉴权时的唯一防线）、codebuddy/claude mcp add 接入、端到端验收、镜像升级。用户手动调用（/set-lightpanda）。
 - **set-dsh-tui** — 本机安装 DSH CLI 并配置 TUI 终端界面：profile 体系认知（web/headless/tui 各自独立不继承）、credentials 凭据服务机制（.credentials.yaml + 插件注入）、自定义模型 patch 实测模板（DTH + DTS 双路由 + danger-full-access 权限）、headless credentials 插件默认禁用坑、@deepseek-harness-tui/dsh-tui 插件安装（含 0.1.x 传递依赖 allow-version 豁免）。换新机器或帮别人配 DSH 时用。手动调用（/set-dsh-tui）。
 - **set-dsh-tui-panels** — 在 dsh-tui profile 上安装侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板）：准确 npm 包名（gitlab/gitee 必须 @theshyxin scope，无 scope 名被 npm 品牌拦截）、每面板前置（gh/glab CLI 登录、GITEE_TOKEN/CNB_TOKEN 用户级环境变量、公司 GitLab instanceUrl patch）、验收键位（Ctrl+B 胶囊列 + R/Enter/1-N/a/f）、tag→CI 发版套路与三大坑（manifest 同步 bump / patch name=包名 / 新包 CDN 传播）。dsh-tui 能跑后补面板时用。手动调用（/set-dsh-tui-panels）。
+- **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
 - **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入它：Windows 两条安装路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 速查、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。记忆内容迁移导入配对用 /agent-memory-sync。
-- **set-engram** — 安装/升级 engram（AI agent 持久记忆：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入：Windows 两条安装路径（release zip 实测 / Go install）、doctor 验收、save/search/timeline 常用命令、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢、搜索偏关键词、scope 枚举）。换新机器配记忆、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。
 
 - **gitlab** — GitLab 平台操作技能（只做平台层，本地 git 流程归 branch-management）：MR 创建/查看/合并/关闭/rebase、指定审核者(reviewer)与指派人(assignee)、labels/milestone、approve 与评论讨论；MR 之外的 REST API 调用、CI pipeline 查询、tag/发布操作、分支保护（protected_branches 禁直推）、token/凭据获取；内置 glab 优先 + 挂死/误报 422 时改 curl + PRIVATE-TOKEN 直连 API 的兜底，以及合并前 merge-tree 冲突预检。通用化不绑定实例，本机/公司特有信息隔离在 references/。凡是涉及 GitLab 实例、GitLab API、MR、pipeline、tag、分支保护、凭据的任务触发。
 
@@ -602,6 +602,7 @@ skills/
 │   ├── set-lightpanda/  # Lightpanda Browser MCP 服务器部署（镜像搬运→容器→Nginx 反代+白名单→接入→验收→升级）
 │   ├── set-dsh-tui/  # DSH CLI 安装 + TUI 配置（profile 体系→凭据服务→模型 patch→权限→TUI 插件豁免安装）
 │   ├── set-dsh-tui-panels/  # 侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板安装与配置）
+│   ├── set-dsh-models/  # DSH 模型路由配置与排障（patch 模板 / 两行 schema / 症状速查 / 禁用内置官方路由 / orca acp 特例）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
 │   └── repo-init/  # 仓库初始化引导器（新仓 0→1 / 存量补缺 / 分支保护）
 ├── personal/          # 个人效率类技能

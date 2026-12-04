@@ -89,6 +89,7 @@
     "./skills/design/webshot",
     "./skills/devops/set-dsh-tui-panels",
     "./skills/personal/engram-usage",
-    "./skills/productivity/pathfinder"
+    "./skills/productivity/pathfinder",
+    "./skills/devops/set-dsh-models"
   ]
 }
