@@ -113,6 +113,13 @@ douyin-open-cli video list --count 3
 
 `GREEN:` `auth status` 是 `{"ok":true,...,"logged_in":true,...}`；`video list` 返回真实作品数据（没有作品时返回空列表也算通）。
 
+**实测（2026-12-04，v1.0.6）：**
+
+- 登录成功后 `credential_status: "valid"`、`missing_scopes: []`、`reauthorization_required: false`
+- **`expires_at` 只有签发后约 6 小时**（登录 17:27 → 23:27 到期）。它不是长期凭据，隔天用之前先跑一次 `auth status`，别假设还活着
+- **`video list` 的 `AwemeList` 可能只回填部分条目**：`--count 3` 时 `ItemIds` 给了 3 个 id，`AwemeList` 只有 1 条完整详情。要逐条明细就按 `ItemIds` 逐条 `video get --video-id <id>` 补全
+- 两种命令返回路径**不一样**：`video list` 在 `data.data.AwemeList[]`；`video get` 在 `data.data.VideoInfo["<video_id>"].ItemInfo`（另含 `NotExistVideos` 列表标记取不到的视频）
+
 ---
 
 ## 权限范围：必须先跟用户讲清楚
