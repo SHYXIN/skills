@@ -1,0 +1,56 @@
+---
+name: set-skill-stack
+description: "技能栈的目录与按需安装器：维护推荐技能栈的全景目录表（基线常驻 + 按需真装两级），提供按需安装流程（cn-skills add 对应条目 + 串联配套 setup 技能 + 验证）与对账流程（读表对照本机各 agent 技能目录，报缺失基线/未登记多装）。Use when 用户说想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能怎么装、为什么默认没装。仓库内技能登记同步走 /skill-curator；DSH 模型层走 /set-dsh-models。"
+---
+
+# Set Skill Stack（技能栈目录 + 按需真装）
+
+管「这台机器上技能栈装了什么、还缺什么、按需怎么补」。不管仓库内技能的登记同步（/skill-curator）、单个技能的内容修订（/skill-iterate）。
+
+## 两级分级
+
+- **基线**：一键脚本（install.sh / install-cn.sh）默认安装，几乎天天用。
+- **按需**：默认不装；用到时按目录表真装，装完即用。
+
+## 目录表
+
+### 基线（一键脚本照装）
+
+| 件 | 来源 | 说明 |
+| --- | --- | --- |
+| SHYXIN/skills 本体 | 本仓库（国内走 Gitee 镜像） | 所有自研技能随包，含本技能 |
+| pstack 整包 | 国内 `https://gitee.com/theshyxin/pstack`（冻结版）/ 国外 `backnotprop/pstack` | poteto-mode 路由 + playbook/principle |
+| mattpocock/skills | `mattpocock/skills` | 必须排在 pstack 之后装：同名 tdd/teach 后装者胜 |
+| opencli CLI + 全部 opencli 技能 | npm `@jackwener/opencli` + `jackwener/opencli` | 操控日常 Chrome；Chrome 扩展须手动装，装完 `opencli doctor`，细节见 /setup-opencli |
+| anysearch | `anysearch-ai/anysearch-skill` | 实时搜索引擎 |
+| last30days | `mvanhorn/last30days-skill` | 话题深挖；装完必跑 /setup-last30days（引擎要 Python 3.12+） |
+| dsh-doc + dsh-tui-guide | `github:deepseek-ai/deepseek-harness --skill dsh-doc`、`github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide` | 需 cn-skills-cli ≥ 0.1.22（稀疏拉取） |
+| dp-* 公司技能 | `deepexi/skills/wangxin` | 仅国内脚本；内网权限，失败跳过不阻塞 |
+| show-me | `humanlayer/skills --skill show-me` | 仅国外脚本；仓库另有自有 show-me-wx |
+
+### 按需（默认不装，用到再装）
+
+| 技能 | 装法 | 用途 | 装完动作 | 验证 |
+| --- | --- | --- | --- | --- |
+| CLI-Anything meta-skill | `cn-skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill --copy --yes --global --agent <agents>` | agent 自主发现/安装真实软件 CLI | hub 另装：有 uv 走 `uv tool install cli-anything-hub`，否则所选解释器 `pip install cli-anything-hub` → 跑 /setup-cli-hub | `cli-hub list` 出目录 |
+| book-to-skill | `cn-skills add virgiliojr94/book-to-skill --copy --yes --global --agent <agents>` | 书/文档蒸馏成结构化技能 | PDF/EPUB/DOCX 转换时按需 `pip install "book-to-skill[pdf]"`（纯 Markdown 免依赖） | 拣一节试转 |
+| rea | `cn-skills add morluto/rea --copy --yes --global --agent <agents>` | 全栈逆向的技能说明书（轻量无依赖） | 要真逆向时另装 MCP 本体 `npx rea-agents setup`（重型件） | SKILL.md 可加载 |
+| agent-reach | `cn-skills add Panniantong/Agent-Reach --copy --yes --global --agent <agents>` | 15 平台互联网访问路由（搜索/社媒/GitHub/招聘/金融） | `pip install agent-reach` + 各平台凭据，按其 SKILL.md 走 doctor | `agent-reach doctor` |
+| asd-ste100 | `cn-skills add danyuchn/asd-ste100-skill --copy --yes --global --agent <agents>` | 受控英语改写给 agent 消费的英文文本，防误读 | 无 | 装入即用 |
+
+## 按需真装流程
+
+1. 从目录表找到条目，按「装法」列执行（`<agents>` 用逗号分隔的 agent 列表）
+2. 有「装完动作」列的，装完技能接着做（setup 技能 / 运行时本体）
+3. 按「验证」列验收，通过才算装完
+4. 多个技能逐条单跑，别一条命令塞多个 `--skill`（cn-skills 后者覆盖前者，静默丢弃）
+
+## 对账流程
+
+1. 列本机各 agent 技能目录的实际安装（`~/.agents/skills`、`~/.codebuddy/skills`、`~/.claude/skills` 等）
+2. 对照目录表：基线缺了 → 按表补装；表外多装的 → 列出来问用户是登记进目录表还是卸载
+3. `skills-lock.json` 只覆盖 cn-skills 装的部分，npx skills / 手工装的不在内——对账以本表为准，lock 作交叉参考
+
+## 安装面同步纪律
+
+本表是技能栈的运行时唯一真源。README 安装段、install.sh、install-cn.sh 是它的派生面：改基线/按需构成时，表 + 两个脚本 + README 安装段一起动，或交 /skill-curator 对账，不许只改一处。

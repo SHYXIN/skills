@@ -35,31 +35,25 @@ cn-skills add jackwener/opencli --copy --yes --global --agent codebuddy,claude-c
 # https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
 
-# 6) asd-ste100：受控英语规则，改写给 agent 消费的英文文本，防误读（无 Gitee 镜像，直连 GitHub）
-cn-skills add danyuchn/asd-ste100-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
-
-# 7) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
+# 6) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
 
-# 8) last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（无 Gitee 镜像，直连 GitHub）
+# 7) last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（无 Gitee 镜像，直连 GitHub）
 # 引擎要求 Python 3.12+，装完运行 /setup-last30days 配解释器与最小配置
 cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
 
-# 9) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
+# 8) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
 cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
 
-# 10) CLI-Anything meta-skill：agent 自主发现/安装 agent-native CLI（直连 GitHub 可能慢）
-#     还需另装 hub 包管理器（uv tool install 或 pip，Python >=3.10），装法见下方「CLI-Anything (CLI-Hub)」小节与 /setup-cli-hub
-cn-skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
-
-# 11) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
+# 9) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
 cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
 
-# 12) dsh-tui-guide：TUI 使用手册
+# 10) dsh-tui-guide：TUI 使用手册
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
 ```
 
-> 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（`cn-skills-cli >= 0.1.16`）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
+> 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（`cn-skills-cli >= 0.1.22`，dsh-doc/dsh-tui-guide 的稀疏拉取要求）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
+> 低频推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
 
 **方式二 · 一键脚本（macOS / Linux / Git Bash）**
 
@@ -100,7 +94,7 @@ cn-skills update socratic-tutor   # 只更新某个
 curl -fsSL https://raw.githubusercontent.com/SHYXIN/skills/master/install.sh | bash
 ```
 
-脚本会远程拉取并直接运行，依次安装本仓库技能与下方「推荐搭配」的全部外部技能包（**mattpocock/skills 置于最后**，以便 `tdd`/`teach` 采用 matt 版——见「同名技能」一节），默认装到 `codebuddy claude-code codex hermes-agent opencode`（全局）。
+脚本会远程拉取并直接运行，依次安装本仓库技能与基线推荐搭配（**mattpocock/skills 置于 pstack 之后**，以便 `tdd`/`teach` 采用 matt 版——见「同名技能」一节），默认装到 `codebuddy claude-code codex hermes-agent opencode`（全局）。低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转按需，见随包的 set-skill-stack 技能。
 
 自定义 agent 列表：
 
@@ -139,17 +133,8 @@ npx skills@latest add mattpocock/skills -y --copy -g -a codebuddy claude-code co
 npm install -g @jackwener/opencli
 npx skills@latest add jackwener/opencli -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
-# asd-ste100：受控英语规则，改写给 agent 消费的英文文本，防误读
-npx skills@latest add danyuchn/asd-ste100-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
-
 # last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（引擎要求 Python 3.12+，装完运行 /setup-last30days）
 npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
-
-# book-to-skill：把书/文档蒸馏成结构化技能（PDF/EPUB/DOCX/MD 等，Python 依赖按格式可选装）
-npx skills@latest add virgiliojr94/book-to-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
-
-# CLI-Anything meta-skill：agent 自主发现/安装 agent-native CLI（还需另装 hub：uv tool install 或 pip，见「CLI-Anything (CLI-Hub)」小节）
-npx skills@latest add HKUDS/CLI-Anything --skill cli-hub-meta-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
 # 注意：还需手动装 Chrome 扩展（无法静默安装）：
 # https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk
@@ -204,7 +189,7 @@ npx skills@latest add jackwener/opencli -y --copy -g -a codebuddy claude-code co
 
 ### asd-ste100-skill
 
-[danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) 把航空航天受控英语标准 ASD-STE100 改造成 Claude Code 技能：改写给 agent 消费的英文文本（工具描述、错误消息、系统提示词、跨 agent 指令），消除歧义防止下游误读。与 [writing-for-agents-wx](#技能列表)（中文写作规范）是英文侧的天然搭档。一键脚本已默认安装；如需单独安装：
+[danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) 把航空航天受控英语标准 ASD-STE100 改造成 Claude Code 技能：改写给 agent 消费的英文文本（工具描述、错误消息、系统提示词、跨 agent 指令），消除歧义防止下游误读。与 [writing-for-agents-wx](#技能列表)（中文写作规范）是英文侧的天然搭档。**已转为按需安装**（默认不装）——对 agent 说想用时由随包的 set-skill-stack 技能真装；如需单独安装：
 
 ```bash
 npx skills@latest add danyuchn/asd-ste100-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
@@ -220,7 +205,7 @@ npx skills@latest add hugohe3/ppt-master -y --copy -g -a codebuddy claude-code c
 
 ### book-to-skill
 
-[virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) 把技术书、文档夹或一组资料蒸馏成**结构化技能**（不是摘要）：框架、决策规则、反模式、术语表、速查表，章节文件按需加载，回答基于原文不幻觉——官方实测比整本塞上下文省 24–51 倍 token。输入不限书籍：内部文档、品牌手册、论文集、RFC 都行。一键脚本已默认安装；如需单独安装：
+[virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) 把技术书、文档夹或一组资料蒸馏成**结构化技能**（不是摘要）：框架、决策规则、反模式、术语表、速查表，章节文件按需加载，回答基于原文不幻觉——官方实测比整本塞上下文省 24–51 倍 token。输入不限书籍：内部文档、品牌手册、论文集、RFC 都行。**已转为按需安装**（默认不装）——对 agent 说想用时由随包的 set-skill-stack 技能真装；如需单独安装：
 
 ```bash
 npx skills@latest add virgiliojr94/book-to-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
@@ -230,11 +215,20 @@ npx skills@latest add virgiliojr94/book-to-skill -y --copy -g -a codebuddy claud
 
 ### rea（Reverse Engineer Anything）
 
-[morluto/rea](https://github.com/morluto/rea) 一个 MCP 覆盖全栈逆向：原生二进制（配合 Hopper/Ghidra/IDA）、Electron/JavaScript、.NET 程序集、网站行为——看中某个应用的特性，让 agent 拆解它怎么实现、出示证据、指导复刻。分析全程本地运行。一键脚本只装**技能本体**（`reverse-engineer-anything`，纯说明书，轻量无依赖）；**MCP server 本体**（`npx rea-agents setup`，仓库 50MB）与原生分析引擎属"要用时再装"的重型件，需要逆向能力时单独安装：
+[morluto/rea](https://github.com/morluto/rea) 一个 MCP 覆盖全栈逆向：原生二进制（配合 Hopper/Ghidra/IDA）、Electron/JavaScript、.NET 程序集、网站行为——看中某个应用的特性，让 agent 拆解它怎么实现、出示证据、指导复刻。分析全程本地运行。**已转为按需安装**（默认不装）——对 agent 说想用时由随包的 set-skill-stack 技能装**技能本体**（`reverse-engineer-anything`，纯说明书，轻量无依赖）；**MCP server 本体**（`npx rea-agents setup`，仓库 50MB）与原生分析引擎属"要用时再装"的重型件，需要逆向能力时单独安装：
 
 ```bash
-npx skills@latest add morluto/rea -y --copy -g -a codebuddy claude-code codex hermes-agent opencode   # 技能（一键脚本已含）
+npx skills@latest add morluto/rea -y --copy -g -a codebuddy claude-code codex hermes-agent opencode   # 技能（按需装，见 set-skill-stack）
 npx rea-agents setup                                                                  # MCP server（要用时再装）
+```
+
+### Agent-Reach
+
+[Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) 15 平台互联网访问路由（网页搜索 / 社媒 / GitHub / 招聘 / 金融等），多后端（OpenCLI / 平台 CLI / API）。**按需安装**（默认不装）——对 agent 说想用时由随包的 set-skill-stack 技能装技能本体；运行时另需 Python CLI 与各平台凭据配置：
+
+```bash
+npx skills@latest add Panniantong/Agent-Reach -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+pip install agent-reach   # 运行时本体；装完按其 SKILL.md 指引配置凭据并走 doctor 验证
 ```
 
 ### anysearch-ai/anysearch-skill
@@ -269,7 +263,7 @@ cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,
 
 ### CLI-Anything (CLI-Hub)
 
-[HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) 是 agent-native CLI 市场：79 个 CLI 让 agent 操控真实 GUI 软件（GIMP、Kdenlive、Blender、LibreOffice 等），全部支持 JSON 输出与 REPL；另有 matrix 机制把"做个视频""批量出图"这类跨工具任务打包成能力矩阵，按需装单项能力。装好后 agent 自己查目录、自己装，用户不用记命令。技能（meta-skill）+ 包管理器（hub）两层配合：
+[HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) 是 agent-native CLI 市场：79 个 CLI 让 agent 操控真实 GUI 软件（GIMP、Kdenlive、Blender、LibreOffice 等），全部支持 JSON 输出与 REPL；另有 matrix 机制把"做个视频""批量出图"这类跨工具任务打包成能力矩阵，按需装单项能力。**已转为按需安装**（默认不装）——对 agent 说想用时由随包的 set-skill-stack 技能真装 meta-skill。装好后 agent 自己查目录、自己装，用户不用记命令。技能（meta-skill）+ 包管理器（hub）两层配合：
 
 ```bash
 # 1) meta-skill：让 agent 自主发现/安装 CLI
@@ -452,6 +446,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 - **set-dsh-tui-image-fix** — 过渡补丁：让 dsh-tui 的技能斜杠命令（`/grill-one` 等）能带粘贴的图片。定位本机 dsh-tui 安装拓扑（全局瘦壳启动器 → profile 副本）、版本闸、逐文件备份、替换 4 个编译文件、哈希+标记双重校验，一条命令回滚；`dsh-tui update` 覆盖后可重打。上游 ccch1mneyyy/dsh-TUI#2174 合并后本技能自动失效。手动调用（/set-dsh-tui-image-fix）。
 - **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
+- **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
 - **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入它：Windows 两条安装路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 速查、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。记忆内容迁移导入配对用 /agent-memory-sync。
 
 - **gitlab** — GitLab 平台操作技能（只做平台层，本地 git 流程归 branch-management）：MR 创建/查看/合并/关闭/rebase、指定审核者(reviewer)与指派人(assignee)、labels/milestone、approve 与评论讨论；MR 之外的 REST API 调用、CI pipeline 查询、tag/发布操作、分支保护（protected_branches 禁直推）、token/凭据获取；内置 glab 优先 + 挂死/误报 422 时改 curl + PRIVATE-TOKEN 直连 API 的兜底，以及合并前 merge-tree 冲突预检。通用化不绑定实例，本机/公司特有信息隔离在 references/。凡是涉及 GitLab 实例、GitLab API、MR、pipeline、tag、分支保护、凭据的任务触发。
@@ -608,6 +603,7 @@ skills/
 │   ├── set-dsh-tui-panels/  # 侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板安装与配置）
 │   ├── set-dsh-tui-image-fix/  # 过渡补丁：技能斜杠命令带粘贴图片（定位→版本闸→备份→替换→校验→回滚，上游 #2174 前使用）
 │   ├── set-dsh-models/  # DSH 模型路由配置与排障（patch 模板 / 两行 schema / 症状速查 / 禁用内置官方路由 / orca acp 特例）
+│   ├── set-skill-stack/  # 技能栈目录 + 按需真装（基线/按需两级目录表 + 按需安装器 + 对账）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
 │   └── repo-init/  # 仓库初始化引导器（新仓 0→1 / 存量补缺 / 分支保护）
 ├── personal/          # 个人效率类技能

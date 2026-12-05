@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 国内一键安装 SHYXIN/skills + 推荐搭配（pstack 与 mattpocock 走 Gitee 镜像，opencli/asd-ste100/book-to-skill/rea/anysearch/last30days/DSH 官方技能 直连 GitHub）
+# 国内一键安装 SHYXIN/skills + 基线推荐搭配（pstack 与 mattpocock 走 Gitee 镜像，opencli/anysearch/last30days/DSH 官方技能 直连 GitHub）
+# 低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转为按需安装：见随包的 set-skill-stack 技能
 # 复制安装（--copy）：各 agent 目录写入独立副本而非软链，不依赖 symlink
 #
 # 远程一键运行（Gitee 对 raw 文件有反爬拦截，curl 直接拉 /raw/ 会 403，请用 clone 方式）：
@@ -43,21 +44,6 @@ fi
 cn-skills add jackwener/opencli --copy --yes --global --agent "$AGENTS"
 echo "⚠️  opencli 还需 Chrome 扩展（无法静默安装）：https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk"
 echo "    装好扩展后运行 'opencli doctor' 验证；完整引导见 setup-opencli 技能"
-
-# asd-ste100：ASD-STE100 受控英语规则，改写给 agent 消费的英文文本（工具描述/错误消息/提示词），防误读
-# 无 Gitee 镜像，直连 GitHub（国内可能慢）
-echo "📦 安装 asd-ste100-skill (推荐搭配，GitHub 直连) -> $AGENTS"
-cn-skills add danyuchn/asd-ste100-skill --copy --yes --global --agent "$AGENTS"
-
-# book-to-skill：把书/文档蒸馏成结构化技能，章节按需加载省 token
-# 无 Gitee 镜像，直连 GitHub（国内可能慢）；PDF 等格式转换时按需补 Python 依赖
-echo "📦 安装 book-to-skill (推荐搭配，GitHub 直连) -> $AGENTS"
-cn-skills add virgiliojr94/book-to-skill --copy --yes --global --agent "$AGENTS"
-
-# rea（Reverse Engineer Anything）：全栈逆向 MCP 的技能说明书，轻量无依赖
-# 无 Gitee 镜像，直连 GitHub；MCP server 本体（npx rea-agents setup）要用时再装
-echo "📦 安装 rea (推荐搭配，GitHub 直连) -> $AGENTS"
-cn-skills add morluto/rea --copy --yes --global --agent "$AGENTS"
 
 # anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层
 # 无 Gitee 镜像，直连 GitHub（国内可能慢）
