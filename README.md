@@ -366,6 +366,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 - **show-me-wx** — 通用结果导览：AI 长时间工作后，把已完成工作的 shape 摊给用户看。四节骨架（一句话总览 / 产物地图 / 图示 / 推荐路线），节固定内容自适应裁剪；图示双轨自适应——图进对话走 tui-diagram 字符画、图进文件/网页走 mermaid，默认 1 张总览、节点超 ~10 拆分且每张一个焦点；参数含 save 落盘（temp/ → tmp/ → OS 临时目录的 show-me/ 子目录）。不限代码，调研/开发/部署/写作都适用。与 where-am-i-wx 成对：过程迷路喊地图，做完想看成果喊导览。user-invoked。
 - **handoff-wx** — 把当前对话压缩成交接文档，供下一个 agent 会话无缝接手。适用于任何场景（开发/调研/写作/协作），不限代码。存储按序探测当前目录的 `temp/handoffs/` → `tmp/handoffs/`，都没有则退回 OS 临时目录；文件名 `YYYY-MM-DD_HHMM_主题.md`。保留原版纪律：不复制已有工件（只给路径/URL 指针）、脱敏、参数=下个会话重点。改编自 mattpocock/skills 的 handoff，与其存取策略不同。user-invoked。
 - **domain-modeling-wx** — 构建并打磨项目的领域模型：讨论代码库术语、写/改 GLOSSARY.md（术语层，与 matt 上游完全兼容）、CONTEXT.md（关系/对话/歧义 wx 扩展层）或记录 ADR 时使用。
+- **goal-recall** — 强制回忆锚点：重读对话开头找回最初目标与步骤计划，用对话中的实际工作证据对照出「已完成/进行中/卡住/未开始」，输出状态卡后立即继续干活。用户说「回顾目标」「goal」「跑偏了」「我们在干什么」「想想当初」「现在到哪一步了」时使用；模型自查发现当前讨论远离原始目标时也应主动调用。不落盘——对话历史是唯一真相源，每次回忆从现场重建。
 
 - **grill-one** — 单问版 grilling。用于把用户的计划、决策或想法通过追问打磨清楚，但每轮只问一个问题，避免一次抛出多个问题。适合用户明确要求“一次只问一个问题”或希望更慢、更聚焦的设计访谈。
 - **grill-one-with-docs** — 单问版 grill-with-docs。边访谈边沉淀文档：调 grill-one 一轮一问打磨设计，调 domain-modeling-wx 把术语写进 GLOSSARY.md（与 matt 上游兼容）、术语关系/歧义写进 CONTEXT.md、决策写进 ADR。原版（grilling 多问版）来自 mattpocock/skills，install.sh 会配套安装。
@@ -528,6 +529,7 @@ skills/
 │   ├── domain-modeling-wx/  # 领域建模 wx 版（GLOSSARY 术语层 + CONTEXT 关系层 + ADR）
 │   ├── retro-wx/  # 会话复盘：七类扫描改环境，支持 grep 五源历史会话，只提议不执行
 │   ├── ask-wx/  # 工作流主线路由器：默认 grill-one-with-docs 入口，中后段指向 matt 系
+│   ├── goal-recall/  # 强制回忆锚点（状态卡对照目标，找回最初计划继续干）
 │   ├── step-card-wx/  # 保姆级测试/操作步骤卡（基础档+验收档）
 │   ├── verify-manual-after-implementation/  # 实现后手动验收手册生成（含结构化操作约定）
 │   ├── verify-run/  # opencli 通用自动验证执行器（手册/仓库/URL 三档输入）
