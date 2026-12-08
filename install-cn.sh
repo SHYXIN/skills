@@ -5,15 +5,18 @@
 #
 # 远程一键运行（Gitee 对 raw 文件有反爬拦截，curl 直接拉 /raw/ 会 403，请用 clone 方式）：
 #   git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh; rm -rf /tmp/skills-cn
-#   git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh "codebuddy,claude-code,codex,workbuddy,opencode"; rm -rf /tmp/skills-cn
+#   git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh "codebuddy,claude-code,codex,workbuddy,opencode,dsh"; rm -rf /tmp/skills-cn
 #
 # 本地运行：
-#   ./install-cn.sh                          # 默认装到 codebuddy,claude-code,codex,workbuddy,opencode（全局）
+#   ./install-cn.sh                          # 默认装到 codebuddy,claude-code,codex,workbuddy,opencode,dsh（全局）
 #   ./install-cn.sh "codebuddy"              # 只装 codebuddy
 #   ./install-cn.sh "codebuddy,codex"        # 自定义 agent 列表（逗号分隔）
+#
+# dsh = DeepexiWorks 桌面端（需 cn-skills-cli >= 0.1.25）：装到桌面端当前活跃账号的
+# <DSH home>/skills，即「发现 → 已安装技能」读的位置。没装桌面端时会被自动跳过，不报错。
 set -euo pipefail
 
-AGENTS="${1:-codebuddy,claude-code,codex,workbuddy,opencode}"
+AGENTS="${1:-codebuddy,claude-code,codex,workbuddy,opencode,dsh}"
 
 # 确保 cn-skills-cli 已安装（国内用 npmmirror 加速）
 if ! command -v cn-skills >/dev/null 2>&1; then
@@ -73,3 +76,4 @@ else
 fi
 
 echo "✅ 完成。运行 'cn-skills list' 查看已安装技能。"
+echo "   若上面出现「未检测到 DeepexiWorks，已跳过 dsh」，装好桌面端并启动一次后重跑本脚本即可补上。"

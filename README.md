@@ -19,41 +19,42 @@
 npm install -g cn-skills-cli --registry=https://registry.npmmirror.com
 
 # 2) 安装本仓库技能（自动走 Gitee）
-cn-skills add SHYXIN/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add SHYXIN/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 3) 安装推荐搭配 pstack 整包（Gitee 镜像仓 theshyxin/pstack，用完整 URL；当前冻结版 v0.15.15）
-cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 4) 安装推荐搭配 mattpocock/skills（Gitee 镜像；放最后，使 tdd/teach 采用 matt 版，见下「同名技能」）
-cn-skills add mattpocock/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add mattpocock/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 5) 安装 opencli CLI + 全部 opencli 技能（让 agent 操控日常 Chrome；CLI 已装则跳过 npm 那步）
 npm install -g @jackwener/opencli --registry=https://registry.npmmirror.com
-cn-skills add jackwener/opencli --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add jackwener/opencli --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 注意：还需手动装 Chrome 扩展（无法静默安装）：
 # https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
 
 # 6) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
-cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 7) last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（无 Gitee 镜像，直连 GitHub）
 # 引擎要求 Python 3.12+，装完运行 /setup-last30days 配解释器与最小配置
-cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 8) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
-cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 9) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
-cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 10) dsh-tui-guide：TUI 使用手册
-cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 > 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（`cn-skills-cli >= 0.1.22`，dsh-doc/dsh-tui-guide 的稀疏拉取要求）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
 > 低频推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
+> 列表里的 `dsh` = **DeepexiWorks 桌面端**（需 `cn-skills-cli >= 0.1.25`），装到桌面端活跃账号的 `<DSH home>/skills`；没装桌面端会自动跳过，详见「方式二」下的说明。
 
 **方式二 · 一键脚本（macOS / Linux / Git Bash）**
 
@@ -63,7 +64,9 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh; rm -rf /tmp/skills-cn
 ```
 
-默认装到 `codebuddy,claude-code,codex,workbuddy,opencode`（全局）。
+默认装到 `codebuddy,claude-code,codex,workbuddy,opencode,dsh`（全局；未装 DeepexiWorks 的机器会自动跳过 `dsh`）。
+
+> `dsh` 目标 = **DeepexiWorks 桌面端**（需 `cn-skills-cli >= 0.1.25`）。它把技能复制到桌面端**当前活跃账号**的 `<DSH home>/skills`，即「发现 → 已安装技能」读取的位置；本机没装桌面端（或从没启动过）时会自动跳过，不报错、也不在当前目录留下东西；桌面端切换账号后需重跑一次。
 
 自定义 agent 列表（逗号分隔）：
 
@@ -87,6 +90,8 @@ cn-skills update socratic-tutor   # 只更新某个
 本仓库技能通过 [vercel-labs/skills](https://github.com/vercel-labs/skills) 提供的 `npx skills` 工具安装，**无需克隆本仓库**。
 
 > Windows 用户：这里的 `curl … | bash` 同样需要 bash 环境（macOS / Linux / Git Bash）。原生 cmd / PowerShell 下可参照「国内安装 · 方式一」的手动命令，把 `cn-skills` 换成 `npx skills@latest` 逐条执行即可。
+
+> **这条路装不到 `dsh`（DeepexiWorks）**：上游 `npx skills` 的 agent 注册表里没有该目标，`-a dsh` 会被忽略。需要装到 DeepexiWorks 请走「国内安装」（`cn-skills`）通道。
 
 **方式一 · 一键安装（推荐，免下载仓库）**
 
@@ -242,7 +247,7 @@ npx skills@latest add anysearch-ai/anysearch-skill -y --copy -g -a codebuddy cla
 国内无 Gitee 镜像，`cn-skills` 直连 GitHub（可能慢）：
 
 ```bash
-cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 ### last30days
@@ -256,7 +261,7 @@ npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a codebuddy claude
 国内无 Gitee 镜像，`cn-skills` 直连 GitHub（可能慢）：
 
 ```bash
-cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 > 引擎要求 **Python 3.12+**（版本门禁），装完运行 `/setup-last30days` 配置解释器（`LAST30DAYS_PYTHON`）与最小配置。国内网络下 Reddit 与 keyless 网页搜索基本指望不上（直连与代理均被拦），靠宿主 WebSearch 补证据——详见 setup-last30days 技能。
@@ -277,7 +282,7 @@ pip install cli-anything-hub
 国内无 Gitee 镜像，`cn-skills` 直连 GitHub（可能慢）：
 
 ```bash
-cn-skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 > hub 安装双分支：有 uv 首选 `uv tool install`；无 uv 且 pyenv-win 多版本共存时勿裸 `pip install`（会装进全局 shim 指向的旧版本），要用所选版本的解释器直装并手工把 `Scripts/` 加进 PATH。已知坑：部分 `cli-anything-*` 包有 wheel 空包 bug（需源码装）；npm 层版本可能落后 repo（新特性未发布）；Python 壳成功不代表真依赖就位。细节与修法见 `/setup-cli-hub`；CLI 首选零依赖的（hacker-feeds-cli / cc-switch / pm2 / clibrowser / mermaid）验证链路再上真实 GUI 软件。
@@ -300,10 +305,10 @@ npx astryx init && npx astryx theme add neutral
 
 ```bash
 # dsh-doc：DSH 本体问答（前提：本机装有 DSH）
-cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # dsh-tui-guide：TUI 使用手册
-cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode
+cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 > ⚡ 两个仓库都不小（harness 211 MiB / dsh-TUI 53 MiB），**需 cn-skills-cli ≥ 0.1.22**：稀疏拉取只检出技能目录（实测 dsh-doc 6 秒级），旧版会整仓浅克隆（2 分半）。`npx skills` 暂无此优化（上游整仓克隆，harness 直装不现实）；国外环境可用 tree 链接直装单枚技能，仍需克隆整仓、量力而行。harness 仓库另带的技能是 DSH 仓库贡献者的开发流程件（dsh-code-review、dsh-pr-description 等），外部用户无需安装。

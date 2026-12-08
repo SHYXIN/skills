@@ -11,6 +11,9 @@
 #   ./install.sh                                          # 默认装到 codebuddy claude-code codex hermes-agent opencode（全局）
 #   ./install.sh codebuddy                               # 只装 codebuddy
 #   ./install.sh "codebuddy codex"                       # 自定义 agent 列表
+#
+# 注意：本脚本走上游 vercel-labs/skills（npx skills），其 agent 注册表里没有 dsh，
+# 装不到 DeepexiWorks 桌面端；需要 dsh 请用国内通道 install-cn.sh（cn-skills）。
 set -euo pipefail
 
 AGENTS="${1:-codebuddy claude-code codex hermes-agent opencode}"
