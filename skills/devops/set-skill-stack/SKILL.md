@@ -24,6 +24,7 @@ description: "技能栈的目录与按需安装器：维护推荐技能栈的全
 | opencli CLI + 全部 opencli 技能 | npm `@jackwener/opencli` + `jackwener/opencli` | 操控日常 Chrome；Chrome 扩展须手动装，装完 `opencli doctor`，细节见 /setup-opencli |
 | anysearch | `anysearch-ai/anysearch-skill` | 实时搜索引擎 |
 | last30days | `mvanhorn/last30days-skill` | 话题深挖；装完必跑 /setup-last30days（引擎要 Python 3.12+） |
+| icm-architect | `RinDig/icm-architect` | 文件夹结构即 agent 架构：搭 ICM 工作区或重构已有目录；零依赖，直连 GitHub（无 Gitee 镜像） |
 | dsh-doc + dsh-tui-guide | `github:deepseek-ai/deepseek-harness --skill dsh-doc`、`github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide` | 需 cn-skills-cli ≥ 0.1.22（稀疏拉取） |
 | dp-* 公司技能 | `deepexi/skills/wangxin` | 仅国内脚本；内网权限，失败跳过不阻塞 |
 | show-me | `humanlayer/skills --skill show-me` | 仅国外脚本；仓库另有自有 show-me-wx |

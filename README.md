@@ -42,13 +42,16 @@ cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebud
 # 引擎要求 Python 3.12+，装完运行 /setup-last30days 配解释器与最小配置
 cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 8) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
+# 8) icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或重构已有目录（无 Gitee 镜像，直连 GitHub，可能慢）
+cn-skills add RinDig/icm-architect --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+
+# 9) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
 cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 9) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
+# 10) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
 cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 10) dsh-tui-guide：TUI 使用手册
+# 11) dsh-tui-guide：TUI 使用手册
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
@@ -140,6 +143,9 @@ npx skills@latest add jackwener/opencli -y --copy -g -a codebuddy claude-code co
 
 # last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（引擎要求 Python 3.12+，装完运行 /setup-last30days）
 npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或把已有目录审计重构为 ICM
+npx skills@latest add RinDig/icm-architect -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
 # 注意：还需手动装 Chrome 扩展（无法静默安装）：
 # https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk
@@ -265,6 +271,22 @@ cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,
 ```
 
 > 引擎要求 **Python 3.12+**（版本门禁），装完运行 `/setup-last30days` 配置解释器（`LAST30DAYS_PYTHON`）与最小配置。国内网络下 Reddit 与 keyless 网页搜索基本指望不上（直连与代理均被拦），靠宿主 WebSearch 补证据——详见 setup-last30days 技能。
+
+### icm-architect
+
+[RinDig/icm-architect](https://github.com/RinDig/icm-architect) 把**文件夹结构当成 agent 架构**（ICM，Interpretable Context Methodology，MIT，方法出自 [arXiv:2603.16021](https://arxiv.org/abs/2603.16021)）：编号文件夹承担顺序、层级承担上下文作用域、纯 Markdown 承担状态，入口一个只做路由的 `AGENTS.md`，**每一步必须停在检查点**上（人 / 脚本 / 小模型，非人的检查写 `check.md` 记 `pass`/`fail`，fail 就地停车）。两种模式：**Build**（从你描述的流程里提取已有结构，搭最小工作区）与 **Restructure**（审计已有目录、先给迁移映射表等你批准、再复制校验后删原件）；五种 form 可嵌套：Pipeline / Record library / Knowledge bundle / Context map / System map。纯 Markdown + 标准库 Python，零依赖，任何能读 `SKILL.md` 的 agent 都能用；验收标准是「冷走测试」——无记忆的 agent 只靠文件就能答出我在哪、下一步去哪、现在什么状态。一键脚本已默认安装，如需单独安装：
+
+```bash
+npx skills@latest add RinDig/icm-architect -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+```
+
+国内无 Gitee 镜像，`cn-skills` 直连 GitHub（可能慢）：
+
+```bash
+cn-skills add RinDig/icm-architect --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
+
+> 触发词：`ICM this` / "structure this for agents" / "map this repo" / "audit this folder"。它不写业务代码，产物是一套能被任意 agent 冷读的文件夹；若整件事一条存下来的 prompt 就能搞定，它会直接劝你别建工作区（防过度结构化是它的显式护栏）。
 
 ### CLI-Anything (CLI-Hub)
 
