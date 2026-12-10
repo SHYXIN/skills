@@ -92,7 +92,6 @@
     "./skills/personal/engram-usage",
     "./skills/productivity/pathfinder",
     "./skills/devops/set-dsh-models",
-    "./skills/devops/set-dsh-tui-image-fix",
     "./skills/devops/set-skill-stack",
     "./skills/productivity/goal-recall"
   ]
