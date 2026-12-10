@@ -471,6 +471,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 - **set-lightpanda** — 在一台有 Docker + Nginx 的 Linux 服务器上部署 Lightpanda Browser（Zig 写的 headless 浏览器，专为 AI agent 设计）的 MCP 服务，并接入本机 agent CLI。覆盖：镜像离线搬运（服务器直连 Docker Hub 慢时本地中转）、MCP-only 容器启动、Nginx 反代（硬编码 Host 校验坑：域名必须改写 Host 头）、IP 白名单（MCP 无鉴权时的唯一防线）、codebuddy/claude mcp add 接入、端到端验收、镜像升级。用户手动调用（/set-lightpanda）。
 - **set-dsh-tui** — 本机安装 DSH CLI 并配置 TUI 终端界面：profile 体系认知（web/headless/tui 各自独立不继承）、credentials 凭据服务机制（.credentials.yaml + 插件注入）、自定义模型 patch 实测模板（DTH + DTS 双路由 + danger-full-access 权限）、headless credentials 插件默认禁用坑、@deepseek-harness-tui/dsh-tui 插件安装（含 0.1.x 传递依赖 allow-version 豁免）。换新机器或帮别人配 DSH 时用。手动调用（/set-dsh-tui）。
 - **set-dsh-tui-panels** — 在 dsh-tui profile 上安装侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板）：准确 npm 包名（gitlab/gitee 必须 @theshyxin scope，无 scope 名被 npm 品牌拦截）、每面板前置（gh/glab CLI 登录、GITEE_TOKEN/CNB_TOKEN 用户级环境变量、公司 GitLab instanceUrl patch）、验收键位（Ctrl+B 胶囊列 + R/Enter/1-N/a/f）、tag→CI 发版套路与三大坑（manifest 同步 bump / patch name=包名 / 新包 CDN 传播）。dsh-tui 能跑后补面板时用。手动调用（/set-dsh-tui-panels）。
+- **set-dsh-tui-fork** — dsh-tui hard fork（github.com/SHYXIN/dsh-TUI，MIT）的安装、更新、跟随上游与回滚：fork-main 产品线 = upstream main + 自研修复集；构建发布三步（pnpm build → npm pack → npm i -g tarball）；一条命令回滚官方版；真实 merge 跟随节奏；cutover（运行时 profile 副本刷新）与版本闸注意。Use when 用户要在新机器装自己 fork 版的 dsh-tui、更新 fork 版、同步上游 main、回滚官方版、问 fork 与官方版怎么切换/共存，或报 fork 构建门禁本地红。官方版安装走 /set-dsh-tui；模型路由走 /set-dsh-models。
 
 - **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
 - **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
@@ -629,6 +630,7 @@ skills/
 │   ├── set-lightpanda/  # Lightpanda Browser MCP 服务器部署（镜像搬运→容器→Nginx 反代+白名单→接入→验收→升级）
 │   ├── set-dsh-tui/  # DSH CLI 安装 + TUI 配置（profile 体系→凭据服务→模型 patch→权限→TUI 插件豁免安装）
 │   ├── set-dsh-tui-panels/  # 侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板安装与配置）
+│   ├── set-dsh-tui-fork/  # dsh-tui hard fork 安装/更新/跟随/回滚（fork-main 产品线，tarball 发布）
 │   ├── set-dsh-models/  # DSH 模型路由配置与排障（patch 模板 / 两行 schema / 症状速查 / 禁用内置官方路由 / orca acp 特例）
 │   ├── set-skill-stack/  # 技能栈目录 + 按需真装（基线/按需两级目录表 + 按需安装器 + 对账）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
