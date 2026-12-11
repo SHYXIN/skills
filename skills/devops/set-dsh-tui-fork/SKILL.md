@@ -19,7 +19,20 @@ description: "dsh-tui hard fork（github.com/SHYXIN/dsh-TUI，MIT）的安装、
 
 - `fork-main` = upstream main 最新 tip + 自研修复（每个修复一个 cherry-pick commit，进 fork-main 即发布候选）。
 - package.json version 保持与上游一致：fork 身份靠 git 提交区分，不靠版本号，也不自造版本号去碰版本闸。
-- fork 的 GitHub main 即产品线（`git push fork fork-main:main` 发布）。保留 GitHub fork 关系，方便随时 compare 上游。
+- fork 的 GitHub main 即产品线（`git push origin fork-main:main` 发布）。保留 GitHub fork 关系，方便随时 compare 上游。
+
+## 远端约定
+
+| 远端 | 指向 | 用途 |
+| --- | --- | --- |
+| `origin` | `github.com/SHYXIN/dsh-TUI` | 我的 fork，产品线发布目标 |
+| `upstream` | `github.com/ccch1mneyyy/dsh-TUI` | 上游，跟随 merge 的来源 |
+
+fresh clone 自己的 fork 天然只有 `origin`，补一条 `upstream` 即可。老 clone 若仍是「`origin`=上游 / `fork`=我的」（早期从上游 clone 再加 fork 的形态），一次性改名，分支跟踪会跟着搬：
+
+```bash
+git remote rename origin upstream && git remote rename fork origin
+```
 
 ## 安装（新机器 / 首次）
 
@@ -27,7 +40,9 @@ description: "dsh-tui hard fork（github.com/SHYXIN/dsh-TUI，MIT）的安装、
 
 ```bash
 git clone https://github.com/SHYXIN/dsh-TUI.git
-cd dsh-TUI && git checkout fork-main
+cd dsh-TUI
+git remote add upstream https://github.com/ccch1mneyyy/dsh-TUI.git   # fresh clone 只有 origin
+git switch -c fork-main --track origin/main                          # 远端为 main，本地产品线分支自建
 CI=true pnpm install --frozen-lockfile    # 无 TTY 报 purge 确认时需要 CI=true
 pnpm build                                # 全部构建门禁
 npm pack                                  # 产出 deepseek-harness-tui-dsh-tui-<版本>.tgz
@@ -40,11 +55,11 @@ npm i -g ./deepseek-harness-tui-dsh-tui-<版本>.tgz
 git fetch upstream && git checkout fork-main && git merge upstream/main   # 真实 merge（fork-main 携带自有 delta，不是 ff）
 CI=true pnpm install --frozen-lockfile && pnpm build && npm pack
 npm i -g ./<新 tarball>
-git push fork fork-main:main            # 发布到 GitHub
+git push origin fork-main:main          # 发布到 GitHub
 git branch -f main upstream/main        # 本地 main（review 基线）顺手刷新
 ```
 
-- `fork-main` 跟踪 `fork/main`（不是 upstream/main）——跟踪没对齐先补：`git branch fork-main --set-upstream-to=fork/main`
+- `fork-main` 跟踪 `origin/main`（不是 upstream/main）——跟踪没对齐先补：`git branch fork-main --set-upstream-to=origin/main`
 - 跟随频率：官方发版或有需要的上游改动时即可，无需定期空跑
 
 ## 回滚（一条命令回官方）
