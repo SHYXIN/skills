@@ -1,7 +1,9 @@
 ---
 name: setup-claude-code
 description: "在一台新机器上初始化 Claude Code 的关键设置：skipWebFetchPreflight（跳过 WebFetch 域名预检，解决国内网络下 'Unable to verify if domain is safe to fetch' 报错）、permissions.defaultMode: bypassPermissions（完全权限，不再弹确认框），以及可选的 windows-mcp 注册（已装则跳过，未装转交 setup-windows-mcp）。幂等改写 ~/.claude/settings.json，含 JSON 校验。首次配置 Claude Code、或 WebFetch 报域名校验错误、或想关掉权限确认框时使用。"
----# Claude Code 设置初始化（skipWebFetchPreflight + bypassPermissions）
+---
+
+# Claude Code 设置初始化（skipWebFetchPreflight + bypassPermissions）
 
 ## 这个 skill 解决什么
 

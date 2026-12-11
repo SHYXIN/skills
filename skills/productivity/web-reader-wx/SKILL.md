@@ -1,7 +1,9 @@
 ---
 name: web-reader-wx
 description: 网页读取工具路由器：在 WebFetch、lightpanda MCP、opencli browser 之间按任务性质一次选对。抓取/读取网页内容、JS 渲染页面、网页截图、网页交互（点击/填表）、WebFetch 失败换工具时使用。
----# 网页读取路由器（web-reader-wx）
+---
+
+# 网页读取路由器（web-reader-wx）
 
 三个工具共享一个裁决顺序：先判任务性质，再选工具。每次运行走同一条路径：
 
