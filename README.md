@@ -15,8 +15,8 @@
 在任意终端（PowerShell / CMD / bash）逐条执行：
 
 ```bash
-# 1) 安装 cn-skills-cli（国内镜像加速）
-npm install -g cn-skills-cli --registry=https://registry.npmmirror.com
+# 1) 安装 cn-skills-cli（国内镜像加速；@latest 保证拿到最新 CLI）
+npm install -g cn-skills-cli@latest --registry=https://registry.npmmirror.com
 
 # 2) 安装本仓库技能（自动走 Gitee）
 cn-skills add SHYXIN/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh

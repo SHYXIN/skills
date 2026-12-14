@@ -18,11 +18,12 @@ set -euo pipefail
 
 AGENTS="${1:-codebuddy,claude-code,codex,workbuddy,opencode,dsh}"
 
-# 确保 cn-skills-cli 已安装（国内用 npmmirror 加速）
-if ! command -v cn-skills >/dev/null 2>&1; then
-  echo "📦 安装 cn-skills-cli（国内镜像）..."
-  npm install -g cn-skills-cli --registry=https://registry.npmmirror.com
-fi
+# cn-skills-cli 每次都升到最新（国内用 npmmirror 加速）
+# 幂等：已是最新时 npm 只做一次版本查询、不做实际改动。
+# dsh 目标、稀疏拉取等能力都挂在 CLI 版本上（见上一条注释），旧版会静默装错或跳过。
+echo "📦 升级 cn-skills-cli 到最新（国内镜像）..."
+npm install -g cn-skills-cli@latest --registry=https://registry.npmmirror.com
+echo "   当前版本：$(cn-skills --version 2>/dev/null || echo '未知')"
 
 echo "📦 安装 SHYXIN/skills (Gitee) -> $AGENTS"
 cn-skills add SHYXIN/skills --copy --yes --global --agent "$AGENTS"
