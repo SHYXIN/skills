@@ -4,7 +4,7 @@
 
 > 国内用户（免翻墙）请改用 [`cn-skills-cli`](https://github.com/SHYXIN/cn-skills-cli)，从 Gitee 镜像拉取，用法见仓库 README 的「国内安装」。本文档面向可直接访问 GitHub 的环境。
 
-全文示例均基于本仓库 `SHYXIN/skills`，默认装到 `codebuddy claude-code codex`（全局）。本仓库统一用**复制安装**（命令带 `--copy`，各 agent 目录写独立副本、不依赖软链）。把 `SHYXIN/skills` 换成任意 `owner/repo` 即可用于其他技能集。
+全文示例均基于本仓库 `SHYXIN/skills`，默认装到 `codebuddy claude-code codex`（全局；此处为示例的精简清单，仓库实际默认见 README）。本仓库统一用**复制安装**（命令带 `--copy`，各 agent 目录写独立副本、不依赖软链）。把 `SHYXIN/skills` 换成任意 `owner/repo` 即可用于其他技能集。
 
 ## 命令总览
 
@@ -54,7 +54,7 @@ npx skills add mattpocock/skills -g -a codebuddy -y
 npx skills add https://github.com/SHYXIN/skills
 ```
 
-> **非交互环境（agent 代跑 / CI）**：不带 `-y` 且未显式指定 agent 时，`add` 会弹交互选择，在非 TTY 环境下直接报 `SKILLS_PROMPT_REQUIRES_TTY` 且什么都不装。这类环境下命令必须补 `-y` + 显式 `-a <agents>`（或 `--agent '*'`）。上面的裸命令仅适合人在自己的终端里跑（2026-11-20 实测踩坑）。
+> **非交互环境（agent 代跑 / CI）**：不带 `-y` 且未显式指定 agent 时，`add` 会弹交互选择，在非 TTY 环境下直接报 `SKILLS_PROMPT_REQUIRES_TTY` 且什么都不装。这类环境下命令必须补 `-y` + 显式 `-a <agents>`（或 `--agent '*'`）。上面的裸命令仅适合人在自己的终端里跑。
 
 ### 来源格式（Source Formats）
 

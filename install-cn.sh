@@ -20,7 +20,7 @@ AGENTS="${1:-codebuddy,claude-code,codex,workbuddy,opencode,dsh}"
 
 # cn-skills-cli 每次都升到最新（国内用 npmmirror 加速）
 # 幂等：已是最新时 npm 只做一次版本查询、不做实际改动。
-# dsh 目标、稀疏拉取等能力都挂在 CLI 版本上（见上一条注释），旧版会静默装错或跳过。
+# dsh 目标、稀疏拉取等能力都挂在 CLI 版本上；脚本已自动升到最新。
 echo "📦 升级 cn-skills-cli 到最新（国内镜像）..."
 npm install -g cn-skills-cli@latest --registry=https://registry.npmmirror.com
 echo "   当前版本：$(cn-skills --version 2>/dev/null || echo '未知')"

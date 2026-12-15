@@ -6,7 +6,7 @@
 
 ## 国内安装（免翻墙，推荐）
 
-本仓库已镜像到 Gitee（`theshyxin/skills`），配合 [cn-skills-cli](https://github.com/SHYXIN/cn-skills-cli) 可从 Gitee 拉取，**无需翻墙**。`cn-skills-cli` 已内置别名：`SHYXIN/skills` / `mattpocock/skills` 会自动路由到 Gitee 镜像（需 `cn-skills-cli >= 0.1.10`；`cn-skills update` 需 `>= 0.1.15`）。
+本仓库已镜像到 Gitee（`theshyxin/skills`），配合 [cn-skills-cli](https://github.com/SHYXIN/cn-skills-cli) 可从 Gitee 拉取，**无需翻墙**。仓库主平台是 CNB（`shy-xin/skills`），推送后自动镜像到 GitHub 与 Gitee（流向与密钥见 [MIRROR.md](MIRROR.md)）。`cn-skills-cli` 已内置别名：`SHYXIN/skills` / `mattpocock/skills` 会自动路由到 Gitee 镜像。
 
 > **Windows 用户请直接看「方式一 · 手动命令」**——纯 npm + cn-skills 命令，PowerShell / CMD / Git Bash 通吃，无需 bash。下面的「一键脚本」是 bash 脚本，仅适用于 macOS / Linux / 装了 Git Bash 的 Windows。
 
@@ -31,8 +31,7 @@ cn-skills add mattpocock/skills --copy --yes --global --agent codebuddy,claude-c
 npm install -g @jackwener/opencli --registry=https://registry.npmmirror.com
 cn-skills add jackwener/opencli --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 注意：还需手动装 Chrome 扩展（无法静默安装）：
-# https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk
+# 注意：还需手动装 Chrome 扩展（无法静默安装），见下文 opencli 一节
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
 
 # 6) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
@@ -55,9 +54,9 @@ cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes -
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
-> 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（`cn-skills-cli >= 0.1.22`，dsh-doc/dsh-tui-guide 的稀疏拉取要求）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
+> 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（dsh-doc/dsh-tui-guide 走稀疏拉取）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
 > 低频推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
-> 列表里的 `dsh` = **DeepexiWorks 桌面端**（需 `cn-skills-cli >= 0.1.25`），装到桌面端活跃账号的 `<DSH home>/skills`；没装桌面端会自动跳过，详见「方式二」下的说明。
+> 列表里的 `dsh` = **DeepexiWorks 桌面端**；装到哪个目录、各版本怎么读，见「方式二」下的说明。
 
 **方式二 · 一键脚本（macOS / Linux / Git Bash）**
 
@@ -69,7 +68,7 @@ git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bas
 
 默认装到 `codebuddy,claude-code,codex,workbuddy,opencode,dsh`（全局；未装 DeepexiWorks 的机器会自动跳过 `dsh`）。
 
-> `dsh` 目标 = **DeepexiWorks 桌面端**（需 `cn-skills-cli >= 0.1.25`）。它把技能复制到桌面端**当前活跃账号**的 `<DSH home>/skills`，即「发现 → 已安装技能」读取的位置；本机没装桌面端（或从没启动过）时会自动跳过，不报错、也不在当前目录留下东西；桌面端切换账号后需重跑一次。
+> `dsh` 目标 = **DeepexiWorks 桌面端**。它把技能复制到桌面端**当前活跃账号**的 `<DSH home>/skills`，即「发现 → 已安装技能」读取的位置；本机没装桌面端（或从没启动过）时会自动跳过，不报错、也不在当前目录留下东西；桌面端切换账号后需重跑一次。
 
 自定义 agent 列表（逗号分隔）：
 
@@ -86,7 +85,7 @@ cn-skills update            # 更新全部（lock 记录里的 skills）
 cn-skills update socratic-tutor   # 只更新某个
 ```
 
-> 需 `cn-skills-cli >= 0.1.15`。通过 `cn-skills add` 安装的技能会自动记录 lock；`npx skills add` 装的也能更新（兼容读取同一份 `~/skills-lock.json`）。
+> 通过 `cn-skills add` 安装的技能会自动记录 lock；`npx skills add` 装的也能更新（兼容读取同一份 `~/skills-lock.json`）。
 
 ## 国外安装（GitHub + npx skills）
 
@@ -141,14 +140,13 @@ npx skills@latest add mattpocock/skills -y --copy -g -a codebuddy claude-code co
 npm install -g @jackwener/opencli
 npx skills@latest add jackwener/opencli -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
-# last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（引擎要求 Python 3.12+，装完运行 /setup-last30days）
+# last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（装完运行 /setup-last30days）
 npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
 # icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或把已有目录审计重构为 ICM
 npx skills@latest add RinDig/icm-architect -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
-# 注意：还需手动装 Chrome 扩展（无法静默安装）：
-# https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk
+# 注意：还需手动装 Chrome 扩展（无法静默安装），见下文 opencli 一节
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
 ```
 
@@ -166,7 +164,7 @@ npx skills@latest add mattpocock/skills -y --copy -g -a codebuddy claude-code co
 
 ### humanlayer/skills (show-me)
 
-[humanlayer/skills](https://github.com/humanlayer/skills) 中的 **show-me** 技能：讲解当前主题时自动配简洁图表、代码形状草图和聚焦的 HTML artifact。一键脚本已默认只安装 show-me；如需单独安装：
+[humanlayer/skills](https://github.com/humanlayer/skills) 中的 **show-me** 技能：讲解当前主题时自动配简洁图表、代码形状草图和聚焦的 HTML artifact。国外一键脚本（`install.sh`）默认安装；国内 `install-cn.sh` 不含，如需请单独安装：
 
 ```bash
 npx skills@latest add humanlayer/skills --skill show-me -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
@@ -182,10 +180,10 @@ npx skills@latest add humanlayer/skills --skill show-me -y --copy -g -a codebudd
 npx skills@latest add backnotprop/pstack -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 ```
 
-pstack 还随附 `poteto-agent` 与 `Comment Sicko` 两个子代理定义（在 `agents/` 下），但 `npx skills` 只安装 `skills/` 里的技能，**子代理不会自动落地**。缺失时 poteto-mode 会降级为"普通子代理 + 固定前缀"运行（pstack 的 Harness 章节写明此路径），功能可用，只是不复用 `poteto-agent` 的完整读取流程。国内安装走 Gitee 镜像仓 `theshyxin/pstack`（默认分支当前对应冻结版 `v0.15.15`，每周自动同步上游，冻结 tag 见仓内 `refs/tags`）。注意用**完整 Gitee URL**：`cn-skills` 的 `owner/repo` 简写会解析到 GitHub，而 `npx skills` 从 Gitee 拉取会被反爬 403：
+pstack 还随附 `poteto-agent` 与 `Comment Sicko` 两个子代理定义（在 `agents/` 下），但 `npx skills` 只安装 `skills/` 里的技能，**子代理不会自动落地**。缺失时 poteto-mode 会降级为"普通子代理 + 固定前缀"运行（pstack 的 Harness 章节写明此路径），功能可用，只是不复用 `poteto-agent` 的完整读取流程。国内安装走 Gitee 镜像仓 `theshyxin/pstack`（默认分支当前对应冻结版 `v0.15.15`，每周自动同步上游，冻结 tag 见仓内 `refs/tags`）。注意必须用**完整 Gitee URL**（`owner/repo` 简写会解析到 GitHub，从 Gitee 拉取也会被反爬）：
 
 ```bash
-cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent codebuddy,claude-code,codex
+cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 ### opencli
@@ -323,7 +321,7 @@ npx astryx init && npx astryx theme add neutral
 
 ### DSH 官方技能（dsh-doc / dsh-tui-guide）
 
-[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（MIT）官方 agent preset 自带的 **dsh-doc**：DSH 本体的问答导游——功能、profile 配置、插件、技能机制的问题从**本机安装版**文档与源码作答（前提：本机装有 DSH）。[ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) 的 **dsh-tui-guide**：DSH 全屏终端 TUI 的使用手册（键位、斜杠命令、配置、主题）。**不随一键脚本安装**——受众是装了 DSH 的机器，需要时单独安装：
+[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（MIT）官方 agent preset 自带的 **dsh-doc**：DSH 本体的问答导游——功能、profile 配置、插件、技能机制的问题从**本机安装版**文档与源码作答（前提：本机装有 DSH）。[ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) 的 **dsh-tui-guide**：DSH 全屏终端 TUI 的使用手册（键位、斜杠命令、配置、主题）。**不随国外一键脚本安装**；国内 `install-cn.sh` 已包含，如需单独安装：
 
 ```bash
 # dsh-doc：DSH 本体问答（前提：本机装有 DSH）
@@ -333,7 +331,7 @@ cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes -
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
-> ⚡ 两个仓库都不小（harness 211 MiB / dsh-TUI 53 MiB），**需 cn-skills-cli ≥ 0.1.22**：稀疏拉取只检出技能目录（实测 dsh-doc 6 秒级），旧版会整仓浅克隆（2 分半）。`npx skills` 暂无此优化（上游整仓克隆，harness 直装不现实）；国外环境可用 tree 链接直装单枚技能，仍需克隆整仓、量力而行。harness 仓库另带的技能是 DSH 仓库贡献者的开发流程件（dsh-code-review、dsh-pr-description 等），外部用户无需安装。
+> ⚡ 两个仓库都不小（harness 211 MiB / dsh-TUI 53 MiB），**走稀疏拉取**：只检出技能目录，不支持时退化为整仓浅克隆。`npx skills` 暂无此优化（上游整仓克隆，harness 直装不现实）；国外环境可用 tree 链接直装单枚技能，仍需克隆整仓、量力而行。harness 仓库另带的技能是 DSH 仓库贡献者的开发流程件（dsh-code-review、dsh-pr-description 等），外部用户无需安装。
 
 ### 同名技能：tdd / teach
 
@@ -380,7 +378,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 ### 搜索
 
-- **web-reader-wx** — 网页读取工具路由器：按任务性质在 WebFetch（静态最省）、lightpanda MCP（JS 渲染+匿名交互）、opencli browser（真实 Chrome 登录态+像素截图）之间一次选对，附降级链与反模式；含 lightpanda 在 189 的部署事实（Docker 9223→9222、引擎不热加载）与 opencli browser 分工要点。
+- **web-reader-wx** — 网页读取工具路由器：按任务性质在 WebFetch（静态最省）、lightpanda MCP（JS 渲染+匿名交互）、opencli browser（真实 Chrome 登录态+像素截图）之间一次选对，附降级链与反模式；含 lightpanda 的部署事实与 opencli browser 分工要点。
 
 ### 效率
 
@@ -412,8 +410,8 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 - **set-worktrunk** — worktrunk（git worktree 管理 CLI，为并行 AI agent 设计）的一次性安装配置：winget 安装、PATH 验证、shell 集成、Windows Terminal wt.exe 撞名提醒（本机用 git-wt）、NTFS 下 CoW 构建缓存不可用说明。装完即结束，日常操作归 worktree skill。
 - **set-douyin-open-cli** — 抖音开放 CLI（douyin-open-cli，官方原生二进制 + 自带 Skill）的新机器安装配置：免 Node/免管理员，Windows 走 install.ps1 -AddToPath、macOS/Linux 走 install.sh，覆盖扫码授权（含 `--begin`/`--complete` 非阻塞流程）、`auth status` 验证、**登录即授予 22 个 scope 含发视频/发评论写权限**的告知纪律、Windows 不支持 `self update` 的升级路径与排障表。装完即结束，日常操作归官方 douyin-open-cli skill。
 - **oss-finder** — GitHub 项目发现：按贡献 / 选型 / 学习三种意图搜索、评估、推荐。贡献意图用 gh CLI 按默认画像（近期活跃、中等规模、带 good first issue）搜候选打分；选型和学习走「web 发现社区共识 → gh 验证硬指标」两段式，分别产出对比决策表与带阅读路径的推荐。
-- **oss-triage** — GitHub 开源贡献第二步：选 issue + 读代码。给定目标仓库，拉取 good first issue / help wanted 候选，筛掉已认领、有关联 PR、已过期的，浅克隆到 `C:/code_proj/github-proj/oss-proj/<owner>/<repo>` 读代码验证，输出「选题 + 改动方案」。
-- **oss-contribute** — GitHub 开源贡献第三步：fork → 改 → PR。在 `C:/code_proj/github-proj/oss-proj` 工作区建分支实现改动、本地验证、push 到自己的 fork、按上游 CONTRIBUTING 开 PR 并跟进 review；fork、push、PR、留言一律先确认。
+- **oss-triage** — GitHub 开源贡献第二步：选 issue + 读代码。给定目标仓库，拉取 good first issue / help wanted 候选，筛掉已认领、有关联 PR、已过期的，浅克隆到 `<workspace>/oss-proj/<owner>/<repo>` 读代码验证，输出「选题 + 改动方案」。
+- **oss-contribute** — GitHub 开源贡献第三步：fork → 改 → PR。在 `<workspace>/oss-proj` 工作区建分支实现改动、本地验证、push 到自己的 fork、按上游 CONTRIBUTING 开 PR 并跟进 review；fork、push、PR、留言一律先确认。
 
 - **writing-for-agents-wx** — 中文版写给 agent 的文档写作规范（skill / AGENTS.md / CLAUDE.md）：让 agent 每次走同一套过程，而非产出相同文本。覆盖 context pointer、信息层级、完成标准、引导词与删减等杠杆。
 
@@ -516,7 +514,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 ### 公司（已迁出）
 
-公司内部 dp-* 技能（DeepWorks 工具链：ask-dp / dp-ask-deepworks / dp-ask-teams / dp-eval-run / dp-session-forensics(-cloud) / dp-dev-bootstrap / dp-deepworks-dev-start / dp-knowledge-compile / dp-dth-key-setup / dp-console-admin）**已迁移到公司 GitLab [deepsense/skills](https://gitlab.deepexi.com/deepsense/skills) 的 `wangxin/` 目录**，本仓库不再维护。一键安装：`cn-skills add deepexi/skills/wangxin --copy --yes --global`（需内网权限，见上方「国内安装」第 9 步）。
+公司内部 dp-* 技能（DeepWorks 工具链：ask-dp / dp-ask-deepworks / dp-ask-teams / dp-eval-run / dp-session-forensics(-cloud) / dp-dev-bootstrap / dp-deepworks-dev-start / dp-knowledge-compile / dp-dth-key-setup / dp-console-admin）**已迁移到公司 GitLab [deepsense/skills](https://gitlab.deepexi.com/deepsense/skills) 的 `wangxin/` 目录**，本仓库不再维护。一键安装：`cn-skills add deepexi/skills/wangxin --copy --yes --global`（需内网权限，见上方「国内安装」的 dp-* 步骤）。
 
 ### 设计
 
