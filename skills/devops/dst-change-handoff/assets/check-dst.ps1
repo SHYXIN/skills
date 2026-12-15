@@ -1,5 +1,5 @@
 # dsh-tui fork status check (READ-ONLY).
-#   powershell -NoProfile -File check-dsh-tui.ps1 -Repo <path to the dsh-tui source clone>
+#   powershell -NoProfile -File check-dst.ps1 -Repo <path to the dsh-tui source clone>
 # Read-only by contract: it never writes, renames or deletes anything.
 # ASCII only: Windows PowerShell 5.1 reads .ps1 as ANSI, so non-ASCII text garbles.
 param(

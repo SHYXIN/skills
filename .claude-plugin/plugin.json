@@ -95,6 +95,6 @@
     "./skills/teaching/teach-wx",
     "./skills/web/firecrawl-usage",
     "./skills/web/modern-web-guidance-usage",
-    "./skills/devops/rescue-dsh-tui"
+    "./skills/devops/dst-change-handoff"
   ]
 }

@@ -471,7 +471,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 - **set-dsh-tui-panels** — 在 dsh-tui profile 上安装侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板）：准确 npm 包名（gitlab/gitee 必须 @theshyxin scope，无 scope 名被 npm 品牌拦截）、每面板前置（gh/glab CLI 登录、GITEE_TOKEN/CNB_TOKEN 用户级环境变量、公司 GitLab instanceUrl patch）、验收键位（Ctrl+B 胶囊列 + R/Enter/1-N/a/f）、tag→CI 发版套路与三大坑（manifest 同步 bump / patch name=包名 / 新包 CDN 传播）。dsh-tui 能跑后补面板时用。手动调用（/set-dsh-tui-panels）。
 - **set-dsh-tui-fork** — dsh-tui hard fork（github.com/SHYXIN/dsh-TUI，MIT）的安装、更新、跟随上游与回滚：fork-main 产品线 = upstream main + 自研修复集；构建发布三步（pnpm build → npm pack → npm i -g tarball）；一条命令回滚官方版；真实 merge 跟随节奏；cutover 必须整包覆盖 profile 副本（只换 lib 会拼出混合包、启动报 no dsh-tui row）与版本闸注意。Use when 用户要在新机器装自己 fork 版的 dsh-tui、更新 fork 版、同步上游 main、回滚官方版、问 fork 与官方版怎么切换/共存，或报 fork 构建门禁本地红。官方版安装走 /set-dsh-tui；模型路由走 /set-dsh-models。
 
-- **rescue-dsh-tui** — dsh-tui 改坏之后的冷启动救援：先判层（dsh 本体 / 全局瘦壳 / 运行时副本 / 只是某个功能），再用只读自检脚本取证据，然后按「备份回滚 → git 重建 → 回官方版」由轻到重还原，最后三类判据验收；附带可直接交给另一个 agent（Codex 等）执行的还原手册模板。装/升级/跟随上游/cutover 的机械步骤引用 /set-dsh-tui-fork，本技能只管「坏了怎么修」。用户手动调用（/rescue-dsh-tui）。dsh-tui 起不来、报 no dsh-tui row、改完没生效、想留还原点或换 agent 接手时用。
+- **dst-change-handoff** — dsh-tui（含 dst / fork 版）改动的收口门与交接文档：每当可能弄坏这个包——覆盖运行时副本、换构建、升级依赖、改渲染/输入/渠道/设置、准备宣布完成——先写/更新一份自包含 MD（改了什么、验证跑到哪、哪些没验、怎么退回、判层自检脚本），另一个 agent 拿到这份 MD 就能冷启动排障或接手。自动触发：即将执行或刚执行完上述高风险动作、看到 no dsh-tui row / 混合包 / 版本错位、或用户说「改完了/收口/发布/升级 dsh-tui/fork」。装与升级的机械步骤在 /set-dsh-tui-fork。
 
 - **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
 - **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
@@ -631,7 +631,7 @@ skills/
 │   ├── set-dsh-tui/  # DSH CLI 安装 + TUI 配置（profile 体系→凭据服务→模型 patch→权限→TUI 插件豁免安装）
 │   ├── set-dsh-tui-panels/  # 侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板安装与配置）
 │   ├── set-dsh-tui-fork/  # dsh-tui hard fork 安装/更新/跟随/回滚（fork-main 产品线，tarball 发布）
-│   ├── rescue-dsh-tui/  # dsh-tui 改坏后的冷启动救援（判层→取证→备份/git/官方三路还原→验收→交接手册模板）
+│   ├── dst-change-handoff/  # dsh-tui 改动的收口门与交接单（自动触发：可能弄坏包的动作；产出一份自包含 MD）
 │   ├── set-dsh-models/  # DSH 模型路由配置与排障（patch 模板 / 两行 schema / 症状速查 / 禁用内置官方路由 / orca acp 特例）
 │   ├── set-skill-stack/  # 技能栈目录 + 按需真装（基线/按需两级目录表 + 按需安装器 + 对账）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
