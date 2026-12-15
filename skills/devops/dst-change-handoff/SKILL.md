@@ -75,18 +75,20 @@ foreach ($f in 'package.json','cordis.patch.yml','cordis.yml') { Copy-Item (Join
 按改动面选验证（完整矩阵以仓库 `AGENTS.md` / `docs/contributing.md` 为准，这里只列常跑的）：
 
 ```powershell
-npx tsc -p tsconfig.json                       # 类型门，任何改动必跑
+pnpm compile                                   # 类型门 + 生成 lib/bundle（运行时读的是它）
 node --import tsx/esm scripts/<相关聚焦回归>     # 改动面最近的回归
 pnpm verify:build                              # 共享渲染 / 输入 / 渠道 / 设置类改动
 dsh-tui doctor                                 # 动了包或瘦壳时
 dsh --profile dsh-tui --dump-config            # 动了包内 patch / 入口时
 ```
 
+**别用 `npx tsc` 代替 `pnpm compile`**：`tsc` 只更新 `lib/types`，而包的 `exports.import` 指向 `lib/bundle`；bundle 由 `scripts/bundle-runtime.mjs` 生成，只挂在 `pnpm compile` 的末尾。少了这一步，源码改了、测试过了、运行时却是旧代码。
+
 三条判据全过才算完成：
 
-1. `tsc` exit 0；
+1. `pnpm compile` exit 0（等价类型门 + bundle 生成）；
 2. 改动面对应的聚焦回归 ALL PASS（把脚本名写进 MD）；
-3. `dump-config` exit 0 且无 `no dsh-tui row`；动了包则再加 `doctor` 全绿。
+3. `dump-config` exit 0 且无 `no dsh-tui row`；动了包则再加 `doctor` 全绿，并**在新 bundle 里搜到自己的改动标记**。
 
 **「模块能被 import」不算验证。** 未做的人工验证（真实终端 inline/fullscreen、窄宽度、真实后端）必须写进 MD 的「没跑什么」。
 
@@ -125,9 +127,11 @@ foreach ($f in 'package.json','cordis.patch.yml','cordis.yml') { Copy-Item (Join
 | 症状 | 原因 | 解法 |
 | --- | --- | --- |
 | `no dsh-tui row` | 只覆盖了 `lib/`，包内 `bin`/`cordis.patch.yml` 还是旧的 | 整包覆盖 |
+| **改完源码、运行时行为不变** | 包的 `exports.import` 指向 **`lib/bundle`**，而 `tsc` 只写 `lib/types`；bundle 由 `scripts/bundle-runtime.mjs` 生成，只在 `pnpm compile` 里被调用 | 跑 **`pnpm compile`**（不是 `npx tsc`）；覆盖后用 `Select-String -Path <pkg>\lib\bundle\* -Pattern '<新字符串>' -Recurse` 确认改动真进了 bundle |
 | 改完没生效 | 运行时在 profile 副本，进程不热更新 | 关掉所有窗口重开 |
 | `/settings` 看不到新设置项 | `lib/settings.json` 是生成物；或旧进程 | 整树覆盖 `lib/`；关旧窗口 |
 | 包内多一层 `xxx\xxx` | `Copy-Item` 目标已存在 | 用 `"$src\*"` 形式，或删嵌套后复验文件数 |
+| 覆盖后 `lib` 文件数比源码多 | 原地覆盖留下的旧 chunk（bundle 是内容哈希命名） | 先删 `lib` 再拷，或对齐文件数后清残留 |
 | 打开 `DSH_TUI_DEBUG` 后界面糊满 | 该变量经 stderr 补丁把调试行写到真终端 | 交互式 TUI 不要用；用专用开关（如 `DSH_TUI_DEBUG_GHOST`） |
 | 文本文件被改成 CRLF | `Set-Content` 默认 | 用 `[IO.File]::WriteAllText` + `UTF8Encoding($false)`，归一 `\n` |
 | 删除/改名被拒 | 运行中进程占用 | 先关窗口；或原地覆盖 |
