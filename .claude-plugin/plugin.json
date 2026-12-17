@@ -95,6 +95,7 @@
     "./skills/teaching/teach-wx",
     "./skills/web/firecrawl-usage",
     "./skills/web/modern-web-guidance-usage",
-    "./skills/devops/dst-change-handoff"
+    "./skills/devops/dst-change-handoff",
+    "./skills/productivity/setup-feishu-cli"
   ]
 }

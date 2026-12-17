@@ -441,6 +441,8 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 - **setup-dws** — 在一台新机器上配置 dws CLI（钉钉 Workspace CLI，npm 包 dingtalk-workspace-cli）：让 agent 操作钉钉消息/日历/文档/待办等 25+ 服务。覆盖 npm 安装、OAuth 扫码登录（认证 dws 自管，无需配环境变量）、auth status 验证与排障。手动调用（/setup-dws）。
 
+- **setup-feishu-cli** — 在一台新机器上配置飞书 CLI（lark-cli，npm 包 @larksuite/cli）——让 agent 能操作飞书消息/日历/云文档/多维表格/邮箱等。覆盖前置检查、安装与更新（lark-cli update）、官方 lark-* 技能包、config init / config bind 配置、OAuth 设备流登录与二维码、auth status 验证及常见排障（含 hermes 误判、缺 scope 等）。日常操作交给 lark-* 官方技能。手动调用（/setup-feishu-cli）。
+
 - **setup-tapd** — 在一台新机器上配置 tapd-cli（TAPD OpenAPI CLI）：覆盖从官方 cnb.cool 发版页获取 exe、用户级环境变量三件套（TAPD_API_ENDPOINT / TAPD_TOKEN / TAPD_WORKSPACE_IDS，个人访问令牌不进仓库）、只读命令验证与排障。手动调用（/setup-tapd）。
 
 - **setup-tencent-docs** — 在一台新机器上配置腾讯文档访问：安装官方 tencent-docs 技能、配置 TENCENT_DOCS_TOKEN 用户级环境变量（tokenUrl 页面自助获取）、API 连通性验证与排障。无本地 CLI，纯 token 认证。手动调用（/setup-tencent-docs）。
@@ -593,6 +595,7 @@ skills/
 │   ├── setup-windows-mcp/  # 新机器安装注册 Windows-MCP 桌面自动化（codebuddy/claude/codex 三件套）
 │   ├── setup-opencli/  # OpenCLI 浏览器桥接配置：CLI + Chrome 扩展 + doctor 验证
 │   ├── setup-dws/  # 钉钉 dws CLI：npm 安装 + OAuth 扫码登录（认证自管，零环境变量）
+│   ├── setup-feishu-cli/  # 飞书 lark-cli：安装/更新 + 官方 lark-* 技能包 + config init/bind + 设备流登录 + 排障
 │   ├── setup-tapd/  # TAPD tapd-cli：官方发版页 exe + 用户级 env 三件套（endpoint/token/workspace）
 │   ├── setup-tencent-docs/  # 腾讯文档：官方技能安装 + TENCENT_DOCS_TOKEN 用户级 env（无本地 CLI）
 │   ├── setup-claude-code/  # 新机器 Claude Code 关键设置：跳过 WebFetch 预检 + 完全权限 + windows-mcp 探测
