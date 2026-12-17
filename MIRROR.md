@@ -25,24 +25,27 @@ CNB 不会把仓库设置里的密钥注入 `.cnb.yml`，需用「密钥仓库�
 
 在 CNB 上 push `master` 即自动镜像到 GitHub 与 Gitee。直接推 GitHub 也行，会经 `mirror-to-gitee.yml` 兜底到 Gitee（不回推 CNB）。
 
-## 推荐搭配 pstack 的国内镜像
+## 推荐搭配 pstack 的国内镜像与自洽 agent 版
 
-「推荐搭配」里的 pstack 走独立仓库镜像，不随本仓库同步。链路是**镜像的镜像**：
+「推荐搭配」里的 pstack 走独立仓库，不随本仓库同步。链路是**镜像的镜像 + 定制层**：
 
 ```
 cursor/plugins/pstack (Cursor 原始)          ← 真·上游
    └─ 由 backnotprop 维护 → backnotprop/pstack (GitHub)
          main     = 叠加 harness 中立化改动
          upstream = 上游原样快照
-      └─ 本仓 GHA 定时同步（sync-pstack.yml）→ Gitee theshyxin/pstack  ← 国内安装源
+      └─ 本仓 GHA 定时同步（sync-pstack.yml）→ Gitee theshyxin/pstack
+            upstream ← backnotprop upstream（原始快照）
+            base     ← backnotprop main（harness 中立基础版）
+            main     = base + 定制层（自洽 agent 版，/sync-pstack 重建并强推）
 ```
 
-- `backnotprop/pstack` 本身就是 cursor/plugins/pstack 的镜像，其 `main` 已叠了 harness 中立化改动、`upstream` 分支存上游原样。我们只做**二级镜像**（backnotprop → Gitee），不直接对接 cursor 原始仓。
-- 上游 `backnotprop/pstack` **没有任何 tag/release**，且 `npx skills add` 不支持 `@tag`/`--ref`，所以国外安装只能跟默认分支（`main`）。
-- 国内源是我们自己掌控的 `theshyxin/pstack`，可享受「冻结版本」：本地验证后手工打 tag（当前冻结版 `v0.15.15` → `3a60467`）；因工具不支持 ref，安装脚本与文档引用的是默认分支（当前即指向 `v0.15.15`）。
-- **自动同步**：`.github/workflows/sync-pstack.yml` 每周一（UTC 03:00）自动拉 `backnotprop/pstack` 的 `main`+`upstream` 两个分支、`--force` 推到 Gitee，也可在 Actions 页手动 `workflow_dispatch` 触发。复用本仓已有的 `GITEE_SSH_KEY` 密钥（与 `mirror-to-gitee.yml` 同一把），无需新配置。
-- 同步**只动分支、不搬 tag**：`git clone --bare` 不带 `--tags`，冻结版本 tag 不会被上游覆盖或前移。
-- pstack 迭代快且有过破坏性改版（其 README 记有 0.15.3 锁旧模型配置的先例），**升级应为一次显式动作**：等自动同步拉下新分支 → 本地验一遍 → 再手工打新 tag 并改脚本文档引用。
+- `backnotprop/pstack` 本身就是 cursor/plugins/pstack 的镜像，其 `main` 已叠了 harness 中立化改动、`upstream` 分支存上游原样。本仓 GHA 只做二级原样镜像，不直接对接 cursor 原始仓。
+- **GHA 只维护 `upstream` 与 `base`，绝不写 `main`**，避免覆盖自洽定制层。每周一（UTC 03:00）自动拉 `backnotprop/pstack` 的 `upstream` 与 `main`、分别 `--force` 推到 Gitee `upstream` 与 `base`，也可在 Actions 页手动 `workflow_dispatch` 触发。复用本仓已有的 `GITEE_SSH_KEY` 密钥（与 `mirror-to-gitee.yml` 同一把），无需新配置。
+- **Gitee `main` = 自洽 agent 版**，由本仓库的 `/sync-pstack` 技能（`skills/pstack/sync-pstack/`）在本地从 `base` 重建：把与 matt 冲突的 `tdd`/`teach` 改名为 `tdd-pstack`/`teach-pstack` 并重写 pstack 内部全部引用，默认 harness 从 Cursor 改为通用 agent（`~/.agents/`），然后强推 Gitee `main`；推完自动用 `cn-skills add` 同步本机（`--no-install` 可跳过）。脚本带 dry-run 与改写自检，锚点失配会直接报错。
+- 上游 `backnotprop/pstack` 没有 tag/release，且 `npx skills add` 不支持 `@tag`/`--ref`：国外安装直接跟 `backnotprop/pstack` 的 `main`（原名 tdd/teach，仍与 matt 重名，安装顺序见 README）；国内安装跟 Gitee 自洽版 `main`。
+- 同步**只动分支、不搬 tag**：冻结版本 tag 不会被上游覆盖或前移。
+- pstack 迭代快且有过破坏性改版（其 README 记有 0.15.3 锁旧模型配置的先例），升级仍是显式动作：GHA 拉下新 `upstream`/`base` 后，本地跑一次 `/sync-pstack`（建议先 `--dry-run`）验证再推 `main`；需要冻结版时再手工打 tag。
 
 ## 参考来源 / References
 

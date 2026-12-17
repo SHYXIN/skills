@@ -1,23 +1,24 @@
 # pstack
 
-从 [pstack](https://github.com/backnotprop/pstack)（作者 Lauren Tan / poteto）挑选过来的技能副本，用于和推荐搭配 `mattpocock/skills` 里的同名技能**并存**。
+pstack 相关的发布与同步技能；pstack 本体（60 个技能）不再以手工副本形式放进本仓库，而是由 Gitee 的 [`theshyxin/pstack`](https://gitee.com/theshyxin/pstack) 承载自洽的 agent 版。
 
-## 为什么有这个 bucket
+## 为什么不在本仓库放副本
 
-推荐搭配之间只有两个技能重名：`tdd` 和 `teach`，都发生在 pstack 与 `mattpocock/skills` 之间。`npx skills` / `cn-skills` 把技能平铺到同一目录（`~/.agents/skills/<name>`），**同名后装者胜、无冲突提示**。本仓库的安装脚本把 matt 放在 pstack 之后，于是 `tdd` / `teach` 默认采用 matt 版。
+pstack 与 `mattpocock/skills` 只有两个同名技能：`tdd` 和 `teach`。以前这里放了两份改名副本（`tdd-pstack` / `teach-pstack`）手工跟上游同步，容易过时且只覆盖这两个技能。
 
-但有时仍想用 pstack 的那两个版本，所以在这里放两份**改名副本**：
+现在改为在 Gitee 仓 `theshyxin/pstack` 的 `main` 上统一生成**自洽 agent 版**：
 
-| 本 bucket 目录 | frontmatter `name` | 来源 | 对应 matt 版的 `tdd` / `teach` |
-| --- | --- | --- | --- |
-| `tdd-pstack/` | `tdd-pstack` | pstack `skills/tdd` | 与 matt `tdd` 并存 |
-| `teach-pstack/` | `teach-pstack` | pstack `skills/teach` | 与 matt `teach` 并存 |
+- `tdd` / `teach` 改名为 `tdd-pstack` / `teach-pstack`，pstack 内部所有引用（路由表、相对链接、playbook、docs）同步改写，不再指到 matt 版；
+- 默认 harness 从 Cursor 改为通用 agent（`~/.agents/pstack-models.md`、`~/.agents/skills/`），Cursor 仍保留为可选项；
+- 其余 58 个技能保持上游原名；matt 版的 `tdd` / `teach` 不再被覆盖。
 
-安装后效果：`tdd` / `teach` = matt 版，`tdd-pstack` / `teach-pstack` = pstack 版，四者互不覆盖。
+分支分工：Gitee `upstream` / `base` 由 GitHub Action 自动镜像 `backnotprop/pstack` 原始分支；`main` 由本目录的 `sync-pstack` 技能从 `base` 重建并强推。
+
+## 本目录技能
+
+- **sync-pstack** — 重建 Gitee `main` 自洽版并同步到本机 agent 目录。手动调用 `/sync-pstack`，详见 [sync-pstack/SKILL.md](./sync-pstack/SKILL.md)。
 
 ## 维护约定
 
-- 内容为 pstack 原样复制，**仅改 frontmatter `name`**（加 `-pstack` 后缀），其余不动。
-- 复制源为 pstack 权威仓 `backnotprop/pstack` 的冻结版 `v0.15.15`（commit `3a60467`）。升级时从新冻结版重新复制对应目录，再改回 `name`。
-- 这是**改名副本**，不是镜像：上游 pstack 更新不会自动流入这里，需按上面规则手工同步。
-- 两个技能都是「锦上添花」性质的自洽副本：`tdd-pstack` 单文件无内部引用；`teach-pstack` 引用 pstack 自有的 `how` / `why`，整包 pstack 仍会装着，引用不断。
+- 改定制层只改 `sync-pstack/scripts/sync_pstack.py`（及 SKILL.md 里的锚点说明），然后重跑 `/sync-pstack`；不要手改 Gitee `main`。
+- 上游改动导致脚本锚点失配时，脚本会报错而不是静默跳过；按报错更新对应 `*_OLD` 片段。

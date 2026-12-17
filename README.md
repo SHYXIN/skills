@@ -21,10 +21,10 @@ npm install -g cn-skills-cli@latest --registry=https://registry.npmmirror.com
 # 2) 安装本仓库技能（自动走 Gitee）
 cn-skills add SHYXIN/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 3) 安装推荐搭配 pstack 整包（Gitee 镜像仓 theshyxin/pstack，用完整 URL；当前冻结版 v0.15.15）
+# 3) 安装推荐搭配 pstack 整包（Gitee 自洽 agent 版 theshyxin/pstack，用完整 URL；已内置 tdd-pstack/teach-pstack）
 cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 4) 安装推荐搭配 mattpocock/skills（Gitee 镜像；放最后，使 tdd/teach 采用 matt 版，见下「同名技能」）
+# 4) 安装推荐搭配 mattpocock/skills（Gitee 镜像；pstack 自洽版已改名，安装顺序不再影响 tdd/teach）
 cn-skills add mattpocock/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 5) 安装 opencli CLI + 全部 opencli 技能（让 agent 操控日常 Chrome；CLI 已装则跳过 npm 那步）
@@ -101,7 +101,7 @@ cn-skills update socratic-tutor   # 只更新某个
 curl -fsSL https://raw.githubusercontent.com/SHYXIN/skills/master/install.sh | bash
 ```
 
-脚本会远程拉取并直接运行，依次安装本仓库技能与基线推荐搭配（**mattpocock/skills 置于 pstack 之后**，以便 `tdd`/`teach` 采用 matt 版——见「同名技能」一节），默认装到 `codebuddy claude-code codex hermes-agent opencode`（全局）。低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转按需，见随包的 set-skill-stack 技能。
+脚本会远程拉取并直接运行，依次安装本仓库技能与基线推荐搭配（国外安装的 `backnotprop/pstack` 仍用原名 `tdd`/`teach`，所以 **mattpocock/skills 置于 pstack 之后**以采用 matt 版；国内 Gitee 自洽版已改名为 `tdd-pstack`/`teach-pstack`，无此顺序要求——见「同名技能」一节），默认装到 `codebuddy claude-code codex hermes-agent opencode`（全局）。低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转按需，见随包的 set-skill-stack 技能。
 
 自定义 agent 列表：
 
@@ -172,7 +172,7 @@ npx skills@latest add humanlayer/skills --skill show-me -y --copy -g -a codebudd
 
 ### pstack
 
-[backnotprop/pstack](https://github.com/backnotprop/pstack) 是 [cursor/plugins](https://github.com/cursor/plugins) 的独立镜像，作者 Lauren Tan（poteto）。它是一套**方法论底座**：入口技能 `/poteto-mode` 会按任务匹配 playbook（bug fix / perf / feature / refactoring / prototype / shipping / 无人值守等 23 个），再按步骤调 `/how`、`/why`、`/architect`、`/arena`、`/swarm`、`/interrogate`、`/tdd`、`/unslop` 等技能，并用 24 条 principle 作为判断标准。核心主张是"走得快先扎得深"，写更少但更高质量的代码，用可验证的工作换取自如的并行。
+[backnotprop/pstack](https://github.com/backnotprop/pstack) 是 [cursor/plugins](https://github.com/cursor/plugins) 的独立镜像，作者 Lauren Tan（poteto）。它是一套**方法论底座**：入口技能 `/poteto-mode` 会按任务匹配 playbook（bug fix / perf / feature / refactoring / prototype / shipping / 无人值守等 23 个），再按步骤调 `/how`、`/why`、`/architect`、`/arena`、`/swarm`、`/interrogate`、`/tdd-pstack`、`/unslop` 等技能，并用 24 条 principle 作为判断标准。核心主张是"走得快先扎得深"，写更少但更高质量的代码，用可验证的工作换取自如的并行。
 
 本仓库按**整包**安装。pstack 自带 `unslop`，因此不再单独安装 `cursor/plugins` 的 unslop（两者同源，独立安装会导致同名技能双副本、更新/卸载互相打架）。一键脚本已默认安装；如需单独安装：
 
@@ -180,11 +180,13 @@ npx skills@latest add humanlayer/skills --skill show-me -y --copy -g -a codebudd
 npx skills@latest add backnotprop/pstack -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 ```
 
-pstack 还随附 `poteto-agent` 与 `Comment Sicko` 两个子代理定义（在 `agents/` 下），但 `npx skills` 只安装 `skills/` 里的技能，**子代理不会自动落地**。缺失时 poteto-mode 会降级为"普通子代理 + 固定前缀"运行（pstack 的 Harness 章节写明此路径），功能可用，只是不复用 `poteto-agent` 的完整读取流程。国内安装走 Gitee 镜像仓 `theshyxin/pstack`（默认分支当前对应冻结版 `v0.15.15`，每周自动同步上游，冻结 tag 见仓内 `refs/tags`）。注意必须用**完整 Gitee URL**（`owner/repo` 简写会解析到 GitHub，从 Gitee 拉取也会被反爬）：
+pstack 还随附 `poteto-agent` 与 `Comment Sicko` 两个子代理定义（在 `agents/` 下），但 `npx skills` 只安装 `skills/` 里的技能，**子代理不会自动落地**。缺失时 poteto-mode 会降级为"普通子代理 + 固定前缀"运行（pstack 的 Harness 章节写明此路径），功能可用，只是不复用 `poteto-agent` 的完整读取流程。国内安装走 Gitee 的**自洽 agent 版** `theshyxin/pstack`（`main` 由 `/sync-pstack` 从 `base` 重建：`tdd`/`teach` 改名 `tdd-pstack`/`teach-pstack`、默认 harness 从 Cursor 改为通用 agent，详见 [AGENT-EDITION.md](https://gitee.com/theshyxin/pstack/blob/main/AGENT-EDITION.md)；每周 GHA 只同步原始 `upstream`/`base` 分支，不碰 `main`，冻结 tag 见仓内 `refs/tags`）。注意必须用**完整 Gitee URL**（`owner/repo` 简写会解析到 GitHub，从 Gitee 拉取也会被反爬）：
 
 ```bash
 cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
+
+要跟随上游更新国内自洽版并同步本机，用本仓库的 `/sync-pstack` 技能（见下方 pstack 分类）。
 
 ### opencli
 
@@ -335,16 +337,17 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 ### 同名技能：tdd / teach
 
-推荐搭配之间只有两个技能重名，都发生在 pstack 与 mattpocock/skills 之间：
+pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 | 技能 | pstack 版 | matt 版 |
 |------|-----------|---------|
 | `tdd` | 精简版「TDD Bug Fix」，仅在明确要求或存在便宜测试点时触发 | 完整 red-green-refactor 参考（含 tests/mocking 指南），被 matt 的 `/implement`、`/ask-matt` 内部依赖 |
 | `teach` | 一次性讲清某段代码/变更（内部跑 `/how`、`/why`） | 有状态、跨多次会话的学习工作区 |
 
-`npx skills` / `cn-skills` 把技能平铺到同一目录（`~/.agents/skills/<name>`），**同名后装者胜、无冲突提示**。因此本仓库的安装顺序**特意把 mattpocock/skills 放在 pstack 之后**，让 matt 版的 `tdd`/`teach` 覆盖 pstack 版（matt 版语义更完整且被其工作流内部引用）。pstack 的这两个是单文件，会被 matt 的多文件版本干净覆盖，不留残渣。
+`npx skills` / `cn-skills` 把技能平铺到同一目录（`~/.agents/skills/<name>`），**同名后装者胜、无冲突提示**。
 
-若你更想要 pstack 版，把 `install.sh` / `install-cn.sh` 里的 pstack 块移到 matt 块**之后**即可（后装者胜）。
+- **国内 Gitee 自洽版**（`cn-skills add https://gitee.com/theshyxin/pstack`）：`main` 由 `/sync-pstack` 从 `base` 重建，pstack 的 `tdd`/`teach` 已改为 `tdd-pstack`/`teach-pstack`，pstack 内部引用也全部改指向新名字；matt 版仍是 `tdd`/`teach`，两者互不覆盖，安装顺序无关。
+- **国外上游版**（`backnotprop/pstack`）：仍使用原名 `tdd`/`teach`，所以 `install.sh` 仍把 mattpocock/skills 放在 pstack 之后，让 matt 版生效；想要 pstack 版就调换两块顺序（后装者胜）。
 
 ## npx skills 用法
 
@@ -509,12 +512,11 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 - **fastapi-starlette-admin** — 给 FastAPI 项目快速集成 starlette-admin 管理面板。自动检测项目结构（从零开始 or 已有项目），处理 async/sync 引擎双轨制，生成完整的 admin 配置（含 AuthProvider、ModelView、batch actions、自定义 Dashboard、i18n 语言切换），标注 database.py 和 main.py 的修改点。基于真实项目经验，包含 11 条踩坑记录。
 
-### pstack（同名技能副本）
+### pstack（同步与自洽版）
 
-> 从 pstack 挑选、改名后与 `mattpocock/skills` 的同名技能**并存**。安装后 `tdd`/`teach` 仍是 matt 版，这两个是 pstack 版。详见 [skills/pstack/README.md](./skills/pstack/README.md)。
+> Gitee 的 `theshyxin/pstack` 由本分类的 `sync-pstack` 维护自洽 agent 版；旧的 `tdd-pstack`/`teach-pstack` 手工副本已移除（现在随 Gitee `main` 内置）。详见 [skills/pstack/README.md](./skills/pstack/README.md)。
 
-- **tdd-pstack** — pstack 版 TDD Bug Fix：只在有明确、便宜的测试落点时，把 bug 先写成失败测试再改产品代码；测试难写/昂贵/依赖端到端时明确跳过，用最接近的可执行回归检查替代。与 matt 版 `tdd`（完整 red-green-refactor 参考）并存。
-- **teach-pstack** — pstack 版 Teach：把一段工作讲清楚让人真正理解。内部运行 pstack 自有的 `how` / `why` 技能，把结果揉成一段平实讲解；只在用户想被「讲明白」时触发，不改动任何东西。与 matt 版 `teach`（跨会话有状态学习区）并存。
+- **sync-pstack** — 同步并重建 Gitee 上的 pstack 自洽 agent 版（theshyxin/pstack 的 main），再把最新版装到本机各 agent。main 由 base（backnotprop/pstack 的 harness 中立镜像）加定制层生成：把与 matt 冲突的 tdd/teach 改名为 tdd-pstack/teach-pstack 并重写 pstack 内部全部引用，默认 harness 从 Cursor 改为通用 agent（~/.agents/）。支持 --dry-run / --no-install / --agents。用户手动调用（/sync-pstack）。
 
 ### 公司（已迁出）
 
@@ -616,9 +618,8 @@ skills/
 │   └── webshot/        # HTML → PNG 截图（浏览器无头渲染，自动探测 Edge/Chrome）
 ├── backend/           # 后端开发类技能
 │   └── fastapi-starlette-admin/  # FastAPI + starlette-admin 快速集成
-├── pstack/            # pstack 同名技能副本（改名后与 matt 版并存）
-│   ├── tdd-pstack/    # pstack 版 TDD Bug Fix（与 matt 的 tdd 并存）
-│   └── teach-pstack/  # pstack 版 Teach（与 matt 的 teach 并存）
+├── pstack/            # pstack 自洽版同步（Gitee main 重建 + 本机安装）
+│   └── sync-pstack/   # 从 base 重建自洽 agent 版（tdd/teach 改名 + 重写引用 + Cursor→通用 agent）
 ├── cnb/               # CNB 平台相关技能（建仓/提交/PR/流水线入口）
 │   └── cnb-token/  # CNB 访问令牌初始化（PAT 创建+持久化，建仓前置）
 ├── web/               # 网页抓取 / Web 开发知识类技能

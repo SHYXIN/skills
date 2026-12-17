@@ -28,13 +28,12 @@ echo "   当前版本：$(cn-skills --version 2>/dev/null || echo '未知')"
 echo "📦 安装 SHYXIN/skills (Gitee) -> $AGENTS"
 cn-skills add SHYXIN/skills --copy --yes --global --agent "$AGENTS"
 
-# pstack 整包，从 Gitee 镜像仓拉取（默认分支当前对应冻结版 v0.15.15；冻结 tag 见仓内 refs/tags）
+# pstack 整包，从 Gitee 拉取自洽 agent 版（tdd/teach 已改名 tdd-pstack/teach-pstack，默认 harness 为通用 agent）
 # 用完整 gitee URL：cn-skills 的 owner/repo 简写会解析到 GitHub，而 npx skills 从 Gitee 拉取会被反爬 403
-echo "📦 安装 pstack 整包 (Gitee 镜像 theshyxin/pstack) -> $AGENTS"
+echo "📦 安装 pstack 整包 (Gitee 自洽版 theshyxin/pstack) -> $AGENTS"
 cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent "$AGENTS"
 
-# mattpocock/skills 放在 pstack 之后：同名技能 tdd/teach 后装者胜，这里让 matt 版覆盖 pstack 版
-# （matt 的 tdd/teach 带额外参考文件且被其 /implement、/ask-matt 内部依赖，语义更完整）
+# mattpocock/skills：pstack 自洽版已把 tdd/teach 改名为 tdd-pstack/teach-pstack，这里装 matt 的 tdd/teach 不重名；顺序保留不影响结果
 echo "📦 安装 mattpocock/skills (Gitee 镜像) -> $AGENTS"
 cn-skills add mattpocock/skills --copy --yes --global --agent "$AGENTS"
 

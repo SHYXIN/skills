@@ -19,8 +19,8 @@ description: "技能栈的目录与按需安装器：维护推荐技能栈的全
 | 件 | 来源 | 说明 |
 | --- | --- | --- |
 | SHYXIN/skills 本体 | 本仓库（国内走 Gitee 镜像） | 所有自研技能随包，含本技能 |
-| pstack 整包 | 国内 `https://gitee.com/theshyxin/pstack`（冻结版）/ 国外 `backnotprop/pstack` | poteto-mode 路由 + playbook/principle |
-| mattpocock/skills | `mattpocock/skills` | 必须排在 pstack 之后装：同名 tdd/teach 后装者胜 |
+| pstack 整包 | 国内 `https://gitee.com/theshyxin/pstack`（自洽 agent 版）/ 国外 `backnotprop/pstack` | poteto-mode 路由 + playbook/principle；国内版 tdd/teach 已改名 tdd-pstack/teach-pstack、默认通用 agent |
+| mattpocock/skills | `mattpocock/skills` | 与 pstack 并存；国外上游 pstack 仍用原名 tdd/teach，需排在 pstack 之后装（国内自洽版无此顺序要求） |
 | opencli CLI + 全部 opencli 技能 | npm `@jackwener/opencli` + `jackwener/opencli` | 操控日常 Chrome；Chrome 扩展须手动装，装完 `opencli doctor`，细节见 /setup-opencli |
 | anysearch | `anysearch-ai/anysearch-skill` | 实时搜索引擎 |
 | last30days | `mvanhorn/last30days-skill` | 话题深挖；装完必跑 /setup-last30days（引擎要 Python 3.12+） |

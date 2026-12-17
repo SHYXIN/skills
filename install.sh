@@ -25,12 +25,13 @@ npx skills@latest add SHYXIN/skills -y --copy -g -a $AGENTS
 echo "📦 安装 humanlayer/skills show-me (推荐搭配) -> agents: $AGENTS"
 npx skills@latest add humanlayer/skills --skill show-me -y --copy -g -a $AGENTS
 
-# pstack 整包（poteto-mode 路由 + 23 playbook + 24 principle，自带 unslop，故不再单独装 cursor/plugins）
+# pstack 整包（国外上游 backnotprop/pstack，仍用原名 tdd/teach；自带 unslop，故不再单独装 cursor/plugins）
 echo "📦 安装 pstack (推荐搭配，整包) -> agents: $AGENTS"
 npx skills@latest add backnotprop/pstack -y --copy -g -a $AGENTS
 
-# mattpocock/skills 放在 pstack 之后：同名技能 tdd/teach 后装者胜，这里让 matt 版覆盖 pstack 版
+# mattpocock/skills 放在 pstack 之后：国外上游 pstack 用原名 tdd/teach，后装者胜，这里让 matt 版覆盖 pstack 版
 # （matt 的 tdd/teach 带额外参考文件且被其 /implement、/ask-matt 内部依赖，语义更完整）
+# 国内 Gitee 自洽版已把 pstack 的 tdd/teach 改名为 tdd-pstack/teach-pstack，无此顺序要求
 echo "📦 安装 mattpocock/skills (推荐搭配) -> agents: $AGENTS"
 npx skills@latest add mattpocock/skills -y --copy -g -a $AGENTS
 

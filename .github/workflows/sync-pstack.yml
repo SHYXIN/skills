@@ -1,14 +1,18 @@
 name: Sync pstack to Gitee
 
-# 把上游镜像 backnotprop/pstack 的分支（main + upstream）同步到国内 Gitee 镜像
-# theshyxin/pstack，供 cn-skills 免翻墙安装。
+# 把上游镜像 backnotprop/pstack 的两个原始分支同步到国内 Gitee 镜像 theshyxin/pstack，
+# 供自洽 agent 版重建与 cn-skills 免翻墙安装。
 #
-# 背景：backnotprop/pstack 本身是 cursor/plugins/pstack 的镜像，其 main 分支
-# 叠了 harness 中立化改动、upstream 分支为上游原样。本仓库（wangxin/skills）
-# 已是 CNB→GitHub→Gitee 的主镜像，pstack 作为独立仓随本仓节奏单独同步。
+# 背景与分支分工：
+#   - backnotprop/pstack 是 cursor/plugins/pstack 的镜像（main 叠了 harness 中立化改动，
+#     upstream 为上游原样）。
+#   - Gitee upstream ← backnotprop upstream（原始快照）
+#   - Gitee base     ← backnotprop main（harness 中立基础版，原样）
+#   - Gitee main     = 自洽 agent 版（tdd/teach 改名 tdd-pstack/teach-pstack、默认 Cursor→通用 agent），
+#                      由 SHYXIN/skills 的 /sync-pstack 技能从 base 重建并强推。
 #
-# 只镜像分支，不动 tag：冻结版本 tag（如 v0.15.9）是升级的显式动作，需本地
-# 验证后再手工打，避免坏版本自动扩散。详见 MIRROR.md。
+# 本工作流**绝不写 Gitee main**，否则会覆盖自洽定制层。只维护 upstream 与 base。
+# 只镜像分支，不动 tag：冻结版本 tag 是升级的显式动作，需本地验证后再手工打。
 on:
   schedule:
     - cron: '0 3 * * 1'   # 每周一 03:00 UTC（北京时间 11:00）
@@ -21,7 +25,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Mirror upstream pstack to Gitee
+      - name: Mirror upstream pstack to Gitee (upstream + base)
         env:
           GITEE_SSH_KEY: ${{ secrets.GITEE_SSH_KEY }}
         run: |
@@ -40,31 +44,35 @@ jobs:
           git clone --bare https://github.com/backnotprop/pstack.git pstack.git
           cd pstack.git
 
+          sha() { git rev-parse "$1" 2>/dev/null || true; }
+
           # 记录同步前的 Gitee 分支 sha，用于对比
-          before_main=$(git ls-remote https://gitee.com/theshyxin/pstack.git refs/heads/main | cut -f1 || true)
           before_upstream=$(git ls-remote https://gitee.com/theshyxin/pstack.git refs/heads/upstream | cut -f1 || true)
-          after_main=$(git rev-parse main)
-          after_upstream=$(git rev-parse upstream)
+          before_base=$(git ls-remote https://gitee.com/theshyxin/pstack.git refs/heads/base | cut -f1 || true)
+          after_upstream=$(sha upstream)
+          after_base=$(sha main)
           version=$(git show main:.cursor-plugin/plugin.json | grep -o '"version"[^,]*' | head -1 || true)
 
-          # 只推 main + upstream 分支；--force：镜像语义，上游为唯一真源
+          # 只推 upstream 与 base 分支；--force：镜像语义，上游为唯一真源。
+          # 注意：不推 main（main 是自洽 agent 版，由 /sync-pstack 生成）。
           git push git@gitee.com:theshyxin/pstack.git \
-            main:main \
             upstream:upstream \
+            main:base \
             --force
 
           # 输出对比到 job summary
           {
-            echo "## pstack → Gitee 同步"
+            echo "## pstack → Gitee 同步（原始分支）"
             echo ""
             echo "| 分支 | 同步前 | 同步后 | 变化 |"
             echo "|------|--------|--------|------|"
-            if [ "$before_main" = "$after_main" ]; then s="—"; else s="✅ 已更新"; fi
-            echo "| main | \`${before_main:-（空）}\` | \`$after_main\` | $s |"
             if [ "$before_upstream" = "$after_upstream" ]; then s="—"; else s="✅ 已更新"; fi
             echo "| upstream | \`${before_upstream:-（空）}\` | \`$after_upstream\` | $s |"
+            if [ "$before_base" = "$after_base" ]; then s="—"; else s="✅ 已更新"; fi
+            echo "| base | \`${before_base:-（空）}\` | \`$after_base\` | $s |"
             echo ""
             echo "当前版本：$version"
             echo ""
+            echo "> Gitee \`main\`（自洽 agent 版）不在此工作流内：如需跟随新 base，请本地运行 \`/sync-pstack\` 重建并强推 main。"
             echo "> tag 不随本同步移动；冻结版本需本地验证后手工打（见 MIRROR.md）。"
           } >> "$GITHUB_STEP_SUMMARY"

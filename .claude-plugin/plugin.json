@@ -84,8 +84,6 @@
     "./skills/productivity/where-am-i-wx",
     "./skills/productivity/worktree",
     "./skills/productivity/writing-for-agents-wx",
-    "./skills/pstack/tdd-pstack",
-    "./skills/pstack/teach-pstack",
     "./skills/skill-curator",
     "./skills/teaching/eli5-zh",
     "./skills/teaching/learn-by-doing",
@@ -96,6 +94,7 @@
     "./skills/web/firecrawl-usage",
     "./skills/web/modern-web-guidance-usage",
     "./skills/devops/dst-change-handoff",
-    "./skills/productivity/setup-feishu-cli"
+    "./skills/productivity/setup-feishu-cli",
+    "./skills/pstack/sync-pstack"
   ]
 }
