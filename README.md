@@ -55,7 +55,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 ```
 
 > 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（dsh-doc/dsh-tui-guide 走稀疏拉取）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
-> 低频推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
+> 低频推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Orca 三件套）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
 > 列表里的 `dsh` = **DeepexiWorks 桌面端**；装到哪个目录、各版本怎么读，见「方式二」下的说明。
 
 **方式二 · 一键脚本（macOS / Linux / Git Bash）**
@@ -403,7 +403,6 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **step-card-wx** — 生成保姆级测试/操作步骤卡，让不看代码的人也能照着走并把结果交回判定。基础档=通用操作指引（分步+命令原文+说明）；验收档=叠加排雷第0步+每步预期结果+测试者/判定者分离闭环。用于"给我测试步骤""怎么测""写个操作指引""验收步骤卡"等场景。
 - **rust-windows-setup** — Windows 上安装 Rust 工具链（含需要 C 编译器的项目，如 rusqlite）。覆盖 rustup 国内镜像加速、Missing manifest 修复、MinGW/MSVC 选择、dlltool/ld 的 PATH 坑。在 Windows 配 Rust 环境或遇到 'Missing manifest' / 'dlltool not found' 报错时使用。
 
-- **setup-windows-mcp** — 在新 Windows 电脑上安装并注册 Windows-MCP（Windows 桌面自动化 MCP server：截屏、点击、UI 树、浏览器控制）。覆盖 codebuddy / claude / codex 三 CLI 的一次性配置，含国内网络加速（uv 安装镜像 + PyPI 镜像）与 register-all.sh 一键注册脚本。不需要 clone 源码，uvx 直接从 PyPI 拉包。
 
 - **ssh-key-setup** — 新机器 SSH 密钥初始化。生成一对 ed25519 密钥（一机一钥），登记到任意多个远端 git 服务（gitLab / GitHub / Gitee 等），逐一 `ssh -T` 验证，清除旧 https/PAT 凭据残留。全中文引导，不自动上传密钥（由用户粘贴入库），含 4 条踩坑记录（CRLF、老 sshd、2FA 绕过、一机一钥）。
 - **sync-workbuddy** — 把技能仓库的本地克隆同步（复制覆盖）到 WorkBuddy 的 `~/.workbuddy/skills/`。WorkBuddy 不在 `npx skills` 支持的 agent 列表里，故用脚本直接复制；只增改、永不删除目标目录中已有技能（第三方/商店安装的不受影响）。适用于改完 skill 后同步到本机 WorkBuddy、新电脑初始化 WorkBuddy 环境。
@@ -450,9 +449,8 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **setup-tencent-docs** — 在一台新机器上配置腾讯文档访问：安装官方 tencent-docs 技能、配置 TENCENT_DOCS_TOKEN 用户级环境变量（tokenUrl 页面自助获取）、API 连通性验证与排障。无本地 CLI，纯 token 认证。手动调用（/setup-tencent-docs）。
 
-- **setup-claude-code** — 在新机器上初始化 Claude Code 关键设置：`skipWebFetchPreflight`（跳过 WebFetch 域名预检，解决国内网络 "Unable to verify if domain is safe to fetch" 报错）、`permissions.defaultMode: bypassPermissions`（完全权限免确认框），以及可选的 windows-mcp 注册探测（已装跳过、未装转交 setup-windows-mcp）。幂等改写 `~/.claude/settings.json`，含 JSON 校验、生效条件说明与 5 条踩坑记录。手动调用（/setup-claude-code）。
+- **setup-claude-code** — 在新机器上初始化 Claude Code 关键设置：`skipWebFetchPreflight`（跳过 WebFetch 域名预检，解决国内网络 "Unable to verify if domain is safe to fetch" 报错）、`permissions.defaultMode: bypassPermissions`（完全权限免确认框）。幂等改写 `~/.claude/settings.json`，含 JSON 校验、生效条件说明与 5 条踩坑记录。手动调用（/setup-claude-code）。
 
-- **setup-agent-desktop** — 在新 Windows 电脑上安装并配置 agent-desktop（Vercel Labs 跨平台桌面 GUI 自动化 CLI：UIA 无障碍树快照 + headless 语义操作 + @ref 寻址，Rust 实现、npm 分发）。覆盖 npm 安装与 postinstall 修复（Git Bash 走 JS wrapper 多 125ms）、status 验证、内置版本匹配指南加载、MCP 注册探针（正式版可能无 `mcp` 子命令，README main 超前于发布，先探针再注册）、记事本无头冒烟与 9 条排障（含快照带出隐私内容的处置纪律）。手动调用（/setup-agent-desktop）。
 
 - **setup-last30days** — 在一台新机器上配置 last30days 研究技能（mvanhorn/last30days-skill，话题深挖：过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论，ai-daily-brief 的深挖搭档）。覆盖 Python 3.12+ 解析（LAST30DAYS_PYTHON 用户级环境变量，含 pyenv 版本过旧/shim 损坏等坑）、~/.config/last30days/.env 最小配置（SETUP_COMPLETE=true 跳过 setup wizard）、--diagnose 免费源健康检查与 --quick 冒烟、国内网络下 Reddit/网页搜索不可用的替代策略。手动调用（/setup-last30days）。
 
@@ -480,6 +478,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
 - **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
+- **set-orca** — 安装 Orca 客户端并只补装 3 个官方技能（`orca-cli` / `orca-computer-use` / `orchestration`）：检测 `orca` CLI、缺客户端时下载官方安装包并启动安装、用 `orca skills install` 幂等写入 `~/.agents/skills` 并链接各 agent、验证；不装其余 8 个 Orca 技能。作为按需项，通过 `/set-orca` 手动调用。
 - **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入它：Windows 两条安装路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 速查、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。记忆内容迁移导入配对用 /agent-memory-sync。
 
 - **gitlab** — GitLab 平台操作技能（只做平台层，本地 git 流程归 branch-management）：MR 创建/查看/合并/关闭/rebase、指定审核者(reviewer)与指派人(assignee)、labels/milestone、approve 与评论讨论；MR 之外的 REST API 调用、CI pipeline 查询、tag/发布操作、分支保护（protected_branches 禁直推）、token/凭据获取；内置 glab 优先 + 挂死/误报 422 时改 curl + PRIVATE-TOKEN 直连 API 的兜底，以及合并前 merge-tree 冲突预检。通用化不绑定实例，本机/公司特有信息隔离在 references/。凡是涉及 GitLab 实例、GitLab API、MR、pipeline、tag、分支保护、凭据的任务触发。
@@ -594,14 +593,12 @@ skills/
 │   ├── cn-brief-wx/  # 中文简报：把 agent 的英文步骤/工具调用/输出翻译成中文复述
 │   ├── research-wx/  # 中文版研究：后台 agent 调研一手来源，结论带出处存进仓库
 │   ├── rust-windows-setup/  # Windows 上稳健安装 Rust 工具链（含 C 编译器依赖，如 rusqlite）
-│   ├── setup-windows-mcp/  # 新机器安装注册 Windows-MCP 桌面自动化（codebuddy/claude/codex 三件套）
 │   ├── setup-opencli/  # OpenCLI 浏览器桥接配置：CLI + Chrome 扩展 + doctor 验证
 │   ├── setup-dws/  # 钉钉 dws CLI：npm 安装 + OAuth 扫码登录（认证自管，零环境变量）
 │   ├── setup-feishu-cli/  # 飞书 lark-cli：安装/更新 + 官方 lark-* 技能包 + config init/bind + 设备流登录 + 排障
 │   ├── setup-tapd/  # TAPD tapd-cli：官方发版页 exe + 用户级 env 三件套（endpoint/token/workspace）
 │   ├── setup-tencent-docs/  # 腾讯文档：官方技能安装 + TENCENT_DOCS_TOKEN 用户级 env（无本地 CLI）
-│   ├── setup-claude-code/  # 新机器 Claude Code 关键设置：跳过 WebFetch 预检 + 完全权限 + windows-mcp 探测
-│   ├── setup-agent-desktop/  # agent-desktop CLI：npm 安装 + postinstall 修复 + MCP 探针 + 记事本无头冒烟
+│   ├── setup-claude-code/  # 新机器 Claude Code 关键设置：跳过 WebFetch 预检 + 完全权限
 │   ├── setup-last30days/  # last30days 研究技能环境配置：LAST30DAYS_PYTHON 解析 + 最小配置 + diagnose/冒烟 + 国内网络替代策略
 │   ├── setup-cli-hub/  # CLI-Anything/CLI-Hub：hub 双分支安装（uv tool / pyenv 直装）+ meta-skill + 冒烟 + 三大坑
 │   ├── setup-git-bash/  # 把 Git Bash 注册进 Windows Terminal：固定 GUID 幂等写入 + 备份校验回滚 + fragment 备选
@@ -637,6 +634,7 @@ skills/
 │   ├── set-dsh-tui-fork/  # dsh-tui hard fork 安装/更新/跟随/回滚（fork-main 产品线，tarball 发布）
 │   ├── dst-change-handoff/  # dsh-tui 改动的收口门与交接单（自动触发：可能弄坏包的动作；产出一份自包含 MD）
 │   ├── set-dsh-models/  # DSH 模型路由配置与排障（patch 模板 / 两行 schema / 症状速查 / 禁用内置官方路由 / orca acp 特例）
+│   ├── set-orca/  # Orca 客户端 + 3 个官方技能按需安装（orca-cli / orca-computer-use / orchestration）
 │   ├── set-skill-stack/  # 技能栈目录 + 按需真装（基线/按需两级目录表 + 按需安装器 + 对账）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
 │   └── repo-init/  # 仓库初始化引导器（新仓 0→1 / 存量补缺 / 分支保护）

@@ -25,7 +25,7 @@
   "coreRuntimes": [
     { "manager": "manual", "packageId": "nvm4w", "command": "nvm", "version": "1.2.2", "note": "node 走 nvm4w 管理，装 node 前先装它：choco install nvm 或 winget nvm-windows。装好后再 nvm install 22 lts" },
     { "manager": "manual", "packageId": "python-3.12", "command": "python", "version": "3.12.13", "note": "本机走 uv 管理的 python（~/.local/bin），非 winget 包。新机建议: winget install Python.Python.3.12 或 uv python install 3.12" },
-    { "manager": "manual", "packageId": "uv", "command": "uvx", "version": null, "note": "windows-mcp 等 MCP server 的启动器；官方安装器装到 ~/.local/bin：powershell -c \"irm https://astral.sh/uv/install.ps1 | iex\"" },
+    { "manager": "manual", "packageId": "uv", "command": "uvx", "version": null, "note": "MCP server / Python CLI 的启动器；官方安装器装到 ~/.local/bin：powershell -c \"irm https://astral.sh/uv/install.ps1 | iex\"" },
     { "manager": "winget", "packageId": "Microsoft.WindowsTerminal", "command": "wt", "version": null, "note": "可选；默认 shell 体验" }
   ]
 }

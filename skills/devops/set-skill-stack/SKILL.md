@@ -38,6 +38,7 @@ description: "技能栈的目录与按需安装器：维护推荐技能栈的全
 | rea | `cn-skills add morluto/rea --copy --yes --global --agent <agents>` | 全栈逆向的技能说明书（轻量无依赖） | 要真逆向时另装 MCP 本体 `npx rea-agents setup`（重型件） | SKILL.md 可加载 |
 | agent-reach | `cn-skills add Panniantong/Agent-Reach --copy --yes --global --agent <agents>` | 15 平台互联网访问路由（搜索/社媒/GitHub/招聘/金融） | `pip install agent-reach` + 各平台凭据，按其 SKILL.md 走 doctor | `agent-reach doctor` |
 | asd-ste100 | `cn-skills add danyuchn/asd-ste100-skill --copy --yes --global --agent <agents>` | 受控英语改写给 agent 消费的英文文本，防误读 | 无 | 装入即用 |
+| Orca CLI + computer use + orchestration | 运行 `/set-orca`（缺 Orca 客户端时先按技能下载安装官方客户端；装好后执行 `orca skills install --skill orca-cli --skill orca-computer-use --skill orchestration`） | 桌面 GUI 自动化（accessibility tree）+ Orca 多 worker 编排 | 需 Orca 客户端；只装这 3 个，勿用 `--all` | `orca skills install ... --dry-run` 显示 keep；`~/.agents/skills/{orca-cli,orca-computer-use,orchestration}/SKILL.md` 存在 |
 
 ## 按需真装流程
 
