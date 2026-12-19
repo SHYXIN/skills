@@ -69,4 +69,4 @@ orca skills get orca-cli
 
 - 本技能只负责 Orca 客户端与这 3 个官方技能的安装/校验；日常 Orca 使用见 `orca-cli`、`orca-computer-use`、`orchestration`。
 - 不安装 `orca-emulator*`、`orca-jira`、`orca-linear`、`jira-tickets`、`linear-tickets`、`orca-per-workspace-env`、`orca-plugin-authoring` 等其他 Orca 技能。
-- 不再维护 Windows-MCP / agent-desktop 两套独立 GUI 自动化方案；桌面 GUI 自动化统一走 Orca computer-use。
+- 不再维护其他桌面 GUI 自动化方案；桌面 GUI 自动化统一走 Orca computer-use。
