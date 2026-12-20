@@ -95,6 +95,7 @@
     "./skills/web/modern-web-guidance-usage",
     "./skills/devops/dst-change-handoff",
     "./skills/productivity/setup-feishu-cli",
-    "./skills/pstack/sync-pstack"
+    "./skills/pstack/sync-pstack",
+    "./skills/productivity/set-freefall"
   ]
 }
