@@ -363,7 +363,6 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **learn-by-minimal** — 从最小实例学起。用「最小可运行/可体验实例 → 逐部件点亮 → 全景可视化」的方法，带用户学会任何可拆解的知识或系统（代码框架、算法、协议、业务流程…）。先生成最小 demo 与一张 Mermaid 组件学习地图（按依赖排序），再逐个点亮部件、扩展 demo、高亮地图节点，每步用有深度的选择题/判断题校验理解，最终地图长成完整结构图即全景可视化。进度按主题存于 `~/.learn-by-minimal/<主题>/`，支持跨会话续学。
 
-- **teach-wx** — 中文优先的技术学习 skill。用于快速了解技术概念、阅读 GitHub 仓库/代码库、系统学习某个主题、澄清技术问题，或生成可复习的 HTML lesson。默认初始化学习区、主线讲课产出 HTML，节奏可调；可运行示例按主题性质判定：实操型（学库/API）配 examples/，概念型（原理/架构）用「架构观察」章节（tui-diagram 风格字符图 + 值得读的资料清单）替代；专业名词保留英文或常用缩写，但必须用中文解释其作用和边界。
 
 - **mental-map** — 领域地图师。攻克概念型学科（有理论体系、有学术争议的领域）的三阶段 skill：全量灌料（候选材料清单确认制）→ 画地图（提取专家共享的 5 个心智模型 + 3 处根本性分歧 + 共识/开放问题，产出独立可复习的 map.md）→ 自测陪练（10 道区分"真懂与背书"的鉴别题，一次一题，答错触发追问纠错）。产物按主题落盘 `learning/<主题>/`。不适用于实操型技能（学 Rust/K8s 靠动手）和单点概念澄清。user-invoked。
 
@@ -500,18 +499,15 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **agent-memory-sync** — 各 agent 历史记忆 → engram 增量同步器：混合扫描（codebuddy 双层记忆 + claude/codex/DSH/WorkBuddy 探测点 + 兜底特征扫描，清单人肉勾选）、按工作区分库（project 名推断）、内容指纹增量只灌新增变更、首跑 --reconcile 对账已有条目、AGENTS.md 指引段幂等生成、跨项目纪律类 global scope 约定。md 源只读，写入只进 engram。换新机迁移记忆、定期同步、接新记忆源时用。手动调用（/agent-memory-sync）。
 
-- **alias** — 通用短名登记：用户嫌实体全名长（专家/仓库/服务器/任务/项目…）时，agent 批量推荐尽量短的名字（❓+➡️ emoji 格式，单字母/单汉字优先，撞名顺延），确认后登记进全局 ~/.alias-registry.json，之后用户直接打短名，agent 查表解析。任何 agent（codebuddy/claude/codex…）通用。
 
 - **engram-usage** — engram 记忆库日常使用手册：存结论/决策/踩坑前先 search 查重；高级操作（查重/合并/时间线/tui）。装机走 /set-engram。
 
 ### 前端开发
 
 - **astryx-usage** — Meta 开源设计系统 Astryx（React 19+/StyleX，Beta）的 agent 使用元工作流：何时用（前端任务且项目未 init 时建议接入）、五步工作流（build → template → component → doctor --built 交付门禁）、agent 向 CLI flag（--json/--dense/--zh）、实测坑（模板依赖不代装、init 产物命名与文档出入、Beta 漂移）。明确不覆盖组件 API——运行时以项目 AGENTS.md 与 `astryx docs`/`search` 为准。手动调用（/astryx-usage）。
-- **miniprogram-iconfont** — 微信小程序 Iconfont 图标集成。从 iconfont.cn 挑选下载图标，自动替换字体文件、更新 CSS、扫描并替换 WXML/JS 中的 emoji 为 iconfont 类名。引导式交互 + 自动化脚本，覆盖完整的图标集成流程。
 
 ### 后端开发
 
-- **fastapi-starlette-admin** — 给 FastAPI 项目快速集成 starlette-admin 管理面板。自动检测项目结构（从零开始 or 已有项目），处理 async/sync 引擎双轨制，生成完整的 admin 配置（含 AuthProvider、ModelView、batch actions、自定义 Dashboard、i18n 语言切换），标注 database.py 和 main.py 的修改点。基于真实项目经验，包含 11 条踩坑记录。
 
 ### pstack（同步与自洽版）
 
@@ -547,7 +543,6 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 skills/
 ├── teaching/          # 教学类技能
 │   ├── socratic-tutor/
-│   ├── teach-wx/
 │   ├── eli5-zh/
 │   ├── learn-by-minimal/
 │   ├── mental-map/
@@ -610,7 +605,6 @@ skills/
 │   └── show-me-wx/  # 通用结果导览：产物地图 + 图示 + 游览路线（save 可落盘，不限代码）
 ├── frontend/           # 前端开发类技能
 │   ├── astryx-usage/  # Astryx 设计系统 agent 元工作流：何时 init + 五步循环 + agent flag + 实测坑（不覆盖组件 API）
-│   └── miniprogram-iconfont/  # 小程序 Iconfont 图标更新
 ├── design/            # 设计 / 可视化类技能
 │   ├── visualise/      # 内联可视化渲染（SVG/HTML/Chart.js，含 references/ 规范）
 │   ├── visual-verdict/ # 截图 vs 参考图 结构化视觉 QA 判定
@@ -619,7 +613,6 @@ skills/
 │   ├── image-to-svg-flowchart/ # 图片流程图 → 可编辑 SVG + 交互 HTML（cv2 测坐标 + 通用 layout）
 │   └── webshot/        # HTML → PNG 截图（浏览器无头渲染，自动探测 Edge/Chrome）
 ├── backend/           # 后端开发类技能
-│   └── fastapi-starlette-admin/  # FastAPI + starlette-admin 快速集成
 ├── pstack/            # pstack 自洽版同步（Gitee main 重建 + 本机安装）
 │   └── sync-pstack/   # 从 base 重建自洽 agent 版（tdd/teach 改名 + 重写引用 + Cursor→通用 agent）
 ├── cnb/               # CNB 平台相关技能（建仓/提交/PR/流水线入口）
@@ -650,7 +643,6 @@ skills/
 │   ├── machine-snap/   # 机器级环境快照（CLI+MCP+PATH → manifest，新机 restore）
 │   ├── agent-memory-sync/ # 各 agent 记忆 → engram 增量同步（扫描→勾选→指纹增量→AGENTS.md 指引）
 │   ├── engram-usage/  # engram 记忆库日常使用手册（查重/合并/时间线）
-│   └── alias/          # 通用短名登记（实体起短名 → 全局登记表，跨 agent 解析）
 └── skill-curator/     # 技能市场策展（plugin.json / README / 磁盘三者一致）
 ```
 

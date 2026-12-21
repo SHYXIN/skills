@@ -1,7 +1,6 @@
 {
   "name": "shyxin-skills",
   "skills": [
-    "./skills/backend/fastapi-starlette-admin",
     "./skills/cnb/cnb-token",
     "./skills/design/excalidraw-diagram",
     "./skills/design/image-to-svg-flowchart",
@@ -25,9 +24,7 @@
     "./skills/devops/set-orca",
     "./skills/devops/set-skill-stack",
     "./skills/frontend/astryx-usage",
-    "./skills/frontend/miniprogram-iconfont",
     "./skills/personal/agent-memory-sync",
-    "./skills/personal/alias",
     "./skills/personal/engram-usage",
     "./skills/personal/machine-snap",
     "./skills/personal/weekly-report",
@@ -91,7 +88,6 @@
     "./skills/teaching/learn-by-minimal",
     "./skills/teaching/mental-map",
     "./skills/teaching/socratic-tutor",
-    "./skills/teaching/teach-wx",
     "./skills/web/firecrawl-usage",
     "./skills/web/modern-web-guidance-usage",
     "./skills/devops/dst-change-handoff",
