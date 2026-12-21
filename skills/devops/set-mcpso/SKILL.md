@@ -104,6 +104,20 @@ streamable-http 形态：
 - 验收：新会话里让 agent 调一次该 server 的工具（工具名以 `mcp__<serverName>__` 开头）；或看启动输出有没有该 server 的连接报错
 - 初始连接失败时 harness 仍会启动，只是工具不出现、并记一条错误
 
+**不打扰当前会话的验法（用 headless 一次性跑，实测通）**：
+
+```powershell
+# 1) 先确认 YAML 被接受、且新条目进了组合后的配置（不启动任何东西）
+dsh --profile headless --dump-config | Select-String "serverName"
+
+# 2) 一次性 task：让模型真的调那个工具，输出原样回来
+$env:DSH_PERMISSION_MODE = 'danger-full-access'
+$env:DTH_API_KEY = [Environment]::GetEnvironmentVariable('DTH_API_KEY','User')   # headless 走 tokenhub 时用；值不要打印
+dsh --profile headless --approval-policy never "调用 mcp__<serverName>__<tool> 工具，参数 message='ping-ok'，把返回原样打印"
+```
+
+实测样例：`io.github.modelcontextprotocol/server-everything`（npm `@modelcontextprotocol/server-everything`，stdio / npx）写进 headless profile 后，模型成功调用 `mcp__server-everything__echo`，返回 `Echo: ping-ok`；验完用备份恢复即可。
+
 ### 5. 回滚
 
 删掉加的 `- id: mcp-<serverName>` 块，或从 `.bak-*` 恢复，重启。
@@ -113,8 +127,9 @@ streamable-http 形态：
 - **`version=latest` 不带会误判「没结果」**：同一 server 的多版本会挤占 limit，见上。
 - **remote 只有 `remotes` 没有 `packages`**（或反过来）：脚本两种都处理，remotes 才会打印 yaml。
 - **sse 类型的 remote 不支持**：脚本会标 ⚠，别硬填。
-- **Windows 下 `command: npx`**：DSH 底层是 MCP SDK 的 `StdioClientTransport`（cross-spawn），预期能解析 `.cmd`；若启动报 ENOENT 再改 `npx.cmd` 或绝对路径。
+- **Windows 下 `command: npx`**：实测通（2026-12-21，server-everything 在 headless profile 上成功拉起并调通）。底层是 MCP SDK 的 `StdioClientTransport`（cross-spawn），能解析 `.cmd`；若哪天报 ENOENT 再改 `npx.cmd` 或绝对路径。
 - **npx 首次拉起要下载包**，慢或离线失败 → 看 stderr / 启动日志。
+- **headless profile 缺 `@deepseek-ai/dsh-hooks-claude-code`**：启动会打一条 `1 entry did not activate` 的 warning（全局 patch 里 orca 的 hook 插件），与 MCP 无关，忽略即可。
 - **环境清洗**：父进程里名字含 `TOKEN/KEY/SECRET/PASSWORD` 的变量会被剥掉，必须在 `env:` 显式传。
 
 ## 目录
