@@ -14,6 +14,7 @@
     "./skills/devops/gitlab",
     "./skills/devops/npm-publish",
     "./skills/devops/repo-init",
+    "./skills/devops/set-ai-powered",
     "./skills/devops/set-dsh-models",
     "./skills/devops/set-dsh-tui-fork",
     "./skills/devops/set-dsh-tui-panels",
