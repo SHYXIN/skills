@@ -44,13 +44,19 @@ cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,
 # 8) icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或重构已有目录（无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add RinDig/icm-architect --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 9) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
+# 9) frontend-design：Anthropic 设计品味 skill（生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格；无 Gitee 镜像，直连 GitHub，可能慢）
+cn-skills add anthropics/skills --skill frontend-design --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+
+# 10) antislop：防模板化 UI 的硬性规则 skill（硬门槛/目的门/质量锁 + 交付 pass/fail 报告；无 Gitee 镜像，直连 GitHub，可能慢）
+cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+
+# 11) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
 cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 10) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
+# 12) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
 cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 11) dsh-tui-guide：TUI 使用手册
+# 13) dsh-tui-guide：TUI 使用手册
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
@@ -145,6 +151,12 @@ npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a codebuddy claude
 
 # icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或把已有目录审计重构为 ICM
 npx skills@latest add RinDig/icm-architect -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# frontend-design：Anthropic 设计品味 skill（生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格）
+npx skills@latest add anthropics/skills --skill frontend-design -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# antislop：防模板化 UI 的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告）
+npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
 # 注意：还需手动装 Chrome 扩展（无法静默安装），见下文 opencli 一节
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
@@ -320,6 +332,30 @@ npx astryx init && npx astryx theme add neutral
 ```
 
 工作流：`astryx build "<描述>"` 推荐模板 → `template <name> <path>` scaffold → `component <Name>` 读 props → `doctor --built <dir>` 交付门禁。agent 处理时加 `--json` / `--dense` 省 token。实测坑（模板依赖不代装、init 产物命名与 README 出入等）见 `/astryx-usage`；组件细节一律运行时 `astryx docs` / `search`，本仓库技能不搬运。
+
+### frontend-design（Anthropic）
+
+[anthropics/skills](https://github.com/anthropics/skills) 里的 **frontend-design** 技能（MIT）：把 agent 当设计负责人——先定主题/受众，再选字体、排版、token（4–6 个命名色 + 布局 ASCII 草图），明确点出五类用滥的 AI 风格（奶油底+衬线、黑底+荧光绿、统一圆角 SaaS 卡片等）；流程 plan → review → build → critique。生成 UI 前加载，当主品味 skill 用。一键脚本已默认安装；如需单独安装：
+
+```bash
+# 国外（npx skills）
+npx skills@latest add anthropics/skills --skill frontend-design -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# 国内（cn-skills，直连 GitHub，可能慢）
+cn-skills add anthropics/skills --skill frontend-design --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
+
+### antislop（防模板化 UI 规则）
+
+[smartworldarafath/REA_Skill](https://github.com/smartworldarafath/REA_Skill) 里的 **antislop** 技能（MIT）：写 UI 前加载的硬性规则——硬门槛（文案/数字真实、移动端、键盘可达、对比度、真实状态）、目的门（每种视觉技巧必须写明理由）、质量锁，并产出 pass/fail 交付报告。与 frontend-design 分工：它管「过滤通用模板」，不供品牌风格；别和其它品味 skill 叠太多。一键脚本已默认安装；如需单独安装：
+
+```bash
+# 国外（npx skills）
+npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# 国内（cn-skills，直连 GitHub，可能慢）
+cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
 
 ### DSH 官方技能（dsh-doc / dsh-tui-guide）
 

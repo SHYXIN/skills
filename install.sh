@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 复制安装（--copy）：各 agent 目录写入独立副本而非软链，不依赖 symlink
-# 一键安装 SHYXIN/skills + 基线推荐搭配（humanlayer show-me / pstack / mattpocock / opencli / anysearch / last30days / icm-architect）到本地 agent
+# 一键安装 SHYXIN/skills + 基线推荐搭配（humanlayer show-me / pstack / mattpocock / opencli / anysearch / last30days / icm-architect / frontend-design / antislop）到本地 agent
 # 低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转为按需安装：见随包的 set-skill-stack 技能
 #
 # 远程一键运行（无需克隆仓库）:
@@ -59,5 +59,13 @@ echo "⚠️  last30days 需要 Python 3.12+ 与环境配置，装完运行 /set
 # Restructure 模式审计已有目录；纯 Markdown + 标准库 Python、零依赖，无 Gitee 镜像、直连 GitHub
 echo "📦 安装 icm-architect (推荐搭配，GitHub 直连) -> agents: $AGENTS"
 npx skills@latest add RinDig/icm-architect -y --copy -g -a $AGENTS
+
+# frontend-design：Anthropic 设计品味 skill —— 生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格
+echo "📦 安装 anthropics/skills frontend-design (推荐搭配) -> agents: $AGENTS"
+npx skills@latest add anthropics/skills --skill frontend-design -y --copy -g -a $AGENTS
+
+# antislop：写 UI 前的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告），制止通用模板 UI
+echo "📦 安装 antislop (推荐搭配) -> agents: $AGENTS"
+npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g -a $AGENTS
 
 echo "✅ 完成。运行 'npx skills list' 查看已安装技能。"

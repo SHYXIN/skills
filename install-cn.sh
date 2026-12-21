@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 国内一键安装 SHYXIN/skills + 基线推荐搭配（pstack 与 mattpocock 走 Gitee 镜像，opencli/anysearch/last30days/icm-architect/DSH 官方技能 直连 GitHub）
+# 国内一键安装 SHYXIN/skills + 基线推荐搭配（pstack 与 mattpocock 走 Gitee 镜像，opencli/anysearch/last30days/icm-architect/frontend-design/antislop/DSH 官方技能 直连 GitHub）
 # 低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转为按需安装：见随包的 set-skill-stack 技能
 # 复制安装（--copy）：各 agent 目录写入独立副本而非软链，不依赖 symlink
 #
@@ -67,6 +67,24 @@ if cn-skills add RinDig/icm-architect --copy --yes --global --agent "$AGENTS"; t
   :
 else
   echo "⚠️  icm-architect 安装失败（多半是 GitHub 直连超时），已跳过；其余技能不受影响"
+fi
+
+# frontend-design：Anthropic 设计品味 skill —— 生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格
+# 无 Gitee 镜像，直连 GitHub；失败不阻塞其余安装
+echo "📦 安装 anthropics/skills frontend-design (推荐搭配，GitHub 直连) -> $AGENTS"
+if cn-skills add anthropics/skills --skill frontend-design --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  frontend-design 安装失败（多半是 GitHub 直连超时），已跳过；其余技能不受影响"
+fi
+
+# antislop：写 UI 前的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告），制止通用模板 UI
+# 无 Gitee 镜像，直连 GitHub；失败不阻塞其余安装
+echo "📦 安装 antislop (推荐搭配，GitHub 直连) -> $AGENTS"
+if cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  antislop 安装失败（多半是 GitHub 直连超时），已跳过；其余技能不受影响"
 fi
 
 # DSH 官方技能：dsh-doc（DSH 本体问答，前提本机装有 DSH）+ dsh-tui-guide（TUI 使用手册）

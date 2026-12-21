@@ -25,6 +25,8 @@ description: "技能栈的目录与按需安装器：维护推荐技能栈的全
 | anysearch | `anysearch-ai/anysearch-skill` | 实时搜索引擎 |
 | last30days | `mvanhorn/last30days-skill` | 话题深挖；装完必跑 /setup-last30days（引擎要 Python 3.12+） |
 | icm-architect | `RinDig/icm-architect` | 文件夹结构即 agent 架构：搭 ICM 工作区或重构已有目录；零依赖，直连 GitHub（无 Gitee 镜像） |
+| frontend-design | `anthropics/skills --skill frontend-design` | 设计品味 skill：生成 UI 前定主题/受众、字体、排版、token（4–6 命名色 + 布局草图），点出五类用滥的 AI 风格；零依赖，直连 GitHub（无 Gitee 镜像） |
+| antislop | `smartworldarafath/REA_Skill --skill antislop` | 防模板化 UI 的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告），写 UI 前加载；零依赖（验证时需 agent 能跑起应用），直连 GitHub（无 Gitee 镜像） |
 | dsh-doc + dsh-tui-guide | `github:deepseek-ai/deepseek-harness --skill dsh-doc`、`github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide` | 需 cn-skills-cli ≥ 0.1.22（稀疏拉取） |
 | dp-* 公司技能 | `deepexi/skills/wangxin` | 仅国内脚本；内网权限，失败跳过不阻塞 |
 | show-me | `humanlayer/skills --skill show-me` | 仅国外脚本；仓库另有自有 show-me-wx |
