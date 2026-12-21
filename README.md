@@ -458,6 +458,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **where-am-i-wx** — 中文版「迷路就喊地图」：任务/对话中不知道走到哪时，手动触发画一张纯文字决策地图——已定结论、📍当前位置、未决问题、被否决的选项（附否决原因），关键节点旁标注前置知识（名词+一句话解释，深挖交给 eli5-zh / learn-by-minimal）。与 wait-what-wx 成对：单点没懂→重讲那句；整体迷路→喊地图。user-invoked，模型不会自触发。
 
 - **ai-daily-brief** — AI 每日简报：把「AI HOT 每日新闻」「GitHub 热门仓库」和「Star History 月报」合并成一份中文简报，一次调用出完整结果。AI 新闻走 aihot.news 匿名只读 API，GitHub trending 走 github.com/trending（WebFetch），Star History 走其 newsletter RSS，均免 API Key；支持「今天(24h)」「本周(7d)」「最热(hot-topics)」三种模式。model-invoked。
+- **find-capability** — 任务缺少工具/能力时自动去 ai-powered 目录找替代：当当前 agent 做不了某一步——没有对应 CLI/工具/依赖、没有可用 MCP、没有合适的 skill、需要访问没有 API 的数据、现有工具报错或能力不够，或用户问「有没有 X 的工具/能不能做 Y/有什么替代品」时自动加载。流程：先查本机已装与现有技能，再用 ai-powered 的 MCP 工具（search_directory → get_listing → get_server_status → get_install_config）搜工具/Agent/MCP/Skill 候选，按免费/开源/维护活跃/健康度筛选，给出 2-3 个候选和推荐，经用户确认后按客户端落地安装（skill 走 cn-skills/npx skills，MCP 写 DSH cordis.patch.yml 或用 get_install_config，CLI 走 npm/pipx/winget 等）。不用于能力已具备的普通编码或改 bug 任务。
 - **dsh-plugin-brief** — DSH 插件简报：一次性生成「DSH 插件动态 + 周下载热榜」中文简报。动态走 awesome-dsh-plugin 目录 index.json（三镜像源轮询），热榜走 npm 官方下载量 API，均免 API Key、匿名只读；支持「今天(24h)」「本周(7d)」「30天」三种窗口。ai-daily-brief 的姊妹篇。
 
 - **upward-networking** — 设计真诚、克制、可执行的向上社交和高价值关系经营动作，支持邀约、请教、跟进、复盘，以及可选的 Obsidian 笔记草稿。想走向上社交流程时手动调用（/upward-networking）。
@@ -616,6 +617,7 @@ skills/
 │   ├── web-reader-wx/  # 网页读取工具路由器（WebFetch/lightpanda/opencli browser 三分流 + 降级链）
 │   ├── upward-networking/ # 向上社交和高价值关系经营
 │   ├── doc-append-log/  # 只追加文档/日志历史机制（INDEX.md + 脚本，目录无关）
+│   ├── find-capability/  # 缺工具/能力时自动用 ai-powered 找替代（search → listing → status → install）
 │   ├── next-step/  # 下一步规划：复盘现状 + 3-5 个带价值/代价/何时选的下一步，标出性价比最高
 │   ├── oss-finder/  # GitHub 项目发现：贡献/选型/学习三意图（gh + web 两段式）
 │   ├── oss-triage/  # GitHub 开源贡献第二步：选 issue + 读代码
