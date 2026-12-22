@@ -574,6 +574,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **dst-change-handoff** — dsh-tui（含 dst / fork 版）改动的收口门与交接文档：每当可能弄坏这个包——覆盖运行时副本、换构建、升级依赖、改渲染/输入/渠道/设置、准备宣布完成——先写/更新一份自包含 MD（改了什么、验证跑到哪、哪些没验、怎么退回、判层自检脚本），另一个 agent 拿到这份 MD 就能冷启动排障或接手。自动触发：即将执行或刚执行完上述高风险动作、看到 no dsh-tui row / 混合包 / 版本错位、或用户说「改完了/收口/发布/升级 dsh-tui/fork」。装与升级的机械步骤在 /set-dsh-tui-fork。
 
 - **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
+- **troubleshoot-deepexiworks** — 滴普works（DeepexiWorks 2.0 桌面端）排障：默认只读取证，按启动时间线定位卡点，再处理卡在「正在启动本地服务…」、登录/账号恢复失败、本地服务 host 退出或超时、插件/profile/技能加载异常、启动报错或页面白屏。自动触发：用户说滴普works/DeepexiWorks 进不去、一直转圈、打不开、启动失败、登录不上、插件异常；也可手动 /troubleshoot-deepexiworks。Windows + 2.0 已实测；macOS 与 1.5.x 仅作未验证兼容提示。
 - **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
 - **set-orca** — 安装 Orca 客户端并只补装 3 个官方技能（`orca-cli` / `orca-computer-use` / `orchestration`）：检测 `orca` CLI、缺客户端时下载官方安装包并启动安装、用 `orca skills install` 幂等写入 `~/.agents/skills` 并链接各 agent、验证；不装其余 8 个 Orca 技能。作为按需项，通过 `/set-orca` 手动调用。
 - **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入它：Windows 两条安装路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 速查、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。记忆内容迁移导入配对用 /agent-memory-sync。
@@ -733,6 +734,7 @@ skills/
 │   ├── set-orca/  # Orca 客户端 + 3 个官方技能按需安装（orca-cli / orca-computer-use / orchestration）
 │   ├── set-skill-stack/  # 技能栈目录 + 按需真装（基线/按需两级目录表 + 按需安装器 + 对账）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
+│   ├── troubleshoot-deepexiworks/  # 滴普works 2.0 排障（只读取证脚本 + 启动阶段/失败原因/分级修复）
 │   └── repo-init/  # 仓库初始化引导器（新仓 0→1 / 存量补缺 / 分支保护）
 ├── personal/          # 个人效率类技能
 │   ├── weekly-report/  # 周报生成器（例会全文 → 单人周报邮件正文）
