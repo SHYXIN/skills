@@ -23,6 +23,7 @@
     "./skills/devops/set-markmap",
     "./skills/devops/set-mindlm",
     "./skills/devops/set-openmausbot",
+    "./skills/devops/set-opengame-gui",
     "./skills/devops/set-orca",
     "./skills/devops/set-sheet",
     "./skills/devops/set-skill-stack",

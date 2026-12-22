@@ -577,6 +577,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **troubleshoot-deepexiworks** — 滴普works（DeepexiWorks 2.0 桌面端）排障：默认只读取证，按启动时间线定位卡点，再处理卡在「正在启动本地服务…」、登录/账号恢复失败、本地服务 host 退出或超时、插件/profile/技能加载异常、启动报错或页面白屏。自动触发：用户说滴普works/DeepexiWorks 进不去、一直转圈、打不开、启动失败、登录不上、插件异常；也可手动 /troubleshoot-deepexiworks。Windows + 2.0 已实测；macOS 与 1.5.x 仅作未验证兼容提示。
 - **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
 - **set-orca** — 安装 Orca 客户端并只补装 3 个官方技能（`orca-cli` / `orca-computer-use` / `orchestration`）：检测 `orca` CLI、缺客户端时下载官方安装包并启动安装、用 `orca skills install` 幂等写入 `~/.agents/skills` 并链接各 agent、验证；不装其余 8 个 Orca 技能。作为按需项，通过 `/set-orca` 手动调用。
+- **set-opengame-gui** — 把 OpenGame Game UI Database 的远程 MCP server `opengame-gui` 接进 DSH（`https://gui.opengame.io/mcp`，streamable-http，无需 API key）：幂等写入各 profile 的 `cordis.patch.yml`（`@deepseek-ai/dsh-mcp-client` / `id: mcp-opengame-gui` / `serverName: opengame-gui`，写前备份 + `dsh --dump-config` 校验），处理直连超时所需的 DSH 代理（`~/.dsh/.env` 的 HTTPS_PROXY/HTTP_PROXY/NO_PROXY 合并已有键）；含重启生效、工具验收、其他客户端命令与回滚。用户手动调用（/set-opengame-gui）。换新机器接 OpenGame MCP、DSH 里没有 `mcp__opengame-gui__*` 工具、或排查远程 MCP 超时时用；配置好后做游戏 UI 参考检索走 /opengame-gui。
 - **set-sheet** — 在本机安装/更新 Sheet（DeepanshuMishraa/sheet：Rust 原生、本地优先的无限画布 UI 设计桌面端，Windows x64 预编译包 Sheet-windows-x64.zip，解压到 %LOCALAPPDATA%/Programs/Sheet + 开始菜单快捷方式，SHA-256 校验）并接入 MCP：DSH dsh-tui（stdio 调 sheet-mcp.exe --stdio）、Claude Code / Codex / OpenCode（HTTP http://127.0.0.1:4100/mcp）；安装 Sheet 官方设计指南技能 sheet-design-guide；用 smoke_mcp.mjs 做 HTTP + stdio 冒烟（initialize / tools/list / 可选 createDesign + writeHtml + 读回）；含目录/数据路径、端口冲突、GitHub API 限流与 CDN 被重置、DSH 配置校验、回滚说明。用户手动调用（/set-sheet）。换新机器装 Sheet、更新版本、接 Sheet MCP、agent 里没有 mcp__sheet__* 工具、或要装官方 sheet-design-guide 时用；日常在 Sheet 里设计走 sheet-design-guide，不做电子表格。
 - **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入它：Windows 两条安装路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 速查、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。记忆内容迁移导入配对用 /agent-memory-sync。
 
@@ -738,6 +739,7 @@ skills/
 │   ├── set-skill-stack/  # 技能栈目录 + 按需真装（基线/按需两级目录表 + 按需安装器 + 对账）
 │   ├── set-engram/   # engram 安装/升级 + 多 agent 接入（CLI/MCP，doctor 验收）
 │   ├── set-sheet/    # Sheet 桌面端安装/更新 + MCP 接入（DSH/Claude/Codex/OpenCode）+ 官方设计指南技能 + 冒烟
+│   ├── set-opengame-gui/  # OpenGame Game UI Database 远程 MCP 接入 DSH（patch + 代理 env + 校验/回滚）
 │   ├── troubleshoot-deepexiworks/  # 滴普works 2.0 排障（只读取证脚本 + 启动阶段/失败原因/分级修复）
 │   └── repo-init/  # 仓库初始化引导器（新仓 0→1 / 存量补缺 / 分支保护）
 ├── personal/          # 个人效率类技能
