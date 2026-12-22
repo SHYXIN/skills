@@ -4,6 +4,7 @@
     "./skills/cnb/cnb-token",
     "./skills/design/excalidraw-diagram",
     "./skills/design/image-to-svg-flowchart",
+    "./skills/design/opengame-gui",
     "./skills/design/tui-diagram",
     "./skills/design/visualise",
     "./skills/design/webshot",

@@ -623,6 +623,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **tui-diagram** — TUI 终端字符画图技能。用 Unicode 盒线字符（┌─┐│└┘ → ▼）在 Claude Code / CodeBuddy 等纯终端 Agent 里直接画流程图、架构图、时序图、状态机、层级树、对比矩阵、数据条、UI 线框、时间线共 9 类图；被调用时按对话上下文自动选型，内置中英混排宽度对齐规则。说"存下来"时能转 Mermaid 的图转入工作目录根部 `diagrams.md`，转不了的以 text 块原样保留。触发：仅显式调用 /tui-diagram。
 - **excalidraw-diagram** — 手绘风 Excalidraw 图生成技能。基于 `excalidraw-cli`（统一 `npx -y excalidraw-cli@0.0.2`，首次运行自动下载，无需全局安装）把需求变成 `.excalidraw` 文件，需要时再 `export` 成 excalidraw.com 可分享链接。内置「图要论证不是陈列」方法论、9 类图型选型（流程/关系/思维导图/架构/数据流/泳道/类图/时序/ER）与配色单一真源（浅色 + 深色）。与 `visualise`（对话内联）、`tui-diagram`（终端字符）三线分离。触发：仅显式调用 /excalidraw-diagram。
 - **image-to-svg-flowchart** — 把已有的流程图/架构图/泳道图截图还原成可编辑矢量 SVG + 单文件交互 HTML。流程：视觉读图 → OpenCV(cv2) 检测节点/色块坐标并生成 debug 叠图校验 → 通用 layout JSON → 渲染；交互 HTML 默认 100% 完整展示、下方工具条、Ctrl+滚轮/拖动平移、点击节点显示节点编号/阶段/泳道/标签/描述；不绑定业务字段，不做 Excel/规则映射。缺 cv2 自动装 `opencv-python-headless`，失败降级为人工估坐标。触发：用户提供流程图截图并要求「照着这张图重画成 SVG / 可编辑流程图 / 交互流程图 / 还原流程图」。
+- **opengame-gui** — 做游戏 UI / 游戏界面设计时，用 OpenGame Game UI Database（MCP server `opengame-gui`，工具 `mcp__opengame-gui__*`）按游戏、屏幕类型、美术风格、品类、平台、年代、视角找参考画面与整套界面。自动触发：用户要做游戏 HUD、主菜单、背包、地图、技能树、角色选择、商店、任务、结算、设置等界面，或说「参考某某游戏的界面」「游戏 UI 灵感」「游戏界面风格」「找几个游戏 UI 参考」；也用于为 Sheet / Figma / Web 游戏界面设计收集视觉参考。工具不可用时按 references/setup.md 接入。不用于电子表格；参考图是 AI 生成的概念图，不是真实游戏截图。
 - **webshot** — HTML/URL → PNG 截图技能。用系统已有浏览器（Edge/Chrome/Chromium/Brave 自动探测，零安装）无头渲染 HTML 文件、字符串或网址为 PNG；支持宽高、2x 缩放、等待 JS 渲染（--virtual-time-budget，图表类页面）。内置浏览器探测链脚本 webshot.ps1（防 stderr 误杀、输出校验）。触发：用户说"截图""HTML转图片""网页截图""README 配图""生成分享图""图表截成 PNG"。
 
 ### CNB
@@ -708,6 +709,7 @@ skills/
 │   ├── tui-diagram/    # TUI 终端字符画图（Unicode 盒线，9 类图型路由）
 │   ├── excalidraw-diagram/ # 手绘风 Excalidraw 图生成（.excalidraw 文件 + 分享链接）
 │   ├── image-to-svg-flowchart/ # 图片流程图 → 可编辑 SVG + 交互 HTML（cv2 测坐标 + 通用 layout）
+│   ├── opengame-gui/    # 游戏 UI 参考检索（OpenGame Game UI Database MCP：按游戏/屏类型/画风找参考）
 │   └── webshot/        # HTML → PNG 截图（浏览器无头渲染，自动探测 Edge/Chrome）
 ├── backend/           # 后端开发类技能
 ├── pstack/            # pstack 自洽版同步（Gitee main 重建 + 本机安装）
