@@ -27,6 +27,7 @@ description: "技能栈的目录与按需安装器：维护推荐技能栈的全
 | icm-architect | `RinDig/icm-architect` | 文件夹结构即 agent 架构：搭 ICM 工作区或重构已有目录；零依赖，直连 GitHub（无 Gitee 镜像） |
 | frontend-design | `anthropics/skills --skill frontend-design` | 设计品味 skill：生成 UI 前定主题/受众、字体、排版、token（4–6 命名色 + 布局草图），点出五类用滥的 AI 风格；零依赖，直连 GitHub（无 Gitee 镜像） |
 | antislop | `smartworldarafath/REA_Skill --skill antislop` | 防模板化 UI 的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告），写 UI 前加载；零依赖（验证时需 agent 能跑起应用），直连 GitHub（无 Gitee 镜像） |
+| visual-verdict | `Yeachan-Heo/oh-my-claudecode --skill visual-verdict` | 截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值）；零依赖，直连 GitHub（无 Gitee 镜像） |
 | dsh-doc + dsh-tui-guide | `github:deepseek-ai/deepseek-harness --skill dsh-doc`、`github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide` | 需 cn-skills-cli ≥ 0.1.22（稀疏拉取） |
 | dp-* 公司技能 | `deepexi/skills/wangxin` | 仅国内脚本；内网权限，失败跳过不阻塞 |
 | show-me | `humanlayer/skills --skill show-me` | 仅国外脚本；仓库另有自有 show-me-wx |
@@ -40,6 +41,9 @@ description: "技能栈的目录与按需安装器：维护推荐技能栈的全
 | rea | `cn-skills add morluto/rea --copy --yes --global --agent <agents>` | 全栈逆向的技能说明书（轻量无依赖） | 要真逆向时另装 MCP 本体 `npx rea-agents setup`（重型件） | SKILL.md 可加载 |
 | agent-reach | `cn-skills add Panniantong/Agent-Reach --copy --yes --global --agent <agents>` | 15 平台互联网访问路由（搜索/社媒/GitHub/招聘/金融） | `pip install agent-reach` + 各平台凭据，按其 SKILL.md 走 doctor | `agent-reach doctor` |
 | asd-ste100 | `cn-skills add danyuchn/asd-ste100-skill --copy --yes --global --agent <agents>` | 受控英语改写给 agent 消费的英文文本，防误读 | 无 | 装入即用 |
+| Impeccable | `cn-skills add pbakaus/impeccable --skill impeccable --copy --yes --global --agent <agents>` | 设计总监级全流程：设计/改版/critique/audit/polish/animate/设计系统 DESIGN.md（体量大、带 Node 脚本） | 无（要设计 hook/subagents 可另跑官方 `npx impeccable install`） | 装入即用 |
+| UI craft | `cn-skills add educlopez/ui-craft --skill ui-craft --copy --yes --global --agent <agents>` | Web UI 工程设计规范：反 slop、Discovery、`.ui-craft/` 设计记忆、tokens/状态/表单/门禁 | 无 | 装入即用 |
+| Design taste frontend | `cn-skills add Leonxlnx/taste-skill --skill design-taste-frontend --copy --yes --global --agent <agents>` | 落地页/作品集/改版专用：Design Read + 三旋钮 + 官方设计系统选型 | 无（上游 scripts 部分需 Node 22+） | 装入即用 |
 | Orca CLI + computer use + orchestration | 运行 `/set-orca`（缺 Orca 客户端时先按技能下载安装官方客户端；装好后执行 `orca skills install --skill orca-cli --skill orca-computer-use --skill orchestration`） | 桌面 GUI 自动化（accessibility tree）+ Orca 多 worker 编排 | 需 Orca 客户端；只装这 3 个，勿用 `--all` | `orca skills install ... --dry-run` 显示 keep；`~/.agents/skills/{orca-cli,orca-computer-use,orchestration}/SKILL.md` 存在 |
 
 ## 按需真装流程

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# 国内一键安装 SHYXIN/skills + 基线推荐搭配（pstack 与 mattpocock 走 Gitee 镜像，opencli/anysearch/last30days/icm-architect/frontend-design/antislop/DSH 官方技能 直连 GitHub）
-# 低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转为按需安装：见随包的 set-skill-stack 技能
+# 国内一键安装 SHYXIN/skills + 基线推荐搭配（pstack 与 mattpocock 走 Gitee 镜像，opencli/anysearch/last30days/icm-architect/frontend-design/antislop/visual-verdict/DSH 官方技能 直连 GitHub）
+# 低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Impeccable / UI craft / Design taste frontend）已转为按需安装：见随包的 set-skill-stack 技能
 # 复制安装（--copy）：各 agent 目录写入独立副本而非软链，不依赖 symlink
 #
 # 远程一键运行（Gitee 对 raw 文件有反爬拦截，curl 直接拉 /raw/ 会 403，请用 clone 方式）：
@@ -85,6 +85,15 @@ if cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --glo
   :
 else
   echo "⚠️  antislop 安装失败（多半是 GitHub 直连超时），已跳过；其余技能不受影响"
+fi
+
+# visual-verdict：截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值），源自 oh-my-claudecode
+# 无 Gitee 镜像，直连 GitHub；失败不阻塞其余安装
+echo "📦 安装 visual-verdict (推荐搭配，GitHub 直连) -> $AGENTS"
+if cn-skills add Yeachan-Heo/oh-my-claudecode --skill visual-verdict --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  visual-verdict 安装失败（多半是 GitHub 直连超时），已跳过；其余技能不受影响"
 fi
 
 # DSH 官方技能：dsh-doc（DSH 本体问答，前提本机装有 DSH）+ dsh-tui-guide（TUI 使用手册）

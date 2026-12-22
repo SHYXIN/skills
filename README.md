@@ -50,18 +50,21 @@ cn-skills add anthropics/skills --skill frontend-design --copy --yes --global --
 # 10) antislop：防模板化 UI 的硬性规则 skill（硬门槛/目的门/质量锁 + 交付 pass/fail 报告；无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 11) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
+# 11) visual-verdict：截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值；无 Gitee 镜像，直连 GitHub，可能慢）
+cn-skills add Yeachan-Heo/oh-my-claudecode --skill visual-verdict --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+
+# 12) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
 cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 12) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
+# 13) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
 cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 13) dsh-tui-guide：TUI 使用手册
+# 14) dsh-tui-guide：TUI 使用手册
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 > 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（dsh-doc/dsh-tui-guide 走稀疏拉取）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
-> 低频推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Orca 三件套）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
+> 低频/按需推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Orca 三件套 / Impeccable / UI craft / Design taste frontend）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
 > 列表里的 `dsh` = **DeepexiWorks 桌面端**；装到哪个目录、各版本怎么读，见「方式二」下的说明。
 
 **方式二 · 一键脚本（macOS / Linux / Git Bash）**
@@ -107,7 +110,7 @@ cn-skills update socratic-tutor   # 只更新某个
 curl -fsSL https://raw.githubusercontent.com/SHYXIN/skills/master/install.sh | bash
 ```
 
-脚本会远程拉取并直接运行，依次安装本仓库技能与基线推荐搭配（国外安装的 `backnotprop/pstack` 仍用原名 `tdd`/`teach`，所以 **mattpocock/skills 置于 pstack 之后**以采用 matt 版；国内 Gitee 自洽版已改名为 `tdd-pstack`/`teach-pstack`，无此顺序要求——见「同名技能」一节），默认装到 `codebuddy claude-code codex hermes-agent opencode`（全局）。低频项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything）已转按需，见随包的 set-skill-stack 技能。
+脚本会远程拉取并直接运行，依次安装本仓库技能与基线推荐搭配（国外安装的 `backnotprop/pstack` 仍用原名 `tdd`/`teach`，所以 **mattpocock/skills 置于 pstack 之后**以采用 matt 版；国内 Gitee 自洽版已改名为 `tdd-pstack`/`teach-pstack`，无此顺序要求——见「同名技能」一节），默认装到 `codebuddy claude-code codex hermes-agent opencode`（全局）。低频/按需项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Impeccable / UI craft / Design taste frontend）已转按需，见随包的 set-skill-stack 技能。
 
 自定义 agent 列表：
 
@@ -157,6 +160,9 @@ npx skills@latest add anthropics/skills --skill frontend-design -y --copy -g -a 
 
 # antislop：防模板化 UI 的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告）
 npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# visual-verdict：截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值）
+npx skills@latest add Yeachan-Heo/oh-my-claudecode --skill visual-verdict -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
 
 # 注意：还需手动装 Chrome 扩展（无法静默安装），见下文 opencli 一节
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
@@ -355,6 +361,57 @@ npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g 
 
 # 国内（cn-skills，直连 GitHub，可能慢）
 cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
+
+### visual-verdict（视觉 QA 判定）
+
+[Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)（MIT）的 **visual-verdict**（上游路径 `skills/visual-verdict/SKILL.md`）：把生成的 UI 截图与一张或多张参考图对比，返回严格 JSON 判定（`score` 0-100 / `verdict` pass·revise·fail / `category_match` / `differences` / `suggestions` / `reasoning`），目标阈值 90+，用于截图还原度、布局/间距/字体/配色一致性验收。原仓库内置的中文改写副本已删除，改为外链上游以跟随更新（上游为英文版；单独安装时其 bundled playbook 引用可能悬空，不影响主流程）。一键脚本已默认安装；如需单独安装：
+
+```bash
+# 国外（npx skills）
+npx skills@latest add Yeachan-Heo/oh-my-claudecode --skill visual-verdict -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# 国内（cn-skills，直连 GitHub，可能慢）
+cn-skills add Yeachan-Heo/oh-my-claudecode --skill visual-verdict --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
+
+### Impeccable（全流程设计工作台，按需）
+
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0）的 **impeccable**：设计总监级全流程工具箱——`critique` / `audit` / `polish` / `animate` / `typeset` / `layout` / `init` / `document` / `extract` / `live` 等 20+ 命令，分 Persuade/Operate/Read/Experience 四种模式，覆盖网站、落地页、dashboard、组件、原生 iOS/Android 与设计系统（DESIGN.md），可用浏览器/截图验渲染。体量较大（带 Node 脚本与 30+ references），**默认不装**；日常有 frontend-design + antislop 即可，需要审计、改版、动效或设计系统时再装。官方安装器 `npx impeccable install` 会额外写设计 hook 与 subagents；只要技能本体可用下面的通道：
+
+```bash
+# 官方安装器（技能 + 设计 hook + subagents）
+npx impeccable install
+
+# 国外（npx skills）
+npx skills@latest add pbakaus/impeccable --skill impeccable -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# 国内（cn-skills，直连 GitHub，可能慢）
+cn-skills add pbakaus/impeccable --skill impeccable --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
+
+### UI craft（Web UI 工程规范，按需）
+
+[educlopez/ui-craft](https://github.com/educlopez/ui-craft)（MIT）的 **ui-craft**：设计工程师系统——反 slop 规则、编码前 Discovery、项目设计记忆 `.ui-craft/`（brief / tokens / decisions / patterns / surfaces）、4 个旋钮（CRAFT_LEVEL / MOTION_INTENSITY / VISUAL_DENSITY / DESIGN_VARIANCE）、tokens / 状态设计 / 表单 / AI chat / 动效 / 可访问性 / 数据可视化，以及 review / polish / finalize 交付门禁。Web-only（不含原生 App、代码编辑器、实时协作 UI、HTML 邮件），说明量约 500 KB、全量加载上下文重，**默认不装**；适合建立项目级 Web UI 规范与评审门禁时按需装：
+
+```bash
+# 国外（npx skills）
+npx skills@latest add educlopez/ui-craft --skill ui-craft -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# 国内（cn-skills，直连 GitHub，可能慢）
+cn-skills add educlopez/ui-craft --skill ui-craft --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+```
+
+### Design taste frontend（落地页 / 作品集，按需）
+
+[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)（MIT，v2.6）的 **design-taste-frontend**（上游目录 `skills/taste-skill`）：面向落地页、作品集和改版——先输出一行 Design Read，再设 VARIANCE / MOTION / DENSITY 三个旋钮，按 brief 选官方设计系统包（Fluent / Carbon / Polaris / Primer / GOV.UK / shadcn 等），附 React/Next + Tailwind v4 + Motion 的工程约定与反模板规则，带 scripts/references（部分脚本需 Node 22+）。明确不覆盖 dashboard、数据表、多步骤产品 UI；**默认不装**，做营销页/作品集时按需装：
+
+```bash
+# 国外（npx skills）
+npx skills@latest add Leonxlnx/taste-skill --skill design-taste-frontend -y --copy -g -a codebuddy claude-code codex hermes-agent opencode
+
+# 国内（cn-skills，直连 GitHub，可能慢）
+cn-skills add Leonxlnx/taste-skill --skill design-taste-frontend --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
 ### DSH 官方技能（dsh-doc / dsh-tui-guide）
@@ -559,7 +616,6 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 ### 设计
 
 - **visualise** — 内联可视化渲染技能。把 SVG 图表、HTML 交互组件、Chart.js 图表等直接渲染进对话（sandboxed iframe，token 流式输出），用于画流程图、架构图、数据可视化、UI mockup、对比布局等；内置 design-system / diagrams / components / charts 四套参考规范（位于 `references/`）。触发：用户说"画个图""visualize""diagram""show me""对比布局"。
-- **visual-verdict** — 结构化视觉 QA 判定技能。把生成的 UI 截图与一张或多张参考图对比，返回严格 JSON 判定（`score` 0-100 / `verdict` pass·revise·fail / `category_match` / `differences` / `suggestions` / `reasoning`），用于截图还原度、布局/间距/字体/配色一致性验收；目标阈值 90+。源自 oh-my-claudecode，可直接作为"截图对比检查清单"使用。
 - **tui-diagram** — TUI 终端字符画图技能。用 Unicode 盒线字符（┌─┐│└┘ → ▼）在 Claude Code / CodeBuddy 等纯终端 Agent 里直接画流程图、架构图、时序图、状态机、层级树、对比矩阵、数据条、UI 线框、时间线共 9 类图；被调用时按对话上下文自动选型，内置中英混排宽度对齐规则。说"存下来"时能转 Mermaid 的图转入工作目录根部 `diagrams.md`，转不了的以 text 块原样保留。触发：仅显式调用 /tui-diagram。
 - **excalidraw-diagram** — 手绘风 Excalidraw 图生成技能。基于 `excalidraw-cli`（统一 `npx -y excalidraw-cli@0.0.2`，首次运行自动下载，无需全局安装）把需求变成 `.excalidraw` 文件，需要时再 `export` 成 excalidraw.com 可分享链接。内置「图要论证不是陈列」方法论、9 类图型选型（流程/关系/思维导图/架构/数据流/泳道/类图/时序/ER）与配色单一真源（浅色 + 深色）。与 `visualise`（对话内联）、`tui-diagram`（终端字符）三线分离。触发：仅显式调用 /excalidraw-diagram。
 - **image-to-svg-flowchart** — 把已有的流程图/架构图/泳道图截图还原成可编辑矢量 SVG + 单文件交互 HTML。流程：视觉读图 → OpenCV(cv2) 检测节点/色块坐标并生成 debug 叠图校验 → 通用 layout JSON → 渲染；交互 HTML 默认 100% 完整展示、下方工具条、Ctrl+滚轮/拖动平移、点击节点显示节点编号/阶段/泳道/标签/描述；不绑定业务字段，不做 Excel/规则映射。缺 cv2 自动装 `opencv-python-headless`，失败降级为人工估坐标。触发：用户提供流程图截图并要求「照着这张图重画成 SVG / 可编辑流程图 / 交互流程图 / 还原流程图」。
@@ -645,7 +701,6 @@ skills/
 │   ├── astryx-usage/  # Astryx 设计系统 agent 元工作流：何时 init + 五步循环 + agent flag + 实测坑（不覆盖组件 API）
 ├── design/            # 设计 / 可视化类技能
 │   ├── visualise/      # 内联可视化渲染（SVG/HTML/Chart.js，含 references/ 规范）
-│   ├── visual-verdict/ # 截图 vs 参考图 结构化视觉 QA 判定
 │   ├── tui-diagram/    # TUI 终端字符画图（Unicode 盒线，9 类图型路由）
 │   ├── excalidraw-diagram/ # 手绘风 Excalidraw 图生成（.excalidraw 文件 + 分享链接）
 │   ├── image-to-svg-flowchart/ # 图片流程图 → 可编辑 SVG + 交互 HTML（cv2 测坐标 + 通用 layout）
