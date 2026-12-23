@@ -462,6 +462,8 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **learn-by-doing** — 项目驱动式技能学习。通过做出一个真实项目习得实操技能（学 Rust、学 K8s、学框架）：Agent 设计项目并写码、逐段讲解，用户带「看懂每个动作」的目标旁观学习（阶段前置小卡 + 随手提问），每阶段以一个亲手小改动验收（可查资料，代码自己敲，跑通才过关）。项目与学习文件一体落盘（`learning/` 内 plan / cards / reviews）。与 learn-by-minimal 成系列：minimal 管理解，doing 管上手。user-invoked。
 
+- **cognitive-expansion-wx** — 基于维果茨基「最近发展区」的每日认知拓展：判断用户现有认知边界，选一个略高于当前水平、经引导和独立思考能理解的主题，写一篇有案例、反问、跨学科联想、可核实引用、防重复并附 3 道非开放检验题的拓展文章，可按需改为交互网页/科普视频/连环画。用户说「每天给我写一篇打破认知盲区的文章」「用最近发展区给我推荐今天学什么」时使用。
+
 ### 面试
 
 - **interview-coach** — 面试备战教练。通过知识梳理、问答练习和全真模拟三种模式，帮求职者系统准备面试。覆盖技术面试（算法、系统设计、编码）和行为面试（STAR、文化匹配）。内置 5 家公司情报（字节/阿里/Google/Amazon/腾讯），支持能力图谱追踪、错题本和艾宾浩斯复习计划。进度文件独立存储于 `~/.interview-coach/`，更新 skill 不丢数据。
@@ -682,6 +684,7 @@ skills/
 │   ├── dsh-plugin-brief/  # DSH 插件简报（插件动态 + 周下载热榜，ai-daily-brief 姊妹篇）
 │   ├── web-reader-wx/  # 网页读取工具路由器（WebFetch/lightpanda/opencli browser 三分流 + 降级链）
 │   ├── article-fetch-wx/  # 文章发现与抓取（公众号搜狗/镜像列表 + anysearch extract + opencli 兜底）
+│   ├── cognitive-expansion-wx/  # 最近发展区每日认知拓展（文章 + 3 道检验题，可切交互网页/视频）
 │   ├── upward-networking/ # 向上社交和高价值关系经营
 │   ├── doc-append-log/  # 只追加文档/日志历史机制（INDEX.md + 脚本，目录无关）
 │   ├── find-capability/  # 缺工具/能力时自动用 ai-powered 找替代（search → listing → status → install）
