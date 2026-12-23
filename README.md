@@ -620,9 +620,6 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **astryx-usage** — Meta 开源设计系统 Astryx 的 agent 使用元工作流。何时用（前端/UI 任务且项目未装 Astryx 时建议 init）、五步工作流（build → template → component → doctor --built 交付门禁）、agent 向 CLI flag（--json/--dense/--zh）、实测坑。触发词："astryx"、"搭页面"、"做 UI"、"新建页面"、"设计系统"。明确不覆盖组件 API——运行时以项目 AGENTS.md 和 astryx docs/search 为准。
 
-### 后端开发
-
-
 ### pstack（同步与自洽版）
 
 > Gitee 的 `theshyxin/pstack` 由本分类的 `sync-pstack` 维护自洽 agent 版；旧的 `tdd-pstack`/`teach-pstack` 手工副本已移除（现在随 Gitee `main` 内置）。详见 [skills/pstack/README.md](./skills/pstack/README.md)。
@@ -743,7 +740,6 @@ skills/
 │   ├── image-to-svg-flowchart/ # 图片流程图 → 可编辑 SVG + 交互 HTML（cv2 测坐标 + 通用 layout）
 │   ├── opengame-gui/    # 游戏 UI 参考检索（OpenGame Game UI Database MCP：按游戏/屏类型/画风找参考）
 │   └── webshot/        # HTML → PNG 截图（浏览器无头渲染，自动探测 Edge/Chrome）
-├── backend/           # 后端开发类技能
 ├── pstack/            # pstack 自洽版同步（Gitee main 重建 + 本机安装）
 │   └── sync-pstack/   # 从 base 重建自洽 agent 版（tdd/teach 改名 + 重写引用 + Cursor→通用 agent）
 ├── cnb/               # CNB 平台相关技能（建仓/提交/PR/流水线入口）
