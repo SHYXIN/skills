@@ -462,7 +462,23 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 - **learn-by-doing** — 项目驱动式技能学习。通过做出一个真实项目习得实操技能（学 Rust、学 K8s、学框架）：Agent 设计项目并写码、逐段讲解，用户带「看懂每个动作」的目标旁观学习（阶段前置小卡 + 随手提问），每阶段以一个亲手小改动验收（可查资料，代码自己敲，跑通才过关）。项目与学习文件一体落盘（`learning/` 内 plan / cards / reviews）。与 learn-by-minimal 成系列：minimal 管理解，doing 管上手。user-invoked。
 
-- **cognitive-expansion-wx** — 基于维果茨基「最近发展区」的每日认知拓展：判断用户现有认知边界，选一个略高于当前水平、经引导和独立思考能理解的主题，写一篇有案例、反问、跨学科联想、可核实引用、防重复并附 3 道非开放检验题的拓展文章，可按需改为交互网页/科普视频/连环画。用户说「每天给我写一篇打破认知盲区的文章」「用最近发展区给我推荐今天学什么」时使用。
+### 卡兹克 Prompt
+
+- **bidirectional-steelman** — 在两个方向之间难以决策时，分别构建最强论证、揭示适用条件和关键分歧，并只问一个最可能改变结论的问题；适用于真正的二选一或双方向决策。
+- **claim-fact-check** — 把观点、结论、数据或方案拆成可验证事实、推理结论与价值判断，通过联网证据核查事实并审查推理链；适用于用户询问某种说法是否可信。
+- **cognitive-expansion** — 基于维果茨基「最近发展区」的每日认知拓展：判断用户现有认知边界，选一个略高于当前水平、经引导和独立思考能理解的主题，写一篇有案例、反问、跨学科联想、可核实引用、防重复并附 3 道非开放检验题的拓展文章，可按需改为交互网页/科普视频/连环画。用户说「每天给我写一篇打破认知盲区的文章」「用最近发展区给我推荐今天学什么」时使用。
+- **cross-domain-solution-transfer** — 把用户困境抽象为跨行业的底层问题，从历史案例和至少三个相距较远的领域寻找可迁移机制，再翻译为低成本可逆实验；适用于本领域常规解法已经失效的场景。
+- **dual-layer-explanation** — 用生活化小白版和准确专业版两层解释同一概念，并建立术语映射、误解提醒和理解检查；适用于学习陌生概念或从听懂过渡到真正理解。
+- **first-principles-rebuild** — 把问题拆回已确认事实、未经验证的假设、真实目标与资源约束，暂时放下行业惯例并重新推导可行路径；适用于补丁累积、路径依赖或现成方案失效的复杂问题。
+- **hidden-talent-discovery** — 通过最多10个主问题，从早期经历、无意识胜任区、能量模式、反复被批评的特征与羡慕线索中探索可迁移天赋，并生成有经历证据的个人天赋说明书。
+- **horizontal-vertical-research** — 沿历史演化的纵轴与同类比较的横轴，对产品、公司、人物、技术、行业或事件开展可追溯深度研究；适用于需要证据、时间线、对比表和未来路径判断的研究任务。
+- **life-design-blueprint** — 通过6到9个主问题梳理健康、工作、娱乐、爱、人生观与能量模式，区分重力问题和可设计问题，生成三个五年人生版本及低成本原型行动。
+- **minimum-viable-experiment** — 把纠结中的决定转化为低成本、可逆、短周期的最小实验，用现实反馈验证最关键假设；适用于继续分析也难以增加确定性的选择或想法。
+- **multi-expert-consultation** — 为复杂问题选择三个真正互补的专业视角，让各视角独立提出路径并互相质疑，最后综合方案、条件、风险和第一步；适用于跨学科问题，不用于模拟真实人物发言。
+- **reverse-example-deconstruction** — 从用户提供的优秀产品、网页、方案、流程、数据看板或其他成品中反向拆解其有效机制，并生成可迁移规律、执行清单和练习；适用于模仿学习，不适用于没有具体范例的泛泛建议。
+- **socratic-question-diagnosis** — 通过最多6轮、每次只问一个问题的苏格拉底式澄清，帮助用户从混乱困惑中找到真正值得回答的问题；适用于问题尚未定义清楚的场景，不用于直接回答简单明确的问题。
+
+> 这 13 个是直接复制/改编自数字生命卡兹克的 Prompt：12 个来自社区改写仓库 [liunianlh/kazik-12-prompts-skills](https://github.com/liunianlh/kazik-12-prompts-skills)，`cognitive-expansion` 来自 2026-12-23 文章。出处与权利说明见 `skills/kazik/NOTICE.md`。
 
 ### 面试
 
@@ -652,6 +668,20 @@ skills/
 │   ├── learn-kit/    # 主题→思维导图+Excel 学习包（盲区自测/学习路线/练习/图表/链接/仪表盘）
 │   ├── mental-map/
 │   └── learn-by-doing/
+├── kazik/             # 卡兹克 Prompt 合集（12 个方法 skill + 每日认知拓展）
+│   ├── bidirectional-steelman/  # 双向钢人论证
+│   ├── claim-fact-check/  # 事实核查与推理审查
+│   ├── cognitive-expansion/  # 最近发展区每日认知拓展
+│   ├── cross-domain-solution-transfer/  # 跨领域借解
+│   ├── dual-layer-explanation/  # 双层解释法
+│   ├── first-principles-rebuild/  # 第一性原理重建
+│   ├── hidden-talent-discovery/  # 挖掘隐藏天赋
+│   ├── horizontal-vertical-research/  # 横纵分析法
+│   ├── life-design-blueprint/  # 人生设计术
+│   ├── minimum-viable-experiment/  # 最小可行实验
+│   ├── multi-expert-consultation/  # 多专家会诊
+│   ├── reverse-example-deconstruction/  # 反向拆解
+│   └── socratic-question-diagnosis/  # 苏格拉底式提问
 ├── productivity/      # 效率类技能
 │   ├── bookpipe/  # forcoder 每日书籍流水线（suufun 加速 + book-to-skill 闭环转换 + 防漏单）
 │   ├── guided-book-reader/  # 英文技术书 PDF 带读
@@ -684,7 +714,6 @@ skills/
 │   ├── dsh-plugin-brief/  # DSH 插件简报（插件动态 + 周下载热榜，ai-daily-brief 姊妹篇）
 │   ├── web-reader-wx/  # 网页读取工具路由器（WebFetch/lightpanda/opencli browser 三分流 + 降级链）
 │   ├── article-fetch-wx/  # 文章发现与抓取（公众号搜狗/镜像列表 + anysearch extract + opencli 兜底）
-│   ├── cognitive-expansion-wx/  # 最近发展区每日认知拓展（文章 + 3 道检验题，可切交互网页/视频）
 │   ├── upward-networking/ # 向上社交和高价值关系经营
 │   ├── doc-append-log/  # 只追加文档/日志历史机制（INDEX.md + 脚本，目录无关）
 │   ├── find-capability/  # 缺工具/能力时自动用 ai-powered 找替代（search → listing → status → install）
