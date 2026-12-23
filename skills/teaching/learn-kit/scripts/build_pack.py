@@ -834,7 +834,7 @@ def sheet_chart_lab(ws, spec):
             merge_write(ws, nr, 1, nr, 3, note, font_obj=font(9, False, INK_SOFT),
                         fill_color=PAPER, align=LEFT)
             set_row(ws, nr, fit_height([(note, 98)], min_h=24))
-        row += 19
+        row += max(19, len(data_rows) + 8)
 
 
 def _draw_flow(ws, r, item):
