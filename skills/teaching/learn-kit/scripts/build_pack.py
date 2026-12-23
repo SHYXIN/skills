@@ -3,12 +3,13 @@
 
 The layout is shared by every learn-kit pack:
   00 开始 / 01 学习路线 / 02 诊断自测 / 03 盲区地图 / 04 公式速查
-  05 实战练习 / 06 图表实验室 / 07 概念图解 / 08 资源链接
+  05 实战练习 / 06 图表实验室 / 07 概念图解 / 08 资源链接 / 附件目录
   09 后测 / 10 复盘 / 11 仪表盘 / _答案(hidden)
+  optional: 一页看懂 (when poster file exists)
 
 Requires: openpyxl (pip install openpyxl).
 Usage:
-  python build_pack.py spec.json --out <dir> [--name excel-learning-pack.xlsx]
+  python build_pack.py 学习包配置.json --out <dir> [--name <主题>-学习包.xlsx]
 """
 from __future__ import annotations
 
@@ -29,6 +30,11 @@ from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.hyperlink import Hyperlink
+
+try:
+    from openpyxl.drawing.image import Image as XLImage
+except Exception:  # Pillow missing: poster sheet is optional and will be skipped
+    XLImage = None
 
 # ---------- palette / fonts ----------
 INK = "1F3D34"
@@ -291,7 +297,7 @@ def add_chart_from_spec(ws, ch: dict, *, header_row: int, first_row: int,
 
 # ---------- sheets ----------
 
-def sheet_cover(ws, spec):
+def sheet_cover(ws, spec, poster=None):
     ws.sheet_view.showGridLines = False
     ws.sheet_properties.tabColor = AMBER_DEEP
     set_widths(ws, {"A": 3, "B": 26, "C": 22, "D": 22, "E": 22, "F": 22,
@@ -319,7 +325,7 @@ def sheet_cover(ws, spec):
         "先做「02 诊断自测」：黄色单元格填 A/B/C/D，填完自动判分并显示解析。",
         "去「03 盲区地图」看哪些模块是盲区 / 模糊，再按「01 学习路线」逐模块学。",
         "用「05 实战练习」动手算，用「06 图表实验室」「07 概念图解」帮助理解。",
-        "需要延伸阅读时点「08 资源链接」里的链接；学完做「09 后测」，在「10 复盘」记下错题，看「11 仪表盘」的变化。",
+        "想延伸阅读时点「08 资源链接」或「附件目录」（agent 收集的真实资料 / 离线快照）；学完做「09 后测」，在「10 复盘」记下错题，看「11 仪表盘」的变化。",
     ]
     for line in how_to:
         merge_write(ws, row, 2, row, 8, line, font_obj=font(10, False, INK),
@@ -340,10 +346,14 @@ def sheet_cover(ws, spec):
         ("06 图表实验室", "5 种图表的适用场景、示例与读图提示"),
         ("07 概念图解", "引用、透视表、查找函数、错误码的直观图解"),
         ("08 资源链接", "官方文档 / 教程 / 搜索入口 / 本地思维导图（可点击）"),
+        ("附件目录", "agent 收集的真实资料：本地离线快照 / 来源 URL（可点击）"),
         ("09 后测", "15 道后测题：检验学习效果并与前测对比"),
         ("10 复盘", "错题与卡点记录，形成下一次复习清单"),
         ("11 仪表盘", "进度、前后测对比、模块正确率图表"),
     ]
+    nav = list(nav)
+    if poster and not any(n[0] == "一页看懂" for n in nav):
+        nav.insert(0, ("一页看懂", poster.get("caption") or "一页看懂：视觉总览海报（Sheet 导出）"))
     for name, desc in nav:
         link_write(ws, row, 2, name, sheet_name=name, ref="A1", size=11,
                    fill_color=GREEN, align=LEFT, border_obj=BORDER)
@@ -396,6 +406,28 @@ def sheet_cover(ws, spec):
                 f"learn-kit v{spec.get('version', '1.0')} · {spec.get('generated', datetime.now().strftime('%Y-%m-%d'))}",
                 font_obj=font(9, False, INK_SOFT), fill_color=None, align=LEFT,
                 border_obj=None)
+
+
+def sheet_poster(ws, poster, poster_path: Path):
+    """Optional one-page visual poster designed in Sheet and exported as PNG."""
+    sheet_top(ws, "一页看懂",
+              poster.get("caption") or "学习包视觉总览海报（由 Sheet 设计导出；离线 PNG，可随文件夹一起移动）",
+              last_col=12)
+    ws.sheet_view.showGridLines = False
+    ws.sheet_properties.tabColor = "C97B2D"
+    set_widths(ws, {"A": 2, **{chr(ord("B") + i): 14 for i in range(0, 11)}})
+    if XLImage is None:
+        raise RuntimeError("Pillow not installed; install pillow or remove poster from spec")
+    img = XLImage(str(poster_path))
+    target_w = int(poster.get("display_width", 1100))
+    try:
+        ratio = img.height / img.width
+    except Exception:
+        ratio = 0.7
+    img.width = target_w
+    img.height = int(target_w * ratio)
+    ws.add_image(img, poster.get("anchor", "B4"))
+    set_row(ws, 4, 24)
 
 
 def sheet_roadmap(ws, spec):
@@ -947,6 +979,95 @@ def sheet_resources(ws, spec):
                 spec.get("resources_note",
                          "外链为公开页面，核对日期见说明；如打不开，把资料名当关键词搜索即可。本地链接需要资源与工作簿同目录。"),
                 font_obj=font(9, False, INK_SOFT), fill_color=PAPER, align=LEFT)
+    link_write(ws, nr + 1, 1, "→ 打开本地附件目录（离线快照 / 来源 URL）",
+               sheet_name="附件目录", ref="A1", size=10, fill_color=GREEN,
+               align=LEFT, border_obj=BORDER)
+
+
+def human_size(n) -> str:
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return ""
+    if n >= 1024 * 1024:
+        return f"{n / 1024 / 1024:.1f} MB"
+    if n >= 1024:
+        return f"{n / 1024:.0f} KB"
+    return f"{n} B"
+
+
+def sheet_attachments(ws, spec, base_dir: Path):
+    attachments = spec.get("attachments", [])
+    last_col = 10
+    sheet_top(ws, "附件目录",
+              "agent 收集的真实资料：本地文件可点击打开；只保留 URL 的条目也给真实来源，不虚构离线文件。", last_col)
+    set_widths(ws, {"A": 7, "B": 20, "C": 34, "D": 14, "E": 38, "F": 46, "G": 34, "H": 12, "I": 10, "J": 16})
+    ws.sheet_properties.tabColor = "2F6B5E"
+    write_header_row(ws, 4, ["编号", "模块", "标题", "类型", "本地文件（点击打开）",
+                             "来源 URL（点击打开）", "用途 / 什么时候看", "获取日期", "大小", "状态"])
+    offline = online = missing = 0
+    for i, att in enumerate(attachments):
+        r = 5 + i
+        file_rel = att.get("file") or ""
+        url = att.get("url") or ""
+        file_abs = (base_dir / file_rel) if file_rel else None
+        exists = bool(file_abs and file_abs.is_file() and file_abs.stat().st_size > 0)
+        size = human_size(file_abs.stat().st_size) if exists else ""
+        status = att.get("status") or ("离线可用" if exists else ("文件缺失" if file_rel else ("仅在线" if url else "待补充")))
+        if exists and status == "仅在线":
+            status = "离线可用"
+        if exists:
+            offline += 1
+        elif file_rel:
+            missing += 1
+        elif url:
+            online += 1
+        bg = WHITE if i % 2 == 0 else ROW_ALT
+        vals = [att.get("id", f"A{i+1}"), att.get("module", ""), att.get("title", ""),
+                att.get("type", ""), "", "", att.get("use", ""), att.get("date", ""), size, status]
+        for j, v in enumerate(vals, start=1):
+            if j in (5, 6):
+                continue
+            c = ws.cell(r, j, v)
+            c.border = BORDER
+            c.font = font(9.5, bold=(j == 3), color=INK)
+            c.alignment = CENTER if j in (1, 8, 9, 10) else LEFT
+            c.fill = fill(bg)
+            if j == 3 and isinstance(v, str):
+                c.data_type = "s"
+        if file_rel:
+            if exists:
+                link_write(ws, r, 5, file_rel, url=file_rel, size=9,
+                           color="1F6B56", fill_color=bg, align=LEFT, border_obj=BORDER)
+            else:
+                c = ws.cell(r, 5, file_rel + "（缺失）")
+                c.border = BORDER; c.font = font(9, False, RED_DEEP); c.fill = fill(RED); c.alignment = LEFT
+        else:
+            c = ws.cell(r, 5, "—")
+            c.border = BORDER; c.font = font(9.5, color=INK_SOFT); c.fill = fill(bg); c.alignment = CENTER
+        if url:
+            link_write(ws, r, 6, url, url=url, size=8.5, color="1F4E8C",
+                       fill_color=bg, align=LEFT, border_obj=BORDER)
+        else:
+            c = ws.cell(r, 6, "用户提供" if file_rel else "—")
+            c.border = BORDER; c.font = font(9.5, color=INK_SOFT); c.fill = fill(bg); c.alignment = CENTER
+        set_row(ws, r, fit_height([(att.get("title", ""), 34), (att.get("use", ""), 34),
+                                   (url, 46), (file_rel, 38)], min_h=28))
+    if not attachments:
+        merge_write(ws, 5, 1, 5, 10, "暂无附件。可由 agent 按模块探索收集真实资料后填入 attachments（见 SKILL.md）。",
+                    font_obj=font(10, False, INK_SOFT), fill_color=PAPER, align=LEFT)
+        end_row = 5
+    else:
+        end_row = 4 + len(attachments)
+        add_cond_equals(ws, f"J5:J{end_row}", "离线可用", bg=GREEN_MID, fg="1F6B56")
+        add_cond_equals(ws, f"J5:J{end_row}", "仅在线", bg=AMBER, fg="8A4B12")
+        add_cond_equals(ws, f"J5:J{end_row}", "文件缺失", bg=RED, fg=RED_DEEP)
+    sr = end_row + 2
+    merge_write(ws, sr, 1, sr, 10,
+                f"统计：共 {len(attachments)} 条 ｜ 离线可用 {offline} ｜ 仅在线 {online} ｜ 文件缺失 {missing}。"
+                "每条都记录来源 URL 与获取日期；‘仅在线’表示未保存本地快照，可点来源 URL。",
+                font_obj=font(9.5, False, INK_SOFT), fill_color=PAPER, align=LEFT)
+    ws.freeze_panes = "A5"
 
 
 def sheet_review(ws, spec):
@@ -1156,6 +1277,21 @@ def build(spec: dict, out_path: Path) -> Path:
     wb = Workbook()
     ws_cover = wb.active
     ws_cover.title = "00 开始"
+
+    poster = spec.get("poster") or {}
+    poster_path = None
+    poster_ok = False
+    if poster.get("file") and XLImage is not None:
+        p = out_path.parent / poster["file"]
+        if p.is_file():
+            poster_ok = True
+            poster_path = p
+        else:
+            print(f"[warn] poster file not found, skipping 一页看懂 sheet: {p}")
+    elif poster.get("file") and XLImage is None:
+        print("[warn] Pillow not installed, skipping optional poster sheet")
+    ws_poster = wb.create_sheet("一页看懂") if poster_ok else None
+
     ws_road = wb.create_sheet("01 学习路线")
     ws_pre = wb.create_sheet("02 诊断自测")
     ws_blind = wb.create_sheet("03 盲区地图")
@@ -1164,12 +1300,15 @@ def build(spec: dict, out_path: Path) -> Path:
     ws_lab = wb.create_sheet("06 图表实验室")
     ws_con = wb.create_sheet("07 概念图解")
     ws_res = wb.create_sheet("08 资源链接")
+    ws_att = wb.create_sheet("附件目录")
     ws_post = wb.create_sheet("09 后测")
     ws_review = wb.create_sheet("10 复盘")
     ws_dash = wb.create_sheet("11 仪表盘")
     ws_ans = wb.create_sheet("_答案")
 
-    sheet_cover(ws_cover, spec)
+    sheet_cover(ws_cover, spec, poster=poster if poster_ok else None)
+    if poster_ok:
+        sheet_poster(ws_poster, poster, poster_path)
     sheet_roadmap(ws_road, spec)
     sheet_test(ws_pre, spec, kind="pre")
     sheet_blindmap(ws_blind, spec)
@@ -1178,6 +1317,7 @@ def build(spec: dict, out_path: Path) -> Path:
     sheet_chart_lab(ws_lab, spec)
     sheet_concepts(ws_con, spec)
     sheet_resources(ws_res, spec)
+    sheet_attachments(ws_att, spec, out_path.parent)
     sheet_test(ws_post, spec, kind="post")
     sheet_review(ws_review, spec)
     sheet_dashboard(ws_dash, spec)

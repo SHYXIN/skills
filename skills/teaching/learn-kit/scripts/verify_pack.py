@@ -10,8 +10,8 @@ from openpyxl import load_workbook
 
 CORE_SHEETS = [
     "00 开始", "01 学习路线", "02 诊断自测", "03 盲区地图", "04 公式速查",
-    "05 实战练习", "06 图表实验室", "07 概念图解", "08 资源链接", "09 后测",
-    "10 复盘", "11 仪表盘", "_答案",
+    "05 实战练习", "06 图表实验室", "07 概念图解", "08 资源链接", "附件目录",
+    "09 后测", "10 复盘", "11 仪表盘", "_答案",
 ]
 ERROR_VALUES = {"#DIV/0!", "#N/A", "#VALUE!", "#NAME?", "#REF!", "#NUM!", "#SPILL!", "#CALC!"}
 
@@ -56,15 +56,46 @@ def main(argv=None) -> int:
                         local_links.append((ws.title, c.coordinate, target))
     if "_答案" in wb.sheetnames and wb["_答案"].sheet_state != "hidden":
         problems.append("_答案 sheet should be hidden")
+    base = path.parent
     if not args.no_local_check:
-        base = path.parent
         for sheet, coord, target in local_links:
             if not (base / target).exists():
                 problems.append(f"local link target missing: {sheet}!{coord} -> {target}")
+    attachment_total = attachment_offline = attachment_url_only = 0
+    if "附件目录" in wb.sheetnames:
+        aws = wb["附件目录"]
+        for r in range(5, aws.max_row + 1):
+            if not aws.cell(r, 3).value:
+                continue
+            attachment_total += 1
+            e = aws.cell(r, 5)
+            f = aws.cell(r, 6)
+            file_target = (e.hyperlink.target or "") if e.hyperlink is not None else ""
+            url_target = (f.hyperlink.target or "") if f.hyperlink is not None else ""
+            local_ok = False
+            if file_target and not file_target.startswith(("#", "http://", "https://")):
+                fp = base / file_target
+                local_ok = fp.is_file() and fp.stat().st_size > 0
+                if not local_ok:
+                    problems.append(f"attachment file missing/empty: {aws.title}!E{r} -> {file_target}")
+            if local_ok:
+                attachment_offline += 1
+            else:
+                attachment_url_only += 1
+                if not url_target.startswith(("http://", "https://")):
+                    problems.append(f"attachment row {r} has neither a local file nor a source URL")
     print(f"file: {path}")
     print(f"sheets={len(wb.sheetnames)} charts={charts} hyperlinks={hyperlinks} "
           f"(internal={internal_links}, external={len(external_urls)}, local={len(local_links)}) "
           f"formulas={formulas} validation_ranges={validations}")
+    if "一页看懂" in wb.sheetnames:
+        imgs = len(wb["一页看懂"]._images)
+        print(f"poster_sheet=yes images={imgs}")
+        if imgs == 0:
+            problems.append("一页看懂 sheet has no embedded image")
+    else:
+        print("poster_sheet=no (optional)")
+    print(f"attachments={attachment_total} (local_offline={attachment_offline}, url_only={attachment_url_only})")
     if local_links:
         print("local links:")
         for sheet, coord, target in sorted(set(local_links)):

@@ -1,33 +1,26 @@
 ---
 name: learn-kit
-description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接（外部文档 + 本地思维导图快链接）→ 15 题后测 → 错题复盘 → 仪表盘。用 pack.json 驱动 scripts/build_pack.py 生成 13 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接），用 Mindlm MCP 或 /set-markmap 导出离线 HTML 思维导图；含 verify_pack.py 校验、资源链接核对、pack-schema 参考与完整 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm 或 /set-markmap。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读的学习资料时用。"
+description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 生成 14/15 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），用 Mindlm MCP 或 /set-markmap 导出离线 HTML 思维导图；含 fetch_attachments.py、verify_pack.py、package_zip.py、pack-schema 参考与 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm 或 /set-markmap。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
 disable-model-invocation: true
 ---
 
-# Learn Kit（主题 → 思维导图 + Excel 学习包）
+# Learn Kit（主题 → 思维导图 + Excel 学习包 + 真实附件）
 
-把任意主题或一份资料做成一套**先测再学、有图有链接**的学习包。目标是回答：“我不知道自己不知道什么”——用前测找盲区，用学习路线补齐，用练习和图表理解，用后测验证，用链接延伸。
+把任意主题或一份资料做成一套**先测再学、有图有链接、带真实附件**的学习包。目标是回答“我不知道自己不知道什么”：前测找盲区，学习路线补齐，练习和图表帮助理解，后测验证，链接和附件延伸。
 
 ```text
 learn-kit 产物 {
-  思维导图 HTML（离线、可折叠）
-    = 知识地图：学习闭环 / 6 模块 / 关键概念 / 资源
-  Excel 学习包（13 个工作表） {
-    00 开始       使用说明 + 快速跳转 + 本地资料链接
-    01 学习路线   6 模块 + 状态下拉 + 自评 + 进度
-    02 诊断自测   15 题 + 答案下拉 + 自动判定 + 解析（答完才显示）
-    03 盲区地图   已会 / 模糊 / 盲区 / 待测 + 逐题清单
-    04 公式速查   20 条高频函数/能力（示例是文本）
-    05 实战练习   6 个自动判定任务 + 带公式的示例数据
-    06 图表实验室 选图指南 + 5 种原生图（折/柱/饼/散点/雷达）
-    07 概念图解   单元格画的流程 / 对比 / 四象限 / 错误码
-    08 资源链接   官方文档、教程、视频搜索入口、本地快链接
-    09 后测       15 题 + 自动判定 + 解析
-    10 复盘       错题记录（来源/原因下拉）+ 复盘三问
-    11 仪表盘     KPI + 前后测对比柱形 / 雷达 / 环形图
-    _答案(隐藏)  前后测答案解析 + 实战任务预期值与容差
+  思维导图 HTML（单文件离线，可折叠）
+  Excel 学习包（无海报 14 表 = 13 可见 + 1 隐藏；有海报多「一页看懂」= 15 表） {
+    一页看懂（可选：Sheet 设计导出的 PNG 海报，嵌入图片）
+    00 开始 / 01 学习路线 / 02 诊断自测 / 03 盲区地图 / 04 公式速查
+    05 实战练习 / 06 图表实验室 / 07 概念图解 / 08 资源链接
+    附件目录（本地离线附件 + 来源 URL，可点击）
+    09 后测 / 10 复盘 / 11 仪表盘 / _答案(隐藏)
   }
-  使用说明.md（用法 + 工作表地图 + 重新生成 + 来源核对）
+  一页看懂.png（可选：Sheet 导出视觉总览海报）
+  附件/（真实资料的离线快照；仅在线条目只留 URL）
+  使用说明.md …（可选）思维导图提纲.md、学习包配置.json、附件计划.json
 }
 ```
 
@@ -35,66 +28,87 @@ learn-kit 产物 {
 
 ```text
 新电脑按顺序 {
-  1. /set-excel    Python 库（openpyxl / pandas / xlsxwriter / markitdown）+ 官方 xlsx 技能
-  2. /set-mindlm   或 /set-markmap（二选一；用于导出思维导图 HTML）
-  3. /learn-kit    生成 学习包配置.json / 思维导图提纲.md / <主题>-学习包.xlsx / <主题>-学习地图.html / 使用说明.md
+  1. /set-excel    Python 的 openpyxl / pandas / xlsxwriter / markitdown（含 bs4 / markdownify）+ 官方 xlsx 技能
+  2. /set-mindlm   或 /set-markmap（二选一；导出思维导图 HTML）
+  3. /learn-kit    生成 学习包配置.json / 附件计划.json / xlsx / 导图 / 使用说明
 }
 ```
 
-本机若已能 `python -c "import openpyxl"`、且 Mindlm MCP（`mcp__mindlm__*`）或 markmap 技能可用，可跳过对应步骤。`build_pack.py` 只硬依赖 `openpyxl`。
+本机若已能 `python -c "import openpyxl"` 且 Mindlm MCP 或 markmap 可用，可跳过对应步骤。`build_pack.py` 只硬依赖 `openpyxl`；`fetch_attachments.py` 需要 `beautifulsoup4` + `markdownify`（`markitdown` 会带上，缺失时默认 `md` 会保存失败并退回仅在线；需显式改用 `kind: "url"` 或 `"pdf_snapshot"`）。
 
 ## 工作流
 
 ### Step 0 — 确认主题、素材与体量
 
-- 默认**轻量速通版**：6 个模块、15 题前测、15 题后测、1 个实战数据集（6 个任务）、5 种图表、1 套概念图解、1 个资源链接表（含本地思维导图快链接）。约 1.5–2 小时。
-- 用户给了资料（PDF/网页/HTML/文档）：先读，提炼模块与事实；不要凭印象编造；公式/函数写法不确定时查官方文档。
-- 目标：让“不知道的”被前测题暴露、被盲区地图排序、被学习路线补齐、被图表/示意图帮助理解、被资源链接延伸。
+- 默认**轻量速通版**：6 个模块、15 题前测、15 题后测、1 个实战数据集（6 个任务）、5 种图表、1 套概念图解、1 个资源链接表、**1 个附件目录（每模块约 1–2 条真实资料，共 8–12 条）**，约 1.5–2 小时。
+- 用户提供资料时先读并提炼；事实、公式、函数写法不确定就查官方文档，不凭记忆编造。
+- 目标：不知道的点被前测暴露 → 盲区地图排序 → 学习路线补齐 → 图表/示意图帮助理解 → 资源与附件延伸。
 
 ### Step 1 — 产出 `学习包配置.json` 与 `思维导图提纲.md`
 
-- 先读 `references/pack-schema.md`；完整样例见 `examples/excel-pack.json`、`examples/excel-outline.md`。
-- `学习包配置.json` 必须覆盖：`modules`（6 个，含 goal/topics/practice/minutes）、`pretest` 15 题、`posttest` 15 题（每题：`module` 必须与模块 `name` 完全一致；`options` A–D；`answer`；`explain`）、`formulas` 速查、`practice`（columns/rows/tasks 预期值）、`chart_lab`（guide + 5 种 kind：line/column/pie/scatter/radar）、`concept_diagrams`（flow/compare/quadrants/errors）、`resources`（外链 + 本地链接）、`local_links`。
-- 题目按模块覆盖：每模块至少 1 题，公式/引用等核心模块可多些；后测换题、同模块。
-- 资源链接：优先官方文档 / 稳定教程；视频用 B 站搜索页而不是具体视频（避免死链）；本地链接用**相对路径**（如 `Excel数据能力速通-学习地图.html`、`使用说明.md`），确保与 xlsx 同目录。
-- **注意**：spec 里的文本即使以 `=` 开头（如选项 `=A2*B2`、速查示例 `=SUM(...)`）也应当按普通文本显示；`build_pack.py` 已对题目/选项/解析/速查字段强制写入字符串，不要在 JSON 里删掉 `=`。
-- `思维导图提纲.md`：根 `#` + 8 个主分支（学习闭环 + 6 模块 + 资源与延伸）+ 每分支 3–7 条要点；适合直接给 Mindlm 导出导图。
+- 先读 `references/pack-schema.md`；完整样例：`examples/excel-pack.json`、`examples/excel-outline.md`、`examples/excel-attachments-plan.json`。
+- `学习包配置.json` 覆盖：`modules`（6 个，含 goal/topics/practice/minutes）、`pretest` 15 题、`posttest` 15 题（`module` 必须等于模块 `name`；`options` A–D；`answer`；`explain`）、`formulas` 速查、`practice`（columns/rows/tasks 预期值）、`chart_lab`（guide + 5 种 kind：line/column/pie/scatter/radar）、`concept_diagrams`（flow/compare/quadrants/errors）、`resources`（外链 + 本地链接）、`local_links`、`attachments`（由 Step 2 收集后写入）。
+- 资源链接：优先官方文档 / 稳定教程；视频用搜索页而非单个视频；本地链接用**相对路径**（如 `Excel数据能力速通-学习地图.html`、`使用说明.md`），与 xlsx 同目录。
+- spec 里以 `=` 开头的文本（选项 `=A2*B2`、速查示例 `=SUM(...)`、题干中的公式）会被生成器强制写成文本；不要删掉 `=`。
+- `思维导图提纲.md`：根 `#` + 8 个主分支（学习闭环 + 6 模块 + 资源与延伸），每分支 3–7 条要点。
 
-### Step 2 — 生成 Excel 工作簿
+### Step 2 — 让 agent 主动探索并收集真实附件
+
+按模块去找**公开、真实、可核对**的资料（官方文档 / 权威教程 / 公开 PDF / 数据文件，每模块约 1–2 条）。找到后写成 `附件计划.json`（字段：`id / module / title / url / use / kind / filename`；`kind`：`md` 网页存 Markdown 快照、`auto` 自动判断、`pdf` 真实 PDF 直下、`pdf_snapshot` 网页打印 PDF、`url` 仅在线；用户本地源文件用 `source_file`）。
 
 ```powershell
 $KIT = "$env:USERPROFILE\.agents\skills\learn-kit"
-python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "Excel数据能力速通-学习包.xlsx" --verify
+python "$KIT\scripts\fetch_attachments.py" .\附件计划.json --out-dir . --spec .\学习包配置.json --proxy http://127.0.0.1:7897
 ```
 
-`build_pack.py` 会生成全部 13 个工作表、公式、数据验证、条件格式、原生图表、隐藏 `_答案` 与超链接；`--verify` 打印 sheets / charts / cell_hyperlinks / formulas / validations 计数。
+`fetch_attachments.py` 做的事：校验 URL → 下载/快照到 `<out-dir>\附件\` → 记录 `file/url/status/date` 并合并进 spec 的 `attachments`（按 `id` 合并，支持单条重试）。**真实性规则**：
 
-### Step 3 — 校验（必须做）
+- 网页默认保存为**清洗后的 Markdown 快照**（`<main>`/`<article>` 正文转 Markdown，附标题、来源 URL、获取日期）；**不必转 PDF**。只有真实 PDF 才存 `.pdf`；确实需要网页 PDF 才用 `kind: "pdf_snapshot"`。
+- 抓取失败 / 登录墙 / 付费墙 / 版权不明：只保留真实 URL，状态写「仅在线（原因）」，**绝不伪造离线文件或标题**。
+- 每份本地附件必须实际存在、非空；Markdown/PDF 内容要与标题/用途对得上（下载后抽查标题/关键词）。外链要 HTTP 可达并记录核对日期。
+- 本地文件写入 `附件/`；Excel 本地链接用相对路径 `附件/...`；`附件目录` 表逐条列出本地文件点击打开、来源 URL 点击打开。
 
-```powershell
-python "$KIT\scripts\verify_pack.py" ".\Excel数据能力速通-学习包.xlsx"
-# 完成标准：VERIFY_PASS（本地链接目标存在；核心 13 表齐全；_答案 隐藏）
+### Step 2.5 —（可选）用 Sheet 做「一页看懂」视觉海报
+
+有 Sheet MCP（`mcp__sheet__*` + `sheet-design-guide`）时，用 Sheet 新建 design / 1400×1000 frame，写一页总览（学习闭环 + 6 模块要点 + 关键数字 + 从这里开始），`preview: final` 检查后 `exportDesign`（format png，rootId=frameId）导出 `一页看懂.png` 到学习包目录；在 spec 加：
+
+```json
+"poster": {"file": "一页看懂.png", "title": "一页看懂", "caption": "一页看懂：视觉总览海报", "display_width": 1100}
 ```
 
-**重算 / 查公式错误**：openpyxl 写入的公式没有缓存值。用本机 WPS 或 Excel 打开重算一次（本机实测两个都可用）：
+没有 Sheet / 导出失败 / 没有 Pillow：跳过海报，不阻塞 xlsx、导图与附件；builder 找不到海报文件会自动跳过「一页看懂」表。
+
+### Step 3 — 生成 Excel 工作簿
 
 ```powershell
-# WPS（本机 2026-12-23 实测可打开+重算；Excel COM 偶发打不开时可优先用 WPS）
+python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "<主题>-学习包.xlsx" --verify
+```
+
+生成 14 表、公式、数据验证、条件格式、8 张原生图表、隐藏 `_答案`、内部/外部/本地超链接与「附件目录」。
+
+### Step 4 — 校验（必须）
+
+```powershell
+python "$KIT\scripts\verify_pack.py" ".\<主题>-学习包.xlsx"
+```
+
+完成标准：`VERIFY_PASS`；核心 14 表齐全（有海报时另有「一页看懂」表，`poster_sheet=yes images=1`）；`_答案` 隐藏；本地链接目标存在；`attachments=总数 (local_offline=离线数, url_only=仅在线数)`；离线附件文件非空。
+
+**重算 / 公式错误**：openpyxl 不写缓存值。用本机 WPS（`Ket.Application`）或 Excel 打开重算一次：
+
+```powershell
 $app = New-Object -ComObject Ket.Application
 $app.Visible = $false; $app.DisplayAlerts = $false
-$wb = $app.Workbooks.Open((Resolve-Path ".\Excel数据能力速通-学习包.xlsx").Path)
+$wb = $app.Workbooks.Open((Resolve-Path ".\<主题>-学习包.xlsx").Path)
 $app.CalculateFull(); $wb.Save(); $wb.Close($false); $app.Quit()
 ```
 
-- 完成标准：重算后缓存值里 **公式单元格 0 个错误**（`#DIV/0! / #N/A / #VALUE! / #NAME? / #REF! / #NUM!`）。
-- 只扫**公式单元格**（`data_type == "f"`），不要把选项里的 `#VALUE!` 文本或错误码图解的 `#DIV/0!` 标签误判为错误。
-- 未作答的判定 / 解析 / 任务结果为空（`None`）是预期，不是错误。
-- 若装了 LibreOffice，也可以用 `xlsx` 技能的 `scripts/recalc.py`；没有 LibreOffice 时 `set-excel` 只提示，不要假装已重算。
-- 外部资源链接用 `curl` 核对并记录日期（本机样例 15 个外链全部 200）；否则在 README 里写明未逐个核对。
+- 完成标准：重算后**公式单元格** 0 个错误（只扫 `data_type == "f"` 的单元格；选项里的 `#VALUE!`、错误码图解的 `#DIV/0!` 是普通文本）。
+- 未作答的判定 / 解析 / 任务结果为空（`None`）是预期。
+- 有 LibreOffice 时可用 xlsx 技能的 `scripts/recalc.py`；没有就只提示。
+- 外链另用 `curl` 核对并记录日期；附件条目中的 URL 也算外链，同一 URL 可复用资源表的核对结果。
 
-### Step 4 — 生成思维导图 HTML
-
-用 Mindlm MCP（已加载 `mcp__mindlm__*` 时）：
+### Step 5 — 生成思维导图 HTML
 
 ```text
 mcp__mindlm__export_mindmap(
@@ -104,47 +118,60 @@ mcp__mindlm__export_mindmap(
 )
 ```
 
-- 导出后检查：单文件离线（无外部 `<script src>`/`<link href>`）、可打开、节点不截断；必要时截图确认。
-- 没有 Mindlm 时：用 `/set-markmap` 安装 markmap 技能，再用 `set-markmap` 的 `build_mindmap.py`；都没有就只交付 `思维导图提纲.md`（技能里说明未生成 HTML）。
-- 本地链接名就是输出文件名（如 `Excel数据能力速通-学习地图.html`），保持与 xlsx 同目录。
+检查：单文件离线（无外部 `<script src>`/`<link href>`）、可打开、节点不截断。没有 Mindlm 时用 `/set-markmap` 的 `build_mindmap.py`；都没有就只交付提纲并说明。
 
-### Step 5 — README 与交付
+### Step 6 — 使用说明与交付
 
-写同目录 `使用说明.md`：文件清单、7 步用法、工作表地图、使用注意（黄色填写 / 绿色判定 / 隐藏答案表 / 本地链接相对路径 / 重算）、重新生成命令、来源与核对日期。
+写同目录 `使用说明.md`：文件清单（含 `附件/`）、7 步用法、工作表地图（含 `附件目录`）、附件真实性与核对说明、使用注意（黄色填写 / 绿色判定 / 隐藏答案表 / WPS 内部链接可正常跳转 / 本地相对链接 / 重算）、重新生成命令（含 fetch/build/verify）、来源与核对日期。
 
-最终回复用户：产物路径（<主题>-学习包.xlsx / <主题>-学习地图.html / 思维导图提纲.md / 使用说明.md / 学习包配置.json）、工作表与图表数量、校验结果（公式错误数、外链核对情况）、告诉用户从「02 诊断自测」开始，前测前别打开隐藏 `_答案`。
+最终回复：产物路径、表/图表/附件/链接数量、校验结果、先做「02 诊断自测」、前测前别看 `_答案`。
+
+### Step 7 —（可选）最后打包 zip
+
+用户要打包/分享时，在所有产物与文档完成后执行（先问用户或用户已要求）：
+
+```powershell
+python "$KIT\scripts\package_zip.py" . --folder-name "<主题>-学习包"
+```
+
+完成标准：`ZIP_PASS`；zip 内含顶层文件夹 `<主题>-学习包/`（xlsx / 导图 HTML / 海报 PNG / 附件 / 说明 / spec），已自动排除 `~$*.xlsx` 临时锁文件、旧 zip、`__pycache__`、`.bak`。
 
 ## 换主题 / 复用
 
-1. 复制 `examples/excel-pack.json` 为新的 `学习包配置.json`，改 `slug/title/subtitle/modules/pretest/posttest/...`；`思维导图提纲.md` 同步重写；输出到新目录（如 `C:\code_proj\learn-kit\<topic>\`）。
-2. 仍按 6 模块 / 前测 15 题 / 后测 15 题 / 1 实战数据集 6 任务 / 5 图 / 概念图解 / 资源链接 / 仪表盘的结构；题目 id 用模块前缀或顺序编号，`module` 填模块全名。
-3. 重跑 build → verify → 重算 → 导图 → README。
+1. 复制 `examples/excel-pack.json` → `学习包配置.json`、`examples/excel-outline.md` → `思维导图提纲.md`、`examples/excel-attachments-plan.json` → `附件计划.json`。
+2. 改 `slug/title/subtitle/modules/pretest/posttest/...` 与提纲；模块 `name` 与题目 `module` 保持一致。
+3. 按上述流程：收集附件 → build → verify → WPS/Excel 重算 → 导图 → 使用说明。
+
+## 附件目录（生成器固定布局）
+
+列：编号 / 模块 / 标题 / 类型 / 本地文件（点击打开）/ 来源 URL（点击打开）/ 用途 / 获取日期 / 大小 / 状态。状态：`离线可用` / `仅在线` / `文件缺失`。表底统计共 N 条、离线可用、仅在线、文件缺失；`00 开始` 有「附件目录」跳转。
 
 ## 排障速查
 
 | 症状 | 原因 | 解法 |
 | --- | --- | --- |
-| Excel/WPS 报修复或打不开 | spec 文本以 `=` 开头被当公式（如选项 `=A2*B2`、题目内公式说明） | 用本脚本强制文本（题目/选项/解析/速查已处理）；如果新增字段含 `=` 开头，写入时 `cell.data_type = "s"` |
-| 公式单元格显示 `#NAME?` / `#VALUE!` | 真公式写错 / 引用了不存在名称；或把文本误当公式 | 用 WPS/Excel 重算后只扫公式单元格；修正 spec 或公式 |
-| 仪表盘 / 得分全 0 或空白 | 前测 / 后测 / 学习路线还没填 | 先按顺序做「02 诊断自测」→「01 学习路线」→「09 后测」；未作答为空是预期 |
-| `_答案` 表看不到 | 被隐藏 | 右键工作表标签 → 取消隐藏（前测/后测之前别看） |
-| WPS 点内部链接报「无法打开指定的文件」 | 内部链接写成了 `#'Sheet'!A1` 外部目标，WPS 不识别 | 用 `Hyperlink(location="'Sheet'!A1")`（本脚本已修正；WPS 识别为 SubAddress，实测可跳转） |
-| 本地链接点不开 | 相对路径目标不在同目录 / 被安全策略拦截 | 确保 `Excel数据能力速通-学习地图.html`、`使用说明.md` 与 xlsx 同目录；安全策略拦截时手动打开 |
-| 外链打不开 | 网络 / 页面变动 | 用资料名当关键词搜索；README 记核对日期 |
-| 图表位置重叠或太大 | 自定义了图表尺寸/锚点 | 图表用 `chart_lab.charts` 的默认 16×8；本脚本按 19 行步进排布；不要改布局常量 |
-| Excel COM 打不开但 WPS 可以 | Office 自动化环境异常 | 用 WPS `Ket.Application` 重算（本机实测），或手动打开 Excel 重算 |
-| `build_pack.py` 报缺 openpyxl | 新电脑没跑 `/set-excel` | 先 `/set-excel`；或 `python -m pip install --user openpyxl`（uv 托管 Python 用 uv fallback） |
+| WPS 点内部链接报「无法打开指定的文件」 | 内部链接写成外部地址 `#'Sheet'!A1` | 用 `Hyperlink(location="'Sheet'!A1")`（生成器已处理；WPS 识别为 SubAddress 并可跳转） |
+| Excel/WPS 报修复或打不开 | spec 文本以 `=` 开头被当公式 | 题目/选项/解析/速查/附件标题已强制文本；新增文本字段也要 `cell.data_type="s"` |
+| 公式单元格 `#NAME?` / `#VALUE!` | 真公式写错或误把文本当公式 | 用 WPS/Excel 重算后只扫公式单元格；修 spec 或公式 |
+| 仪表盘 / 得分全 0 或空白 | 前测/后测/学习路线未填 | 先做「02 诊断自测」→「01 学习路线」→「09 后测」 |
+| 网页附件变成空/很短 | 页面是 JS 渲染 / 反爬 / 抽取失败 | 换官方可读页面；或用 `kind: "pdf_snapshot"` 浏览器打印；再不行只留真实 URL，不伪造 |
+| 附件脚本抓取失败 | TLS 抖动 / 超时 | URL 探测与网页抓取自动重试 3 次；单条失败可只保留该条计划重跑（按 id 合并回 spec）；必要时 `--proxy` |
+| 某附件只有 URL | 登录墙 / 费用 / 版权 / 抓取失败 | 状态标「仅在线（原因）」；可改用其它公开来源 |
+| 没有「一页看懂」表 | 没放 `一页看懂.png`、spec 没有 `poster`、或没装 Pillow | 把导出的 PNG 放到 xlsx 同目录并写 `poster.file`；`pip install pillow`（`/set-excel` 已含） |
+| zip 里混入临时文件 | 打包时未过滤 | 用 `package_zip.py`（自动排除 `~$*`、旧 zip、`__pycache__`、`.bak`） |
+| 本地附件点不开 | 相对路径目标不存在 / 被策略拦截 | 整个文件夹一起移动；`verify_pack.py` 会检查本地文件存在；安全策略拦截时手动打开 |
+| `fetch_attachments.py` 报缺 bs4/markdownify | 没跑 `/set-excel` 或 markitdown 缺失 | 先 `/set-excel`；或临时只用 `kind: "url"` / `pdf_snapshot` |
+| Excel COM 打不开但 WPS 正常 | Office 自动化环境异常 | 用 WPS `Ket.Application` 重算；或手动打开 |
 
 ## 回滚 / 卸载
 
-- 学习包产物在独立目录（如 `C:\code_proj\learn-kit\excel\`）：删除该目录即删除产物，不影响技能。
-- 删除 skill：删各 agent 技能目录下的 `learn-kit`；仓库内移除走 `/skill-curator` 或按登记三处同步。
-- 本技能不写系统配置、不装服务；只生成文件与可选的 WPS/Excel 重算保存。
+- 学习包产物独立目录（如 `C:\code_proj\learn-kit\excel\`）：删目录即删产物。
+- `附件/` 可单独删除；删除后 `附件目录` 状态会变「文件缺失」，重跑 verify 会报告。
+- 删除 skill：删各 agent 技能目录下的 `learn-kit`；仓库登记走 `/skill-curator` 同步三处。
 
-## 样例与实测（2026-12-23）
+## 来源与样例基线
 
-- 样例主题：Excel 数据能力速通（轻量速通版）；产物在 `C:\code_proj\learn-kit\excel\`。
-- 工作簿：13 表 / 8 图表（5 实验室 + 3 仪表盘）/ 54 超链接 / 298 公式 / 6 组下拉验证；WPS 重算与 Excel 打开均通过，公式缓存 0 错误。
-- 外链：15 个全部 HTTP 200（核对日期 2026-12-23）；本地链接 2 个（HTML/README）相对路径存在。
-- 思维导图：Mindlm MCP 导出，57 节点、344 KB 单文件离线。
-- `examples/` 内提供完整 `excel-pack.json` 与 `excel-outline.md` 作为复用模板。
+- 样例主题：Excel 数据能力速通；产物在 `C:\code_proj\learn-kit\excel\`。
+- 样例规模：15 表（14 可见 + 1 隐藏；含「一页看懂」Sheet 海报）、8 图表、82 超链接（40 内部 / 15 唯一外链 / 15 本地）、298 公式、6 组下拉验证、12 条附件（11 离线 Markdown 快照 + 1 仅在线）、1 张海报（2800×2000）；WPS 重算 + Excel 打开通过，公式 0 错误；外链 15 个 HTTP 200（2026-12-23）。
+- 导图：Mindlm MCP 导出，58 节点、344 KB 单文件离线。
+- 样例文件：`examples/excel-pack.json`、`examples/excel-outline.md`、`examples/excel-attachments-plan.json`、`examples/excel-README.md`。

@@ -44,6 +44,10 @@
       "官方文档 / 教程 / 视频搜索 / 本地思维导图（可点击）"
     ],
     [
+      "附件目录",
+      "agent 收集的真实资料：本地离线快照 / 来源 URL（可点击）"
+    ],
+    [
       "09 后测",
       "15 道后测题：检验学习效果并与前测对比"
     ],
@@ -1505,5 +1509,145 @@
       "use": "想重新生成或查看文件清单时",
       "offline": "与工作簿同目录"
     }
-  ]
+  ],
+  "attachments": [
+    {
+      "id": "A1",
+      "module": "表格基础与数据规范",
+      "title": "Microsoft Excel 帮助与学习（官方）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A1_微软官方Excel帮助.md",
+      "url": "https://support.microsoft.com/zh-cn/excel",
+      "use": "遇到任何 Excel 基础问题先从这里查；附件为网页 PDF 快照",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A2",
+      "module": "表格基础与数据规范",
+      "title": "ExcelJet Keyboard Shortcuts",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A2_ExcelJet快捷键速查.md",
+      "url": "https://exceljet.net/keyboard-shortcuts",
+      "use": "按 Windows / Mac 查快捷键；附件为网页 PDF 快照",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A3",
+      "module": "公式与引用",
+      "title": "Excel 函数列表（按字母，Microsoft）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A3_微软Excel函数列表.md",
+      "url": "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188",
+      "use": "查某个函数的标准语法与示例",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A4",
+      "module": "公式与引用",
+      "title": "XLOOKUP 函数（官方）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A4_XLOOKUP官方文档.md",
+      "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+      "use": "比较 XLOOKUP 与 VLOOKUP 时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A5",
+      "module": "公式与引用",
+      "title": "IFERROR 函数（官方）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A5_IFERROR官方文档.md",
+      "url": "https://support.microsoft.com/en-us/office/iferror-function-c526fd07-caeb-47b8-8bb6-63f3e417f611",
+      "use": "优雅地处理 #N/A / #DIV/0! 时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A6",
+      "module": "数据清洗与整理",
+      "title": "TRIM 函数（官方）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A6_TRIM官方文档.md",
+      "url": "https://support.microsoft.com/en-us/office/trim-function-410388fa-c5df-49c6-b16c-9e5630b479f9",
+      "use": "清理导出数据里的空格时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A7",
+      "module": "数据清洗与整理",
+      "title": "ExcelJet Formulas",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A7_ExcelJet公式教程.md",
+      "url": "https://exceljet.net/formulas",
+      "use": "按任务找公式：查重、条件计数、日期计算…",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A8",
+      "module": "数据分析与透视",
+      "title": "创建数据透视表（Microsoft）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A8_微软创建数据透视表.md",
+      "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576",
+      "use": "第一次做透视表或忘记刷新时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A9",
+      "module": "数据分析与透视",
+      "title": "Power Query 入门（Microsoft Learn）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A9_PowerQuery入门.md",
+      "url": "https://learn.microsoft.com/en-us/power-query/",
+      "use": "系统学数据导入 / 清洗 / 刷新时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A10",
+      "module": "图表与可视化",
+      "title": "Excel 图表类型指南（Microsoft）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A10_微软Excel图表类型指南.md",
+      "url": "https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90",
+      "use": "不确定该选哪种图时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A11",
+      "module": "效率、常见坑与下一步",
+      "title": "Excel 键盘快捷键（Microsoft）",
+      "type": "网页 Markdown 快照",
+      "file": "附件/A11_微软Excel键盘快捷键.md",
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "use": "想提速、少用鼠标时",
+      "date": "2026-12-23",
+      "status": "离线可用"
+    },
+    {
+      "id": "A12",
+      "module": "图表与可视化",
+      "title": "Bilibili 搜索：Excel 图表",
+      "type": "在线页面",
+      "file": "",
+      "url": "https://search.bilibili.com/all?keyword=Excel%20%E5%9B%BE%E8%A1%A8",
+      "use": "想快速看各种图表的实际效果时（视频搜索入口，仅在线）",
+      "date": "2026-12-23",
+      "status": "仅在线"
+    }
+  ],
+  "poster": {
+    "file": "一页看懂.png",
+    "title": "一页看懂",
+    "caption": "一页看懂：6 个模块 + 学习闭环 + 关键数字（Sheet 设计导出，离线 PNG）",
+    "display_width": 1100
+  }
 }

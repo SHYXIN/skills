@@ -1,6 +1,6 @@
 ---
 name: set-excel
-description: "在一台新机器上把 Excel 相关能力准备好（learn-kit 的前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。换新电脑跑 /learn-kit 之前先跑本技能，或补装/更新 xlsx 技能与 Python Excel 库时用。"
+description: "在一台新机器上把 Excel 相关能力准备好（learn-kit 的前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown、pillow；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。换新电脑跑 /learn-kit 之前先跑本技能，或补装/更新 xlsx 技能与 Python Excel 库时用。"
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 ```text
 set-excel {
-  Python 库: openpyxl / pandas / xlsxwriter / markitdown
+  Python 库: openpyxl / pandas / xlsxwriter / markitdown / pillow
     → 用 python -m pip install --user 安装（已能 import 就跳过）
   官方技能: xlsx（https://github.com/anthropics/skills，路径 skills/xlsx，Apache-2.0）
     → 稀疏 clone → 校验 SKILL.md / scripts/recalc.py / LICENSE.txt
@@ -54,14 +54,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$SET\scripts\install-excel-
 | `-SkipPython` | 跳过 pip 安装（只检查/装 skill） |
 | `-SkipSkill` | 跳过 xlsx 技能安装（只处理 Python 库） |
 
-脚本做的事：检查 Python/git → 按需 `python -m pip install --user openpyxl pandas xlsxwriter markitdown` → 稀疏 clone `https://github.com/anthropics/skills.git` 的 `skills/xlsx` → 备份并复制到下列**已存在**的技能目录：`~/.agents/skills`（不存在则创建）、`~/.claude/skills`、`~/.codex/skills`、`~/.codebuddy/skills`、`~/.workbuddy/skills`、`~/.config/opencode/skills`、`~/.cursor/skills`、`~/.copilot/skills`、`~/.gemini/antigravity/skills` → 检测 Excel / LibreOffice → 跑冒烟。
+脚本做的事：检查 Python/git → 按需 `python -m pip install --user openpyxl pandas xlsxwriter markitdown pillow` → 稀疏 clone `https://github.com/anthropics/skills.git` 的 `skills/xlsx` → 备份并复制到下列**已存在**的技能目录：`~/.agents/skills`（不存在则创建）、`~/.claude/skills`、`~/.codex/skills`、`~/.codebuddy/skills`、`~/.workbuddy/skills`、`~/.config/opencode/skills`、`~/.cursor/skills`、`~/.copilot/skills`、`~/.gemini/antigravity/skills` → 检测 Excel / LibreOffice → 跑冒烟。
 
 **完成标准**：输出 `EXCEL_ENV_READY`（LibreOffice 缺失只算提示，不影响退出码）；`xlsx\SKILL.md` 与 `xlsx\scripts\recalc.py` 在目标技能目录存在。
 
 ## Step 2：验证（脚本已做，可手工复查）
 
 ```powershell
-python -c "import openpyxl, pandas, xlsxwriter, markitdown; print('imports ok')"
+python -c "import openpyxl, pandas, xlsxwriter, markitdown, PIL; print('imports ok')"
 Get-ChildItem "$env:USERPROFILE\.agents\skills\xlsx" | Select-Object -ExpandProperty Name
 # 应看到 SKILL.md / scripts / LICENSE.txt
 python "$env:USERPROFILE\.agents\skills\set-excel\scripts\smoke_excel.py"
@@ -81,7 +81,7 @@ python "$env:USERPROFILE\.agents\skills\set-excel\scripts\smoke_excel.py"
 
 - `learn-kit` 的 Excel 生成器只硬依赖 `openpyxl`（本技能会装好）；`xlsx` 技能是通用 Excel 任务的规范手册（公式、格式、验证、重算）。
 - `learn-kit` 的思维导图部分不依赖 `xlsx`：用 Mindlm MCP（`/set-mindlm`）或 `/set-markmap` 的 markmap 技能生成 HTML；都没有时至少产出 Markdown 提纲。
-- `learn-kit` 的 SKILL.md 会写明新机器先 `/set-excel`；生成脚本在缺 openpyxl 时会给出明确提示。
+- `learn-kit` 的 SKILL.md 会写明新机器先 `/set-excel`；缺 openpyxl 时 Python 会直接报 `ModuleNotFoundError`，先跑本技能。
 
 ## 排障速查
 
@@ -105,5 +105,5 @@ python "$env:USERPROFILE\.agents\skills\set-excel\scripts\smoke_excel.py"
 
 - xlsx 技能：https://github.com/anthropics/skills/tree/main/skills/xlsx （Apache-2.0，`skills/xlsx/LICENSE.txt`；53 个文件，约 1.2 MB）
 - ai-powered 收录页：https://ai-powered.com/skills/xlsx
-- 依赖（来自 xlsx SKILL.md）：openpyxl、pandas、markitdown、LibreOffice（重算）
+- 依赖（来自 xlsx SKILL.md）：openpyxl、pandas、markitdown、LibreOffice（重算）；本技能额外安装 pillow（learn-kit 海报）
 - 2026-12-23 本机实测：Python 3.12 + pip 26.1.2；openpyxl/pandas/xlsxwriter 已装，markitdown 由本技能安装；xlsx 技能复制到各 agent 目录；`smoke_excel.py` 通过

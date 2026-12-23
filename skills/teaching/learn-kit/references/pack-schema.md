@@ -1,6 +1,6 @@
 # learn-kit 学习包配置.json schema
 
-`build_pack.py` 读取一个 JSON spec（产物里命名 `学习包配置.json`），生成固定布局的 13 表学习包。完整样例：`examples/excel-pack.json`；导图提纲样例：`examples/excel-outline.md`。
+`build_pack.py` 读取一个 JSON spec（产物里命名 `学习包配置.json`），生成固定布局的 14 表学习包（13 可见 + 1 隐藏答案表）。完整样例：`examples/excel-pack.json`；导图提纲样例：`examples/excel-outline.md`；附件计划样例：`examples/excel-attachments-plan.json`。
 
 ## 顶层字段
 
@@ -16,7 +16,7 @@
 | `mindmap_file` | 是 | 同目录思维导图文件名（用于本地链接与说明） |
 | `quickref_title` | 否 | 第 4 表名，默认「公式速查」 |
 | `resources_note` | 否 | 资源表底部说明 |
-| `nav` | 否 | 封面快速跳转 `[sheet_name, desc]` 数组；省略用默认 11 项 |
+| `nav` | 否 | 封面快速跳转 `[sheet_name, desc]` 数组；省略用默认 12 项（含「附件目录」） |
 | `local_links` | 是 | `[label, target, desc]` 或 `{label,target,desc}`；target 用相对路径 |
 | `modules` | 是 | 6 个模块，见下 |
 | `pretest` / `posttest` | 是 | 各 15 题，见下 |
@@ -25,6 +25,8 @@
 | `chart_lab` | 是 | 选图指南 + 图表 |
 | `concept_diagrams` | 是 | 单元格绘制图解 |
 | `resources` | 是 | 外链 + 本地链接 |
+| `attachments` | 否 | 真实附件列表（由 `fetch_attachments.py` 写入；也可手写），见下 |
+| `poster` | 否 | 可选 Sheet 海报：`{"file":"一页看懂.png","title":"一页看懂","caption":"…","display_width":1100}`；文件存在时新增「一页看懂」表并嵌入 PNG，缺失则跳过 |
 
 ## modules
 
@@ -109,11 +111,49 @@
 - 本地链接用相对文件名（如 `Excel数据能力速通-学习地图.html`、`使用说明.md`），与 xlsx 同目录；`verify_pack.py` 会检查是否存在。
 - `module` 建议填模块全名或「总览」。
 
+## attachments（真实附件 / 离线快照）
+
+`attachments` 是 `附件目录` 表的数据来源，由 agent 探索收集后经 `fetch_attachments.py` 写入（按 `id` 合并，支持单条重试）：
+
+```json
+{"id": "A1", "module": "模块名", "title": "资料标题",
+ "type": "网页 Markdown 快照|PDF 原始文档|网页 PDF 快照|原始文件|在线页面",
+ "file": "附件/A1_资料标题.md", "url": "https://…",
+ "use": "什么时候看", "date": "2026-12-23", "status": "离线可用|仅在线"}
+```
+
+附件计划（`附件计划.json`，传给 fetch 脚本）：
+
+```json
+[{"id":"A1","module":"模块名","title":"资料标题","url":"https://…",
+  "use":"什么时候看","kind":"md","filename":"A1_可选文件名"}]
+```
+
+- `kind`：`md`（默认网页清洗成 Markdown）、`auto`、`pdf`（真实 PDF 直下）、`pdf_snapshot`（必须时用 Edge/Chrome 打印 PDF）、`url`（仅在线）；用户本地文件用 `source_file`。
+- 脚本会抓取/保存到 `附件/` 并校验文件非空；PDF 校验 `%PDF-`；Markdown 必须含清洗后正文。失败时自动重试 3 次，仍失败则保留真实 URL、状态写「仅在线（原因）」，不伪造离线文件。
+- 网页**不必**转 PDF；真实 PDF 保留 `.pdf`；Markdown 快照可读可搜，体积小。
+- 本地链接用相对路径 `附件/...`；`verify_pack.py` 检查文件存在且非空、`attachments=总数 (local_offline, url_only)`；`附件目录` 表显示本地文件/来源 URL/日期/大小/状态。
+
+## poster（可选：Sheet「一页看懂」海报）
+
+```json
+{"file": "一页看懂.png", "title": "一页看懂", "caption": "一页看懂：6 个模块 + 学习闭环 + 关键数字", "display_width": 1100}
+```
+
+- 由 agent 用 Sheet MCP 设计并 `exportDesign(format=png, rootId=frameId)` 导出到学习包目录；没有 Sheet 或文件缺失时自动跳过（不生成「一页看懂」表，其他内容不受影响）。
+- 需要 Python `Pillow`（`/set-excel` 已含）；`poster_sheet=yes images=1` 是 verify 的完成标志之一。
+- 可选最后用 `scripts/package_zip.py <pack_dir> --folder-name "<主题>-学习包"` 打成 zip（自动排除 `~$*`、旧 zip、`__pycache__`、`.bak`）。
+
 ## 生成与校验命令
 
 ```powershell
+# 收集真实附件并合并回 spec（可选）
+python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\fetch_attachments.py" .\附件计划.json --out-dir . --spec .\学习包配置.json --proxy http://127.0.0.1:7897
+# 生成 + 校验
 python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\build_pack.py" .\学习包配置.json --out . --name "<主题>-学习包.xlsx" --verify
 python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\verify_pack.py" ".\<主题>-学习包.xlsx"
+# 可选最后打包 zip
+python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\package_zip.py" . --folder-name "<主题>-学习包"
 ```
 
-固定表名/结构：`00 开始 / 01 学习路线 / 02 诊断自测 / 03 盲区地图 / 04 公式速查 / 05 实战练习 / 06 图表实验室 / 07 概念图解 / 08 资源链接 / 09 后测 / 10 复盘 / 11 仪表盘 / _答案(hidden)`。改主题时保持这些表名，审计 / 仪表盘公式才不需要重写。
+固定表名/结构：`00 开始 / 一页看懂(可选) / 01 学习路线 / 02 诊断自测 / 03 盲区地图 / 04 公式速查 / 05 实战练习 / 06 图表实验室 / 07 概念图解 / 08 资源链接 / 附件目录 / 09 后测 / 10 复盘 / 11 仪表盘 / _答案(hidden)`。改主题时保持这些表名，审计 / 仪表盘公式才不需要重写。

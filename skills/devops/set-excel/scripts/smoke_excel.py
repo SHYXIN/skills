@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke test for Excel prerequisites (openpyxl / pandas / xlsxwriter / markitdown).
+"""Smoke test for Excel prerequisites (openpyxl / pandas / xlsxwriter / markitdown / pillow).
 
 Creates a tiny workbook with a formula, data validation and a chart, reloads it,
 then prints EXCEL_SMOKE_PASS. No Excel/LibreOffice needed.
@@ -17,7 +17,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 def check_imports():
     ok = True
-    for name in ("openpyxl", "pandas", "xlsxwriter", "markitdown"):
+    for name in ("openpyxl", "pandas", "xlsxwriter", "markitdown", "PIL"):
         found = importlib.util.find_spec(name) is not None
         print(f"[{'ok' if found else 'missing'}] import {name}")
         ok = ok and found

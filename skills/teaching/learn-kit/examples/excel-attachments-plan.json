@@ -1,0 +1,109 @@
+[
+  {
+    "id": "A1",
+    "module": "表格基础与数据规范",
+    "title": "Microsoft Excel 帮助与学习（官方）",
+    "url": "https://support.microsoft.com/zh-cn/excel",
+    "use": "遇到任何 Excel 基础问题先从这里查；附件为网页 PDF 快照",
+    "kind": "md",
+    "filename": "A1_微软官方Excel帮助"
+  },
+  {
+    "id": "A2",
+    "module": "表格基础与数据规范",
+    "title": "ExcelJet Keyboard Shortcuts",
+    "url": "https://exceljet.net/keyboard-shortcuts",
+    "use": "按 Windows / Mac 查快捷键；附件为网页 PDF 快照",
+    "kind": "md",
+    "filename": "A2_ExcelJet快捷键速查"
+  },
+  {
+    "id": "A3",
+    "module": "公式与引用",
+    "title": "Excel 函数列表（按字母，Microsoft）",
+    "url": "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188",
+    "use": "查某个函数的标准语法与示例",
+    "kind": "md",
+    "filename": "A3_微软Excel函数列表"
+  },
+  {
+    "id": "A4",
+    "module": "公式与引用",
+    "title": "XLOOKUP 函数（官方）",
+    "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+    "use": "比较 XLOOKUP 与 VLOOKUP 时",
+    "kind": "md",
+    "filename": "A4_XLOOKUP官方文档"
+  },
+  {
+    "id": "A5",
+    "module": "公式与引用",
+    "title": "IFERROR 函数（官方）",
+    "url": "https://support.microsoft.com/en-us/office/iferror-function-c526fd07-caeb-47b8-8bb6-63f3e417f611",
+    "use": "优雅地处理 #N/A / #DIV/0! 时",
+    "kind": "md",
+    "filename": "A5_IFERROR官方文档"
+  },
+  {
+    "id": "A6",
+    "module": "数据清洗与整理",
+    "title": "TRIM 函数（官方）",
+    "url": "https://support.microsoft.com/en-us/office/trim-function-410388fa-c5df-49c6-b16c-9e5630b479f9",
+    "use": "清理导出数据里的空格时",
+    "kind": "md",
+    "filename": "A6_TRIM官方文档"
+  },
+  {
+    "id": "A7",
+    "module": "数据清洗与整理",
+    "title": "ExcelJet Formulas",
+    "url": "https://exceljet.net/formulas",
+    "use": "按任务找公式：查重、条件计数、日期计算…",
+    "kind": "md",
+    "filename": "A7_ExcelJet公式教程"
+  },
+  {
+    "id": "A8",
+    "module": "数据分析与透视",
+    "title": "创建数据透视表（Microsoft）",
+    "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576",
+    "use": "第一次做透视表或忘记刷新时",
+    "kind": "md",
+    "filename": "A8_微软创建数据透视表"
+  },
+  {
+    "id": "A9",
+    "module": "数据分析与透视",
+    "title": "Power Query 入门（Microsoft Learn）",
+    "url": "https://learn.microsoft.com/en-us/power-query/",
+    "use": "系统学数据导入 / 清洗 / 刷新时",
+    "kind": "md",
+    "filename": "A9_PowerQuery入门"
+  },
+  {
+    "id": "A10",
+    "module": "图表与可视化",
+    "title": "Excel 图表类型指南（Microsoft）",
+    "url": "https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90",
+    "use": "不确定该选哪种图时",
+    "kind": "md",
+    "filename": "A10_微软Excel图表类型指南"
+  },
+  {
+    "id": "A11",
+    "module": "效率、常见坑与下一步",
+    "title": "Excel 键盘快捷键（Microsoft）",
+    "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+    "use": "想提速、少用鼠标时",
+    "kind": "md",
+    "filename": "A11_微软Excel键盘快捷键"
+  },
+  {
+    "id": "A12",
+    "module": "图表与可视化",
+    "title": "Bilibili 搜索：Excel 图表",
+    "url": "https://search.bilibili.com/all?keyword=Excel%20%E5%9B%BE%E8%A1%A8",
+    "use": "想快速看各种图表的实际效果时（视频搜索入口，仅在线）",
+    "kind": "url"
+  }
+]

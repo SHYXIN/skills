@@ -61,7 +61,7 @@ if ($null -eq $python) {
 Write-Output ('python: ' + $python.Source)
 
 # --- Python packages ---
-$packages = @('openpyxl', 'pandas', 'xlsxwriter', 'markitdown')
+$packages = @('openpyxl', 'pandas', 'xlsxwriter', 'markitdown', 'pillow')
 if ($SkipPython) {
   Write-Output 'python packages: skipped (-SkipPython)'
 } else {
