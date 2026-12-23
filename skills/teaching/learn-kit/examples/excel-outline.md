@@ -61,5 +61,5 @@
 - 官方文档：Microsoft Excel 帮助、函数列表、图表指南
 - 教程：ExcelJet 函数 / 公式 / 快捷键
 - 视频搜索：Bilibili 搜索入口（不绑定死链）
-- 本地：学习包 xlsx、README、思维导图 HTML
+- 本地：学习包 xlsx、使用说明、思维导图 HTML
 - 先看「04 公式速查」与「08 资源链接」

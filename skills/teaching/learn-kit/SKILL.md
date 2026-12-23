@@ -27,7 +27,7 @@ learn-kit 产物 {
     11 仪表盘     KPI + 前后测对比柱形 / 雷达 / 环形图
     _答案(隐藏)  前后测答案解析 + 实战任务预期值与容差
   }
-  README.md（用法 + 工作表地图 + 重新生成 + 来源核对）
+  使用说明.md（用法 + 工作表地图 + 重新生成 + 来源核对）
 }
 ```
 
@@ -37,7 +37,7 @@ learn-kit 产物 {
 新电脑按顺序 {
   1. /set-excel    Python 库（openpyxl / pandas / xlsxwriter / markitdown）+ 官方 xlsx 技能
   2. /set-mindlm   或 /set-markmap（二选一；用于导出思维导图 HTML）
-  3. /learn-kit    生成 pack.json / outline.md / xlsx / 导图 / README
+  3. /learn-kit    生成 学习包配置.json / 思维导图提纲.md / <主题>-学习包.xlsx / <主题>-学习地图.html / 使用说明.md
 }
 ```
 
@@ -51,20 +51,20 @@ learn-kit 产物 {
 - 用户给了资料（PDF/网页/HTML/文档）：先读，提炼模块与事实；不要凭印象编造；公式/函数写法不确定时查官方文档。
 - 目标：让“不知道的”被前测题暴露、被盲区地图排序、被学习路线补齐、被图表/示意图帮助理解、被资源链接延伸。
 
-### Step 1 — 产出 `pack.json` 与 `outline.md`
+### Step 1 — 产出 `学习包配置.json` 与 `思维导图提纲.md`
 
 - 先读 `references/pack-schema.md`；完整样例见 `examples/excel-pack.json`、`examples/excel-outline.md`。
-- `pack.json` 必须覆盖：`modules`（6 个，含 goal/topics/practice/minutes）、`pretest` 15 题、`posttest` 15 题（每题：`module` 必须与模块 `name` 完全一致；`options` A–D；`answer`；`explain`）、`formulas` 速查、`practice`（columns/rows/tasks 预期值）、`chart_lab`（guide + 5 种 kind：line/column/pie/scatter/radar）、`concept_diagrams`（flow/compare/quadrants/errors）、`resources`（外链 + 本地链接）、`local_links`。
+- `学习包配置.json` 必须覆盖：`modules`（6 个，含 goal/topics/practice/minutes）、`pretest` 15 题、`posttest` 15 题（每题：`module` 必须与模块 `name` 完全一致；`options` A–D；`answer`；`explain`）、`formulas` 速查、`practice`（columns/rows/tasks 预期值）、`chart_lab`（guide + 5 种 kind：line/column/pie/scatter/radar）、`concept_diagrams`（flow/compare/quadrants/errors）、`resources`（外链 + 本地链接）、`local_links`。
 - 题目按模块覆盖：每模块至少 1 题，公式/引用等核心模块可多些；后测换题、同模块。
-- 资源链接：优先官方文档 / 稳定教程；视频用 B 站搜索页而不是具体视频（避免死链）；本地链接用**相对路径**（如 `excel-learning-map.html`、`README.md`），确保与 xlsx 同目录。
+- 资源链接：优先官方文档 / 稳定教程；视频用 B 站搜索页而不是具体视频（避免死链）；本地链接用**相对路径**（如 `Excel数据能力速通-学习地图.html`、`使用说明.md`），确保与 xlsx 同目录。
 - **注意**：spec 里的文本即使以 `=` 开头（如选项 `=A2*B2`、速查示例 `=SUM(...)`）也应当按普通文本显示；`build_pack.py` 已对题目/选项/解析/速查字段强制写入字符串，不要在 JSON 里删掉 `=`。
-- `outline.md`：根 `#` + 8 个主分支（学习闭环 + 6 模块 + 资源与延伸）+ 每分支 3–7 条要点；适合直接给 Mindlm 导出导图。
+- `思维导图提纲.md`：根 `#` + 8 个主分支（学习闭环 + 6 模块 + 资源与延伸）+ 每分支 3–7 条要点；适合直接给 Mindlm 导出导图。
 
 ### Step 2 — 生成 Excel 工作簿
 
 ```powershell
 $KIT = "$env:USERPROFILE\.agents\skills\learn-kit"
-python "$KIT\scripts\build_pack.py" .\pack.json --out . --name excel-learning-pack.xlsx --verify
+python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "Excel数据能力速通-学习包.xlsx" --verify
 ```
 
 `build_pack.py` 会生成全部 13 个工作表、公式、数据验证、条件格式、原生图表、隐藏 `_答案` 与超链接；`--verify` 打印 sheets / charts / cell_hyperlinks / formulas / validations 计数。
@@ -72,7 +72,7 @@ python "$KIT\scripts\build_pack.py" .\pack.json --out . --name excel-learning-pa
 ### Step 3 — 校验（必须做）
 
 ```powershell
-python "$KIT\scripts\verify_pack.py" .\excel-learning-pack.xlsx
+python "$KIT\scripts\verify_pack.py" ".\Excel数据能力速通-学习包.xlsx"
 # 完成标准：VERIFY_PASS（本地链接目标存在；核心 13 表齐全；_答案 隐藏）
 ```
 
@@ -82,7 +82,7 @@ python "$KIT\scripts\verify_pack.py" .\excel-learning-pack.xlsx
 # WPS（本机 2026-12-23 实测可打开+重算；Excel COM 偶发打不开时可优先用 WPS）
 $app = New-Object -ComObject Ket.Application
 $app.Visible = $false; $app.DisplayAlerts = $false
-$wb = $app.Workbooks.Open((Resolve-Path .\excel-learning-pack.xlsx).Path)
+$wb = $app.Workbooks.Open((Resolve-Path ".\Excel数据能力速通-学习包.xlsx").Path)
 $app.CalculateFull(); $wb.Save(); $wb.Close($false); $app.Quit()
 ```
 
@@ -98,25 +98,25 @@ $app.CalculateFull(); $wb.Save(); $wb.Close($false); $app.Quit()
 
 ```text
 mcp__mindlm__export_mindmap(
-  markdown=<outline.md 内容>, title="<主题> · 学习地图",
-  outputPath="<同目录>/<slug>-learning-map.html",
+  markdown=<思维导图提纲.md 内容>, title="<主题> · 学习地图",
+  outputPath="<同目录>/<主题>-学习地图.html",
   offline=true, toolbar=true, initialExpandLevel=-1, overwrite=true
 )
 ```
 
 - 导出后检查：单文件离线（无外部 `<script src>`/`<link href>`）、可打开、节点不截断；必要时截图确认。
-- 没有 Mindlm 时：用 `/set-markmap` 安装 markmap 技能，再用 `set-markmap` 的 `build_mindmap.py`；都没有就只交付 `outline.md`（技能里说明未生成 HTML）。
-- 本地链接名就是输出文件名（如 `excel-learning-map.html`），保持与 xlsx 同目录。
+- 没有 Mindlm 时：用 `/set-markmap` 安装 markmap 技能，再用 `set-markmap` 的 `build_mindmap.py`；都没有就只交付 `思维导图提纲.md`（技能里说明未生成 HTML）。
+- 本地链接名就是输出文件名（如 `Excel数据能力速通-学习地图.html`），保持与 xlsx 同目录。
 
 ### Step 5 — README 与交付
 
-写同目录 `README.md`：文件清单、7 步用法、工作表地图、使用注意（黄色填写 / 绿色判定 / 隐藏答案表 / 本地链接相对路径 / 重算）、重新生成命令、来源与核对日期。
+写同目录 `使用说明.md`：文件清单、7 步用法、工作表地图、使用注意（黄色填写 / 绿色判定 / 隐藏答案表 / 本地链接相对路径 / 重算）、重新生成命令、来源与核对日期。
 
-最终回复用户：产物路径（xlsx / html / outline.md / README.md）、工作表与图表数量、校验结果（公式错误数、外链核对情况）、告诉用户从「02 诊断自测」开始，前测前别打开隐藏 `_答案`。
+最终回复用户：产物路径（<主题>-学习包.xlsx / <主题>-学习地图.html / 思维导图提纲.md / 使用说明.md / 学习包配置.json）、工作表与图表数量、校验结果（公式错误数、外链核对情况）、告诉用户从「02 诊断自测」开始，前测前别打开隐藏 `_答案`。
 
 ## 换主题 / 复用
 
-1. 复制 `examples/excel-pack.json` 为新的 `pack.json`，改 `slug/title/subtitle/modules/pretest/posttest/...`；`outline.md` 同步重写；输出到新目录（如 `C:\code_proj\learn-kit\<topic>\`）。
+1. 复制 `examples/excel-pack.json` 为新的 `学习包配置.json`，改 `slug/title/subtitle/modules/pretest/posttest/...`；`思维导图提纲.md` 同步重写；输出到新目录（如 `C:\code_proj\learn-kit\<topic>\`）。
 2. 仍按 6 模块 / 前测 15 题 / 后测 15 题 / 1 实战数据集 6 任务 / 5 图 / 概念图解 / 资源链接 / 仪表盘的结构；题目 id 用模块前缀或顺序编号，`module` 填模块全名。
 3. 重跑 build → verify → 重算 → 导图 → README。
 
@@ -128,7 +128,8 @@ mcp__mindlm__export_mindmap(
 | 公式单元格显示 `#NAME?` / `#VALUE!` | 真公式写错 / 引用了不存在名称；或把文本误当公式 | 用 WPS/Excel 重算后只扫公式单元格；修正 spec 或公式 |
 | 仪表盘 / 得分全 0 或空白 | 前测 / 后测 / 学习路线还没填 | 先按顺序做「02 诊断自测」→「01 学习路线」→「09 后测」；未作答为空是预期 |
 | `_答案` 表看不到 | 被隐藏 | 右键工作表标签 → 取消隐藏（前测/后测之前别看） |
-| 本地链接点不开 | 相对路径目标不在同目录 / 被安全策略拦截 | 确保 `excel-learning-map.html`、`README.md` 与 xlsx 同目录；安全策略拦截时手动打开 |
+| WPS 点内部链接报「无法打开指定的文件」 | 内部链接写成了 `#'Sheet'!A1` 外部目标，WPS 不识别 | 用 `Hyperlink(location="'Sheet'!A1")`（本脚本已修正；WPS 识别为 SubAddress，实测可跳转） |
+| 本地链接点不开 | 相对路径目标不在同目录 / 被安全策略拦截 | 确保 `Excel数据能力速通-学习地图.html`、`使用说明.md` 与 xlsx 同目录；安全策略拦截时手动打开 |
 | 外链打不开 | 网络 / 页面变动 | 用资料名当关键词搜索；README 记核对日期 |
 | 图表位置重叠或太大 | 自定义了图表尺寸/锚点 | 图表用 `chart_lab.charts` 的默认 16×8；本脚本按 19 行步进排布；不要改布局常量 |
 | Excel COM 打不开但 WPS 可以 | Office 自动化环境异常 | 用 WPS `Ket.Application` 重算（本机实测），或手动打开 Excel 重算 |

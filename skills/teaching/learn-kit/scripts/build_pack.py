@@ -28,6 +28,7 @@ from openpyxl.chart.label import DataLabelList
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.worksheet.hyperlink import Hyperlink
 
 # ---------- palette / fonts ----------
 INK = "1F3D34"
@@ -114,7 +115,15 @@ def merge_write(ws, r1, c1, r2, c2, value, *, font_obj=None, fill_color=None,
 
 
 def internal_link(cell, sheet_name: str, ref: str = "A1"):
-    cell.hyperlink = f"#'{sheet_name}'!{ref}"
+    # Proper internal hyperlink: location (no '#') is written as SubAddress,
+    # which both Excel and WPS recognize. A target starting with '#' is treated
+    # by WPS as an external file path and fails with "cannot open the file".
+    display = cell.value if isinstance(cell.value, str) else None
+    cell.hyperlink = Hyperlink(
+        ref=cell.coordinate,
+        location=f"'{sheet_name}'!{ref}",
+        display=display,
+    )
 
 
 def style_link(cell, color="1F6B56", size=10, bold=True):

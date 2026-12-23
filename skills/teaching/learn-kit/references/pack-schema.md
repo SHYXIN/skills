@@ -1,6 +1,6 @@
-# learn-kit pack.json schema
+# learn-kit 学习包配置.json schema
 
-`build_pack.py` 读取一个 JSON spec，生成固定布局的 13 表学习包。完整样例：`examples/excel-pack.json`；导图提纲样例：`examples/excel-outline.md`。
+`build_pack.py` 读取一个 JSON spec（产物里命名 `学习包配置.json`），生成固定布局的 13 表学习包。完整样例：`examples/excel-pack.json`；导图提纲样例：`examples/excel-outline.md`。
 
 ## 顶层字段
 
@@ -106,14 +106,14 @@
 ```
 
 - 外链要核对（用 `curl`/web_fetch），README 记录核对日期；视频用搜索页（如 Bilibili 搜索 URL）而不是具体视频。
-- 本地链接用相对文件名（如 `excel-learning-map.html`、`README.md`），与 xlsx 同目录；`verify_pack.py` 会检查是否存在。
+- 本地链接用相对文件名（如 `Excel数据能力速通-学习地图.html`、`使用说明.md`），与 xlsx 同目录；`verify_pack.py` 会检查是否存在。
 - `module` 建议填模块全名或「总览」。
 
 ## 生成与校验命令
 
 ```powershell
-python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\build_pack.py" .\pack.json --out . --name <slug>-learning-pack.xlsx --verify
-python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\verify_pack.py" .\<slug>-learning-pack.xlsx
+python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\build_pack.py" .\学习包配置.json --out . --name "<主题>-学习包.xlsx" --verify
+python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\verify_pack.py" ".\<主题>-学习包.xlsx"
 ```
 
 固定表名/结构：`00 开始 / 01 学习路线 / 02 诊断自测 / 03 盲区地图 / 04 公式速查 / 05 实战练习 / 06 图表实验室 / 07 概念图解 / 08 资源链接 / 09 后测 / 10 复盘 / 11 仪表盘 / _答案(hidden)`。改主题时保持这些表名，审计 / 仪表盘公式才不需要重写。

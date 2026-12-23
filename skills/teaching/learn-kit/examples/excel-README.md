@@ -6,17 +6,17 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `excel-learning-pack.xlsx` | 主工作簿：13 个工作表（含 1 个隐藏答案表）、8 张原生图表、54 个超链接、298 个公式、6 组下拉验证 |
-| `excel-learning-map.html` | 知识地图（单文件离线 HTML，57 个节点，Mindlm MCP 导出；打开即完整展开） |
-| `outline.md` | 思维导图 Markdown 提纲（可改后可重新导出） |
-| `pack.json` | 生成工作簿的完整内容 spec（主题/模块/题目/公式/数据/图表/链接） |
-| `README.md` | 本说明 |
+| `Excel数据能力速通-学习包.xlsx` | 主工作簿：13 个工作表（含 1 个隐藏答案表）、8 张原生图表、54 个超链接、298 个公式、6 组下拉验证 |
+| `Excel数据能力速通-学习地图.html` | 知识地图（单文件离线 HTML，57 个节点，Mindlm MCP 导出；打开即完整展开） |
+| `思维导图提纲.md` | 思维导图 Markdown 提纲（可改后可重新导出） |
+| `学习包配置.json` | 生成工作簿的完整内容 spec（主题/模块/题目/公式/数据/图表/链接） |
+| `使用说明.md` | 本说明 |
 
-本地链接（工作簿 → 思维导图 HTML / README）用的是**相对路径**；整个文件夹一起移动仍然有效。外链需要联网。
+内部跳转（目录、资源 → 等）与本地链接（工作簿 → 思维导图 HTML / 使用说明）都已按 WPS/Excel 兼容方式写入：内部链接为文档内位置（已实测 WPS 可跳转），本地链接用**相对路径**；整个文件夹一起移动仍然有效。外链需要联网。
 
 ## 怎么用（约 1.5–2 小时）
 
-1. 打开 `excel-learning-pack.xlsx` 和 `excel-learning-map.html`（先看地图有个整体印象）。
+1. 打开 `Excel数据能力速通-学习包.xlsx` 和 `Excel数据能力速通-学习地图.html`（先看地图有个整体印象）。
 2. 到 **「02 诊断自测」**：15 道题，在黄色格填 A/B/C/D（有下拉），自动判分并显示正确答案与解析。
 3. 看 **「03 盲区地图」**：它会自动汇总成「已会 / 模糊 / 盲区 / 待测」，告诉你先补哪几个模块。
 4. 按 **「01 学习路线」** 逐模块学；把「状态」改成 学习中 / 已完成，仪表盘会跟着更新。
@@ -28,7 +28,7 @@
 
 | 工作表 | 内容 |
 | --- | --- |
-| `00 开始` | 使用说明、学习闭环、快速跳转（内部超链接）、本地思维导图 / README 链接 |
+| `00 开始` | 使用说明、学习闭环、快速跳转（内部超链接，WPS/Excel 均可跳转）、本地思维导图 / 使用说明链接 |
 | `01 学习路线` | 6 个模块：目标、核心知识点、实战任务、时长、状态下拉、自评、完成进度 |
 | `02 诊断自测` | 15 题（M1–M6）：答案下拉、自动判定、答完显示正确答案 + 解析；下方总分 / 正确率 |
 | `03 盲区地图` | 模块级「已会 / 模糊 / 盲区 / 待测」自动判断 + 建议动作 + 逐题清单（含解析） |
@@ -47,9 +47,10 @@
 - 黄色单元格 = 你来填写；绿色单元格 = 自动判定 / 自动统计；不要删除公式列。
 - 工作簿已经用 **WPS** 重算并保存过，也通过 **Excel** 打开校验：298 个公式、0 个缓存错误（未作答的判定 / 解析为空是预期）。
 - 首次在别的电脑打开若数字为空，按 `F9` 或 `Ctrl+Alt+F9` 重算；编辑答案后会自动重算。
-- 本地链接是 `excel-learning-map.html` / `README.md`（相对路径）；如被安全策略拦截，手动打开同目录文件。
+- 内部超链接（目录 / 资源 → 等）用文档内位置写入，WPS 实测可跳转（`01 学习路线` → `08 资源链接`）。
+- 本地链接是 `Excel数据能力速通-学习地图.html` / `使用说明.md`（相对路径）；如被安全策略拦截，手动打开同目录文件。
 - 外链核对日期：2026-12-23（15 个外链全部返回 HTTP 200）；来源为公开页面，失效时可用资料名当关键词搜索。
-- 思维导图由 Mindlm MCP 导出（57 节点、344 KB、单文件离线）；`outline.md` 可改后用同一工具重新导出。
+- 思维导图由 Mindlm MCP 导出（57 节点、344 KB、单文件离线）；`思维导图提纲.md` 可改后用同一工具重新导出。
 - 本学习包的 `_答案` 表是隐藏的；**前测 / 后测前先别看**，做完再对照解析。
 
 ## 重新生成
@@ -57,16 +58,16 @@
 前提：新电脑先跑 `/set-excel`（Python 的 openpyxl / pandas / xlsxwriter / markitdown + `xlsx` 技能），导图再跑 `/set-mindlm` 或 `/set-markmap`。工作簿生成只硬依赖 `openpyxl`。
 
 ```powershell
-# 1) 重新生成 xlsx（内容来自 pack.json；--verify 会打印表/图表/超链接/公式计数）
-python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\build_pack.py" .\pack.json --out . --name excel-learning-pack.xlsx --verify
+# 1) 重新生成 xlsx（内容来自 学习包配置.json；--verify 会打印表/图表/超链接/公式计数）
+python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\build_pack.py" .\学习包配置.json --out . --name "Excel数据能力速通-学习包.xlsx" --verify
 
 # 2) 校验工作簿结构与本地链接
-python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\verify_pack.py" .\excel-learning-pack.xlsx
+python "$env:USERPROFILE\.agents\skills\learn-kit\scripts\verify_pack.py" ".\Excel数据能力速通-学习包.xlsx"
 
-# 3) 重出思维导图 HTML：让 agent 用 Mindlm MCP 的 export_mindmap（markdown 取 outline.md）
+# 3) 重出思维导图 HTML：让 agent 用 Mindlm MCP 的 export_mindmap（markdown 取 思维导图提纲.md）
 ```
 
-换成别的主题时：用 `/learn-kit` 生成新的 `pack.json` / `outline.md`（保留 6 模块 + 前测 / 后测 + 实战 + 图表 + 链接的结构），然后跑同样两步。
+换成别的主题时：用 `/learn-kit` 生成新的 `学习包配置.json` / `思维导图提纲.md`（保留 6 模块 + 前测 / 后测 + 实战 + 图表 + 链接的结构），然后跑同样两步。
 
 ## 内容来源与核对
 

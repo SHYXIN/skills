@@ -46,7 +46,8 @@ def main(argv=None) -> int:
                 if c.hyperlink is not None:
                     hyperlinks += 1
                     target = c.hyperlink.target or ""
-                    if target.startswith("#"):
+                    location = c.hyperlink.location or ""
+                    if location or target.startswith("#"):
                         internal_links += 1
                     elif target.startswith(("http://", "https://")):
                         if target not in external_urls:
