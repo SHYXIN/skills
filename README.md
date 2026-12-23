@@ -457,6 +457,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **learn-by-minimal** — 从最小实例学起。用「最小可运行/可体验实例 → 逐部件点亮 → 全景可视化」的方法，带用户学会任何可拆解的知识或系统（代码框架、算法、协议、业务流程…）。先生成最小 demo 与一张 Mermaid 组件学习地图（按依赖排序），再逐个点亮部件、扩展 demo、高亮地图节点，每步用有深度的选择题/判断题校验理解，最终地图长成完整结构图即全景可视化。进度按主题存于 `~/.learn-by-minimal/<主题>/`，支持跨会话续学。
 
 
+- **learn-kit** — 把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接（外部文档 + 本地思维导图快链接）→ 15 题后测 → 错题复盘 → 仪表盘。用 pack.json 驱动 scripts/build_pack.py 生成 13 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接），用 Mindlm MCP 或 /set-markmap 导出离线 HTML 思维导图；含 verify_pack.py 校验、资源链接核对、pack-schema 参考与完整 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm 或 /set-markmap。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读的学习资料时用。
 - **mental-map** — 领域地图师。攻克概念型学科（有理论体系、有学术争议的领域）的三阶段 skill：全量灌料（候选材料清单确认制）→ 画地图（提取专家共享的 5 个心智模型 + 3 处根本性分歧 + 共识/开放问题，产出独立可复习的 map.md）→ 自测陪练（10 道区分"真懂与背书"的鉴别题，一次一题，答错触发追问纠错）。产物按主题落盘 `learning/<主题>/`。不适用于实操型技能（学 Rust/K8s 靠动手）和单点概念澄清。user-invoked。
 
 - **learn-by-doing** — 项目驱动式技能学习。通过做出一个真实项目习得实操技能（学 Rust、学 K8s、学框架）：Agent 设计项目并写码、逐段讲解，用户带「看懂每个动作」的目标旁观学习（阶段前置小卡 + 随手提问），每阶段以一个亲手小改动验收（可查资料，代码自己敲，跑通才过关）。项目与学习文件一体落盘（`learning/` 内 plan / cards / reviews）。与 learn-by-minimal 成系列：minimal 管理解，doing 管上手。user-invoked。
@@ -563,6 +564,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **gitlab-runner-provision** — GitLab Runner 新机器部署全流程引导：SSH 免登录 → 安装 Docker → 安装/注册 GitLab Runner → 最小 CI/CD 流水线跑通。半自动（scripts/ 做检测/生成/校验），通用化不绑定具体机器，验收标准是 push hello-world 流水线变绿。
 
 - **set-openmausbot** — 在一台有 Docker 的 Linux 服务器上从零部署 OpenMausBot（开源 AI bot 车队聊天壳）并出公网 HTTPS 地址。覆盖：镜像离线搬运（服务器直连 ghcr.io 超时时）、邮箱验证码登录（QQ 码易混淆推荐 Gmail）、容器常驻启动、cloudflared 二进制手动落位、设备配对（每个新设备一次）、OpenAI-compat 引擎接入（直写 config.json）、端到端验收与排障速查。环境事实（服务器地址/邮箱/key）一律占位符，由运行时记忆提供。手动调用（/set-openmausbot）。
+- **set-excel** — 在一台新机器上把 Excel 相关能力准备好（learn-kit 的前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。换新电脑跑 /learn-kit 之前先跑本技能，或补装/更新 xlsx 技能与 Python Excel 库时用。
 - **set-lightpanda** — 在一台有 Docker + Nginx 的 Linux 服务器上部署 Lightpanda Browser（Zig 写的 headless 浏览器，专为 AI agent 设计）的 MCP 服务，并接入本机 agent CLI。覆盖：镜像离线搬运（服务器直连 Docker Hub 慢时本地中转）、MCP-only 容器启动、Nginx 反代（硬编码 Host 校验坑：域名必须改写 Host 头）、IP 白名单（MCP 无鉴权时的唯一防线）、codebuddy/claude mcp add 接入、端到端验收、镜像升级。用户手动调用（/set-lightpanda）。
 - **set-markmap** — 在本机安装/更新 mindmap-markmap-viewer 技能（Markdown 大纲 → 单文件离线交互思维导图，markmap.js：缩放/折叠/导出 SVG·PNG）并同步到各 agent 技能目录（~/.agents/skills 为主；检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode 的 skills 目录就幂等复制）；随包附带通用生成脚本 build_mindmap.py（自动补预设、展开层级、关键词过滤，输出单文件离线 HTML，并固化 100vh 自适应高度 + 窗口 resize 自动 fit 修复，解决地图下半部分被 888px 固定高度截断），含验收、用法速查、排障与回滚；不负责从 PDF/网页抽大纲（Mindlm MCP 的活）、不产出 .xmind。用户手动调用（/set-markmap）。换新机器配思维导图技能、更新 markmap skill、把 Markdown 大纲出成交互 HTML 时用。
 - **set-mindlm** — 在本机安装/配置 Mindlm MCP（mindlm-mcp：本地 stdio MCP server + CLI，把纯文本 / 网页 URL / PDF 转成 Markdown 大纲并导出单文件离线 HTML 思维导图；4 工具 text_to_mindmap / url_to_mindmap / pdf_to_mindmap / export_mindmap；零 API key 默认 client 模式、CLI 默认 heuristic、设 key 可切 llm 模式；Node ≥ 22.12，npm 包 v0.1.1，MIT）并接入 DSH（dsh-tui / web 的 cordis.patch.yml，stdio 用 node.exe + dist/cli.js serve 绕开 Windows npx .cmd 坑）、Claude Code（user 作用域）、Codex、CodeBuddy，统一 MINDMAP_OUTPUT_DIR 输出目录；含 MCP JSON-RPC 冒烟脚本、CLI 速查、限制与安全、与 set-markmap 的分工（Mindlm 抽大纲，markmap 出深色 100vh 交互 HTML）和回滚。用户手动调用（/set-mindlm）。换新机器装/接 Mindlm MCP、DSH 里没有 mcp__mindlm__* 工具、或想把 PDF/网页/文档一键转思维导图时用。
@@ -644,6 +646,7 @@ skills/
 │   ├── socratic-tutor/
 │   ├── eli5-zh/
 │   ├── learn-by-minimal/
+│   ├── learn-kit/    # 主题→思维导图+Excel 学习包（盲区自测/学习路线/练习/图表/链接/仪表盘）
 │   ├── mental-map/
 │   └── learn-by-doing/
 ├── productivity/      # 效率类技能
@@ -726,6 +729,7 @@ skills/
 │   ├── gitlab/  # GitLab 平台操作（MR 生命周期 / API·pipeline·tag·分支保护·凭据 / reviewer·assignee / glab→curl 兜底）
 │   ├── npm-publish/  # npm 发包：publishConfig 钉源 + 设备授权登录 + passkey 2FA + 发前预检 + 排障（TOTP 已停用）
 │   ├── set-openmausbot/  # OpenMausBot 服务器部署（镜像离线搬运→登录→隧道→配对→引擎→验收）
+│   ├── set-excel/    # 新机 Excel 前置：Python 库（openpyxl/pandas/xlsxwriter/markitdown）+ 官方 xlsx 技能
 │   ├── set-lightpanda/  # Lightpanda Browser MCP 服务器部署（镜像搬运→容器→Nginx 反代+白名单→接入→验收→升级）
 │   ├── set-markmap/  # markmap 思维导图技能安装/同步 + Markdown→离线 HTML 生成（100vh 自适应 + 预设/展开/搜索）
 │   ├── set-mindlm/  # Mindlm MCP 安装/接入（DSH/Claude/Codex/CodeBuddy）+ JSON-RPC 冒烟

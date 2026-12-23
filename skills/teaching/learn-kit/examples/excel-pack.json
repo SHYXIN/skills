@@ -1,0 +1,529 @@
+{
+  "slug": "excel",
+  "title": "Excel 数据能力速通",
+  "subtitle": "从零到能处理真实表格",
+  "duration": "约 1.5–2 小时 · 轻量速通版",
+  "description": "用「诊断 → 盲区地图 → 学习路线 → 实战 → 图表 → 后测 → 复盘」走完一轮 Excel 核心能力：知道哪里不会、按顺序补、用真实小数据练，最后用仪表盘看自己的变化。",
+  "version": "1.0",
+  "generated": "2026-12-23",
+  "output_name": "excel-learning-pack.xlsx",
+  "mindmap_file": "excel-learning-map.html",
+  "quickref_title": "公式速查",
+  "resources_note": "外链为公开页面，核对日期 2026-12-23；如打不开，把资料名当关键词搜索即可。本地链接需要资源与工作簿同目录。",
+  "nav": [
+    ["01 学习路线", "6 个模块：目标、核心要点、实战任务、完成状态"],
+    ["02 诊断自测", "15 道诊断题：先测再学，自动判分 + 解析"],
+    ["03 盲区地图", "把前测结果汇总成已会 / 模糊 / 盲区，告诉你先学什么"],
+    ["04 公式速查", "常用函数与写法，一页看完（20 条）"],
+    ["05 实战练习", "销售明细：6 个自动判定任务 + 带公式的原始数据"],
+    ["06 图表实验室", "5 种图表的适用场景、示例与读图提示"],
+    ["07 概念图解", "引用、透视表、查找函数、错误码的直观图解"],
+    ["08 资源链接", "官方文档 / 教程 / 视频搜索 / 本地思维导图（可点击）"],
+    ["09 后测", "15 道后测题：检验学习效果并与前测对比"],
+    ["10 复盘", "错题与卡点记录，形成下一次复习清单"],
+    ["11 仪表盘", "进度、前后测对比、模块正确率图表"]
+  ],
+  "local_links": [
+    ["打开思维导图 HTML", "excel-learning-map.html", "先看知识地图：6 个模块 + 学习闭环 + 速查要点（与工作簿同目录）"],
+    ["打开学习包 README", "README.md", "文件清单、使用方法、重新生成命令"]
+  ],
+  "modules": [
+    {
+      "id": "M1",
+      "name": "表格基础与数据规范",
+      "goal": "分清数据类型与格式，建立让公式、排序、透视表都喜欢的表格结构",
+      "topics": ["单元格 / 工作表 / 工作簿", "数值 vs 文本 vs 日期（日期是序列号）", "单元格格式只改显示不改值", "规范表：一行一记录、一列一字段、表头单行、不合并单元格", "Ctrl+T 表格与命名区域", "冻结窗格"],
+      "practice": "打开「05 实战练习」，观察数据表的表头、公式列与数字格式",
+      "minutes": 15
+    },
+    {
+      "id": "M2",
+      "name": "公式与引用",
+      "goal": "会写、会拖、会排错：引用、条件判断、条件汇总、查找与容错",
+      "topics": ["相对 / 绝对 / 混合引用（$ 的用法）", "SUM / AVERAGE / COUNT / COUNTA / MAX / MIN", "IF / AND / OR / IFERROR", "SUMIF(S) / COUNTIF(S) / AVERAGEIF(S)", "VLOOKUP / XLOOKUP / INDEX+MATCH", "常见错误值含义"],
+      "practice": "在「05 实战练习」完成 6 个任务；不会写时查「04 公式速查」",
+      "minutes": 25
+    },
+    {
+      "id": "M3",
+      "name": "数据清洗与整理",
+      "goal": "把脏数据变成能分析的数据：清理、拆分、去重、限制输入",
+      "topics": ["TRIM / CLEAN / LEFT / RIGHT / MID / SUBSTITUTE", "分列与文本转数字", "删除重复项（先备份）", "筛选 / 排序 / 查找替换", "数据验证（下拉列表）", "条件格式"],
+      "practice": "复制一份「05 实战练习」的数据，自己试一次分列 / 去重 / 条件格式",
+      "minutes": 20
+    },
+    {
+      "id": "M4",
+      "name": "数据分析与透视",
+      "goal": "会分类汇总，能用数据透视表快速回答业务问题",
+      "topics": ["排序 / 筛选 / 分类汇总", "数据透视表：行、列、值、筛选", "值汇总方式（求和 / 计数 / 平均）", "分组、切片器、刷新", "源数据用 Ctrl+T 表格", "Power Query 入门（导入 / 合并 / 刷新）"],
+      "practice": "在「05 实战练习」的数据上，用透视表按地区和产品汇总销售额",
+      "minutes": 20
+    },
+    {
+      "id": "M5",
+      "name": "图表与可视化",
+      "goal": "按目的选对图，做出干净、能读懂的图",
+      "topics": ["选图原则：比较 / 趋势 / 占比 / 关系 / 多维", "柱形图与条形图、折线图、饼图 / 环形图、散点图、雷达图", "删网格线 / 多余图例、写清标题、坐标轴从 0 开始", "数据标签与图例", "图表数据源更新与表格联动"],
+      "practice": "在「06 图表实验室」看 5 种图；改数据，观察图表随数据变化",
+      "minutes": 20
+    },
+    {
+      "id": "M6",
+      "name": "效率、常见坑与下一步",
+      "goal": "少踩坑、提效率，遇到问题会查、会验证",
+      "topics": ["快捷键：Ctrl+方向键 / Ctrl+Shift+方向键 / Ctrl+T / Ctrl+1 / Alt+= / F4 / Ctrl+E", "常见坑：合并单元格、文本数字、循环引用、筛选后求和", "公式审计：分步求值、追踪引用、IFERROR", "提问与验证：先复现，再查官方文档与示例"],
+      "practice": "完成「09 后测」；在「10 复盘」记下仍未掌握的点",
+      "minutes": 15
+    }
+  ],
+  "pretest": [
+    {
+      "id": "Q1",
+      "module": "表格基础与数据规范",
+      "question": "单元格里显示 00123，左对齐且左上角有绿色小三角，最可能是什么？",
+      "options": {"A": "设置了货币格式", "B": "文本型数字", "C": "日期序列号", "D": "公式错误"},
+      "answer": "B",
+      "explain": "绿色小三角通常提示「以文本形式存储的数字」；SUM 会忽略它。可用 VALUE、分列或乘以 1 转成数值。"
+    },
+    {
+      "id": "Q2",
+      "module": "表格基础与数据规范",
+      "question": "把单元格数字格式改成带 ¥ 的货币格式，单元格的真实值会变吗？",
+      "options": {"A": "会，自动四舍五入", "B": "不会，只改变显示方式", "C": "会变成文本", "D": "只有日期会变"},
+      "answer": "B",
+      "explain": "单元格格式只影响显示，不改变底层数值；真正参与计算的仍是原值。"
+    },
+    {
+      "id": "Q3",
+      "module": "公式与引用",
+      "question": "在 C2 写 =A2*B2，向下拖动到 C3 后公式会变成？",
+      "options": {"A": "=A2*B2", "B": "=A3*B3", "C": "=$A$2*$B$2", "D": "=A2*B3"},
+      "answer": "B",
+      "explain": "相对引用会随行号 / 列标偏移；想固定请加 $。"
+    },
+    {
+      "id": "Q4",
+      "module": "公式与引用",
+      "question": "想固定引用 B1，往下拖时不改变，应该写成？",
+      "options": {"A": "B1", "B": "$B$1", "C": "B$1", "D": "$B1"},
+      "answer": "B",
+      "explain": "行和列都加 $ 才是绝对引用；只锁行或只锁列是混合引用。"
+    },
+    {
+      "id": "Q5",
+      "module": "公式与引用",
+      "question": "统计「华东」地区的销售额合计，最合适的是？",
+      "options": {"A": "COUNTIF", "B": "SUMIF", "C": "AVERAGEIF", "D": "IF"},
+      "answer": "B",
+      "explain": "COUNTIF 计数、AVERAGEIF 求平均；按条件求和用 SUMIF（多条件用 SUMIFS）。"
+    },
+    {
+      "id": "Q6",
+      "module": "公式与引用",
+      "question": "=VLOOKUP(A2,数据!A:D,4,FALSE) 找不到匹配时返回什么？",
+      "options": {"A": "0", "B": "空", "C": "#N/A", "D": "#VALUE!"},
+      "answer": "C",
+      "explain": "精确匹配找不到返回 #N/A；可外包 IFERROR 显示「未找到」。"
+    },
+    {
+      "id": "Q7",
+      "module": "数据清洗与整理",
+      "question": "一列姓名前后有看不见的空格，用哪个函数清理？",
+      "options": {"A": "LEN", "B": "TRIM", "C": "LEFT", "D": "CONCAT"},
+      "answer": "B",
+      "explain": "TRIM 去掉首尾空格并把中间连续空格压成一个；LEN 只是数长度。"
+    },
+    {
+      "id": "Q8",
+      "module": "数据清洗与整理",
+      "question": "想把「北京市-朝阳区」拆成两列，最快用哪个内置功能？",
+      "options": {"A": "分列", "B": "条件格式", "C": "数据验证", "D": "冻结窗格"},
+      "answer": "A",
+      "explain": "「数据 → 分列」可以按分隔符或固定宽度拆分，不需要写公式。"
+    },
+    {
+      "id": "Q9",
+      "module": "数据分析与透视",
+      "question": "想按「地区」汇总销售额并快速切换查看不同产品，最适合用？",
+      "options": {"A": "数据透视表", "B": "查找替换", "C": "排序", "D": "条件格式"},
+      "answer": "A",
+      "explain": "透视表把行、列、值、筛选分开拖拽，适合快速多维度汇总。"
+    },
+    {
+      "id": "Q10",
+      "module": "数据分析与透视",
+      "question": "在普通区域上建的数据透视表，源数据新增一行后会自动出现吗？",
+      "options": {"A": "一定会", "B": "不会，需要刷新（推荐源数据用 Ctrl+T 表格）", "C": "会自动扩大", "D": "只有图表会变"},
+      "answer": "B",
+      "explain": "透视表不会实时读取新行，需要刷新；把源数据转成表格并刷新更稳妥。"
+    },
+    {
+      "id": "Q11",
+      "module": "图表与可视化",
+      "question": "展示 12 个月销售额趋势，首选图表是？",
+      "options": {"A": "饼图", "B": "折线图", "C": "雷达图", "D": "3D 饼图"},
+      "answer": "B",
+      "explain": "折线图强调时间上的变化趋势；饼图适合少量类别的占比。"
+    },
+    {
+      "id": "Q12",
+      "module": "图表与可视化",
+      "question": "用饼图比较 20 个产品的销售额占比，主要问题是什么？",
+      "options": {"A": "颜色不够鲜艳", "B": "类别太多难读，占比接近时无法分辨", "C": "不能显示百分比", "D": "不能加标题"},
+      "answer": "B",
+      "explain": "饼图适合类别少（一般不超过 5–6 类）且差异明显的部分-整体关系。"
+    },
+    {
+      "id": "Q13",
+      "module": "效率、常见坑与下一步",
+      "question": "想从当前单元格快速跳到数据区域最下面一行，可按？",
+      "options": {"A": "Ctrl+Home", "B": "Ctrl+↓", "C": "Alt+F4", "D": "F5"},
+      "answer": "B",
+      "explain": "Ctrl+方向键沿数据边缘跳转；Ctrl+Home 回 A1。"
+    },
+    {
+      "id": "Q14",
+      "module": "效率、常见坑与下一步",
+      "question": "合并单元格后最常见的影响是什么？",
+      "options": {"A": "文件变大", "B": "破坏排序、筛选和数据透视表的规范结构", "C": "无法保存", "D": "不能再输入数字"},
+      "answer": "B",
+      "explain": "合并单元格让「一行一记录、一列一字段」的规则失效；做分析表尽量别合并。"
+    },
+    {
+      "id": "Q15",
+      "module": "效率、常见坑与下一步",
+      "question": "#DIV/0! 错误表示什么？",
+      "options": {"A": "除数 / 分母为 0", "B": "文本太长", "C": "引用失效", "D": "数字格式错误"},
+      "answer": "A",
+      "explain": "#DIV/0! 表示除以零或引用了空单元格作为除数；可用 IFERROR 或先检查分母。"
+    }
+  ],
+  "posttest": [
+    {
+      "id": "P1",
+      "module": "表格基础与数据规范",
+      "question": "为什么「1月2日」在 Excel 里本质上是一个数字？",
+      "options": {"A": "日期是文本", "B": "日期以序列号保存，显示格式决定看起来像日期", "C": "只能输入日期", "D": "日期是公式"},
+      "answer": "B",
+      "explain": "Excel 日期是自 1900 年起的天数序列号；数字格式决定它显示成日期还是数字。"
+    },
+    {
+      "id": "P2",
+      "module": "表格基础与数据规范",
+      "question": "把一列数字设置为「两位小数」后，参与计算的精度会降低吗？",
+      "options": {"A": "会降低", "B": "不会，格式只影响显示", "C": "会四舍五入原值", "D": "只有 SUM 会变"},
+      "answer": "B",
+      "explain": "显示精度和存储精度是两回事；用 ROUND 才会真正改变值。"
+    },
+    {
+      "id": "P3",
+      "module": "公式与引用",
+      "question": "公式写成 =SUM($B$2:B10) 并向下拖动，$B$2 固定、B10 随之变化，这属于？",
+      "options": {"A": "相对引用", "B": "绝对引用", "C": "混合引用", "D": "跨表引用"},
+      "answer": "C",
+      "explain": "只固定一部分的行 / 列就是混合引用；这里列固定、行相对。"
+    },
+    {
+      "id": "P4",
+      "module": "公式与引用",
+      "question": "=IF(C2>=60,\"通过\",\"未通过\") 的作用是？",
+      "options": {"A": "求和", "B": "条件判断", "C": "查找", "D": "计数"},
+      "answer": "B",
+      "explain": "IF 按条件返回两个不同结果，是条件判断的基础。"
+    },
+    {
+      "id": "P5",
+      "module": "公式与引用",
+      "question": "查找不到值时要显示「未找到」而不是错误，最常用的是？",
+      "options": {"A": "IFERROR(VLOOKUP(...),\"未找到\")", "B": "把 FALSE 改成 TRUE", "C": "用 SUBTOTAL", "D": "用 HYPERLINK"},
+      "answer": "A",
+      "explain": "IFERROR 捕获错误并给替代值；近似匹配 TRUE 不是这里要的。"
+    },
+    {
+      "id": "P6",
+      "module": "公式与引用",
+      "question": "COUNTIF 和 SUMIF 的主要区别是？",
+      "options": {"A": "前者按条件计数，后者按条件求和", "B": "完全一样", "C": "前者只能用于文本", "D": "后者不能多条件"},
+      "answer": "A",
+      "explain": "COUNTIF / SUMIF 分别做条件计数 / 条件求和；多条件用 COUNTIFS / SUMIFS。"
+    },
+    {
+      "id": "P7",
+      "module": "数据清洗与整理",
+      "question": "想限制单元格只能从「未开始 / 学习中 / 已完成」中选，应该用？",
+      "options": {"A": "条件格式", "B": "数据验证下拉列表", "C": "冻结窗格", "D": "合并单元格"},
+      "answer": "B",
+      "explain": "数据验证（数据 → 数据验证 → 序列）可限制输入为下拉值。"
+    },
+    {
+      "id": "P8",
+      "module": "数据清洗与整理",
+      "question": "删除重复项后想保留原始明细，正确做法是？",
+      "options": {"A": "直接在原表删", "B": "先复制一份或在新列标记，再删", "C": "只要 Ctrl+Z 就行", "D": "关闭自动保存"},
+      "answer": "B",
+      "explain": "不要直接在唯一数据上删除；先复制或标记，避免不可逆丢数据。"
+    },
+    {
+      "id": "P9",
+      "module": "数据分析与透视",
+      "question": "在透视表里把值字段的汇总方式改为「平均值」应该操作？",
+      "options": {"A": "值字段设置", "B": "页面布局", "C": "条件格式", "D": "公式栏"},
+      "answer": "A",
+      "explain": "值字段设置可改汇总方式（求和 / 计数 / 平均等）和数字格式。"
+    },
+    {
+      "id": "P10",
+      "module": "数据分析与透视",
+      "question": "原始数据新增行后，哪个刷新基础最稳妥？",
+      "options": {"A": "普通区域，手动刷新", "B": "把源数据转成表格（Ctrl+T）并刷新", "C": "重启电脑", "D": "复制到新文件"},
+      "answer": "B",
+      "explain": "表格会自动扩展范围；透视表刷新时能包含新增行。"
+    },
+    {
+      "id": "P11",
+      "module": "图表与可视化",
+      "question": "想表达「广告投入与销售额是否有关系」，首选图表是？",
+      "options": {"A": "饼图", "B": "散点图", "C": "雷达图", "D": "3D 柱形图"},
+      "answer": "B",
+      "explain": "散点图展示两个数值变量之间的关系与相关趋势。"
+    },
+    {
+      "id": "P12",
+      "module": "图表与可视化",
+      "question": "图表标题的推荐写法是？",
+      "options": {"A": "图1", "B": "直接说明结论或主题，如「华东区 Q4 销售额同比 +18%」", "C": "留空", "D": "只写数据来源"},
+      "answer": "B",
+      "explain": "标题先告诉读者结论或主题，比「图表1」更有信息量。"
+    },
+    {
+      "id": "P13",
+      "module": "效率、常见坑与下一步",
+      "question": "对一列连续数据快速求和，快捷键是？",
+      "options": {"A": "Alt+=", "B": "Ctrl+;", "C": "Ctrl+T", "D": "F4"},
+      "answer": "A",
+      "explain": "Alt+= 自动插入 SUM；Ctrl+T 建表、F4 切换引用类型。"
+    },
+    {
+      "id": "P14",
+      "module": "效率、常见坑与下一步",
+      "question": "复制公式后不想引用跟着变，应该？",
+      "options": {"A": "剪切", "B": "在编辑栏选中引用按 F4（或加 $）", "C": "删除重写", "D": "粘贴为值"},
+      "answer": "B",
+      "explain": "F4 循环切换绝对 / 相对 / 混合引用；粘贴为值会丢掉公式。"
+    },
+    {
+      "id": "P15",
+      "module": "效率、常见坑与下一步",
+      "question": "#VALUE! 常见原因是什么？",
+      "options": {"A": "引用了文本框", "B": "参数类型不匹配或文本参与算术运算", "C": "分母为 0", "D": "找不到匹配"},
+      "answer": "B",
+      "explain": "#VALUE! 多为类型不匹配；#DIV/0! 是除零，#N/A 是找不到。"
+    }
+  ],
+  "formulas": [
+    {"name": "SUM", "usage": "数值求和", "syntax": "=SUM(区域)", "example": "=SUM(F2:F19)", "tip": "只对数值生效；文本型数字会被忽略，先转数值"},
+    {"name": "AVERAGE", "usage": "平均值", "syntax": "=AVERAGE(区域)", "example": "=AVERAGE(G2:G19)", "tip": "空单元格不计入，0 会算入；分母不是区域行数"},
+    {"name": "COUNT / COUNTA", "usage": "计数", "syntax": "=COUNT(区域) / =COUNTA(区域)", "example": "=COUNT(G2:G19)", "tip": "COUNT 只数数值，COUNTA 数非空单元格"},
+    {"name": "MAX / MIN", "usage": "最大 / 最小值", "syntax": "=MAX(区域) / =MIN(区域)", "example": "=MAX(H2:H19)", "tip": "与 IF 或数组公式组合可按条件取最值"},
+    {"name": "IF", "usage": "条件判断", "syntax": "=IF(条件,真值,假值)", "example": "=IF(F2>=10,\"达标\",\"未达\")", "tip": "条件可以是比较或逻辑表达式；注意文本值加英文引号"},
+    {"name": "AND / OR", "usage": "多条件组合", "syntax": "=AND(条件1,条件2)", "example": "=IF(AND(F2>=10,G2>3000),\"重点\",\"普通\")", "tip": "放在 IF 内一起用；全部满足用 AND，任一满足用 OR"},
+    {"name": "SUMIF / SUMIFS", "usage": "条件求和", "syntax": "=SUMIF(条件区,条件,求和区)", "example": "=SUMIF($C$2:$C$19,\"华东\",$H$2:$H$19)", "tip": "多条件用 SUMIFS；SUMIFS 的求和区放第一个参数"},
+    {"name": "COUNTIF / COUNTIFS", "usage": "条件计数", "syntax": "=COUNTIF(区域,条件)", "example": "=COUNTIF($D$2:$D$19,\"工业交换机\")", "tip": "文本条件加引号；所有区域大小必须一致"},
+    {"name": "VLOOKUP", "usage": "按列查找", "syntax": "=VLOOKUP(查找值,区域,返回列号,FALSE)", "example": "=VLOOKUP(A2,$A$2:$D$19,4,FALSE)", "tip": "查找列必须在区域第一列；精确匹配用 FALSE；找不到返回 #N/A"},
+    {"name": "XLOOKUP", "usage": "更稳的查找", "syntax": "=XLOOKUP(查找值,查找列,返回列,\"未找到\")", "example": "=XLOOKUP(A2,A2:A19,D2:D19,\"未找到\")", "tip": "Excel 2021 / 365 可用；旧版用 INDEX+MATCH"},
+    {"name": "INDEX + MATCH", "usage": "双向查找", "syntax": "=INDEX(返回列,MATCH(查找值,查找列,0))", "example": "=INDEX(D2:D19,MATCH(A2,A2:A19,0))", "tip": "兼容性好，不要求查找列在最左边"},
+    {"name": "IFERROR", "usage": "错误兜底", "syntax": "=IFERROR(原公式,替代值)", "example": "=IFERROR(VLOOKUP(A2,$A$2:$D$19,4,FALSE),\"未找到\")", "tip": "别用它掩盖所有错误；先确认错误原因再兜底"},
+    {"name": "TEXT", "usage": "格式化显示", "syntax": "=TEXT(值,格式)", "example": "=TEXT(H2,\"#,##0\")", "tip": "结果变成文本；需要数值计算时别用 TEXT，改用单元格格式或 ROUND"},
+    {"name": "ROUND", "usage": "四舍五入", "syntax": "=ROUND(值,位数)", "example": "=ROUND(66.666,1)", "tip": "与单元格格式不同：ROUND 会真的改变存储值"},
+    {"name": "LEFT / RIGHT / MID", "usage": "截取文本", "syntax": "=LEFT(文本,字符数)", "example": "=LEFT(B2,3)", "tip": "结果通常是文本；需要数字时套 VALUE"},
+    {"name": "TRIM", "usage": "清理首尾空格", "syntax": "=TRIM(文本)", "example": "=TRIM(C2)", "tip": "中间连续空格会压成一个；导出数据里的不可见空格常先用它"},
+    {"name": "SUBSTITUTE", "usage": "替换文本内容", "syntax": "=SUBSTITUTE(文本,旧,新)", "example": "=SUBSTITUTE(C2,\"-\",\"/\")", "tip": "按内容替换而非位置；区分大小写"},
+    {"name": "$ 引用", "usage": "锁定绝对 / 混合引用", "syntax": "=$A$1 / A$1 / $A1", "example": "=$B$1*C2", "tip": "$ 锁住谁，拖动时谁不变；按 F4 循环切换"},
+    {"name": "数据验证", "usage": "限制单元格可输入的值", "syntax": "数据 → 数据验证 → 序列 / 数字等", "example": "序列：未开始,学习中,已完成", "tip": "限制输入，避免拼写不一致；本包多个表已用下拉"},
+    {"name": "条件格式", "usage": "按规则自动变色", "syntax": "开始 → 条件格式 → 规则", "example": "单元格值大于 100 标红", "tip": "先选规则类型再选区域；规则优先级从上到下"}
+  ],
+  "practice": {
+    "title": "销售明细 · 6 个小任务",
+    "dataset_name": "销售明细",
+    "table_name": "SalesData",
+    "intro": "销售明细共 18 行，销售额 / 成本 / 利润三列已经是公式；先完成上面 6 个任务，再做自己的分析。",
+    "footer": "提示：先自己写公式，再看判定；错题和卡点记到「10 复盘」。",
+    "columns": [
+      {"key": "order_id", "name": "订单号", "width": 11},
+      {"key": "month", "name": "月份", "width": 8},
+      {"key": "region", "name": "地区", "width": 10},
+      {"key": "product", "name": "产品", "width": 16},
+      {"key": "sales", "name": "销售员", "width": 10},
+      {"key": "qty", "name": "数量", "width": 8, "format": "0"},
+      {"key": "price", "name": "单价", "width": 10, "format": "#,##0"},
+      {"key": "amount", "name": "销售额", "width": 12, "format": "#,##0", "formula": "=F{r}*G{r}"},
+      {"key": "unit_cost", "name": "单位成本", "width": 10, "format": "#,##0"},
+      {"key": "cost", "name": "成本", "width": 12, "format": "#,##0", "formula": "=F{r}*I{r}"},
+      {"key": "profit", "name": "利润", "width": 12, "format": "#,##0", "formula": "=H{r}-J{r}"}
+    ],
+    "rows": [
+      {"order_id": "SO-001", "month": "1月", "region": "华东", "product": "工业交换机", "sales": "张伟", "qty": 4, "price": 6800, "unit_cost": 4200},
+      {"order_id": "SO-002", "month": "1月", "region": "华南", "product": "边缘网关", "sales": "李娜", "qty": 6, "price": 3200, "unit_cost": 2100},
+      {"order_id": "SO-003", "month": "1月", "region": "华北", "product": "传感器", "sales": "王强", "qty": 20, "price": 850, "unit_cost": 520},
+      {"order_id": "SO-004", "month": "2月", "region": "华东", "product": "边缘网关", "sales": "赵敏", "qty": 8, "price": 3100, "unit_cost": 2050},
+      {"order_id": "SO-005", "month": "2月", "region": "西南", "product": "传感器", "sales": "张伟", "qty": 15, "price": 900, "unit_cost": 550},
+      {"order_id": "SO-006", "month": "2月", "region": "华南", "product": "工业交换机", "sales": "李娜", "qty": 3, "price": 6900, "unit_cost": 4300},
+      {"order_id": "SO-007", "month": "3月", "region": "华东", "product": "工业交换机", "sales": "王强", "qty": 5, "price": 6600, "unit_cost": 4100},
+      {"order_id": "SO-008", "month": "3月", "region": "华北", "product": "边缘网关", "sales": "赵敏", "qty": 7, "price": 3300, "unit_cost": 2200},
+      {"order_id": "SO-009", "month": "3月", "region": "西南", "product": "工业交换机", "sales": "张伟", "qty": 2, "price": 7000, "unit_cost": 4500},
+      {"order_id": "SO-010", "month": "4月", "region": "华东", "product": "传感器", "sales": "李娜", "qty": 25, "price": 820, "unit_cost": 500},
+      {"order_id": "SO-011", "month": "4月", "region": "华南", "product": "边缘网关", "sales": "王强", "qty": 9, "price": 3000, "unit_cost": 1950},
+      {"order_id": "SO-012", "month": "4月", "region": "华北", "product": "工业交换机", "sales": "赵敏", "qty": 4, "price": 6500, "unit_cost": 4000},
+      {"order_id": "SO-013", "month": "5月", "region": "华东", "product": "边缘网关", "sales": "张伟", "qty": 10, "price": 3150, "unit_cost": 2080},
+      {"order_id": "SO-014", "month": "5月", "region": "西南", "product": "传感器", "sales": "李娜", "qty": 18, "price": 880, "unit_cost": 530},
+      {"order_id": "SO-015", "month": "5月", "region": "华南", "product": "工业交换机", "sales": "王强", "qty": 3, "price": 6700, "unit_cost": 4250},
+      {"order_id": "SO-016", "month": "6月", "region": "华东", "product": "传感器", "sales": "赵敏", "qty": 22, "price": 860, "unit_cost": 510},
+      {"order_id": "SO-017", "month": "6月", "region": "华北", "product": "边缘网关", "sales": "张伟", "qty": 6, "price": 3250, "unit_cost": 2150},
+      {"order_id": "SO-018", "month": "6月", "region": "西南", "product": "工业交换机", "sales": "李娜", "qty": 4, "price": 6750, "unit_cost": 4200}
+    ],
+    "tasks": [
+      {"id": "T1", "task": "全部订单的总销售额（元）", "hint": "用 SUM 对「销售额」列求和", "type": "number", "expected": 398860, "tolerance": 0.01, "number_format": "#,##0"},
+      {"id": "T2", "task": "华东地区的销售额合计（元）", "hint": "用 SUMIF 按地区求和", "type": "number", "expected": 155920, "tolerance": 0.01, "number_format": "#,##0"},
+      {"id": "T3", "task": "「工业交换机」的订单数（笔）", "hint": "用 COUNTIF 统计产品列", "type": "number", "expected": 7, "tolerance": 0, "number_format": "0"},
+      {"id": "T4", "task": "所有订单的平均单价（元）", "hint": "用 AVERAGE 对「单价」列求平均", "type": "number", "expected": 3920, "tolerance": 0.01, "number_format": "#,##0"},
+      {"id": "T5", "task": "全部订单的总利润（元）", "hint": "用 SUM 对「利润」列求和", "type": "number", "expected": 146550, "tolerance": 0.01, "number_format": "#,##0"},
+      {"id": "T6", "task": "整体毛利率（利润 ÷ 销售额）", "hint": "两个 SUM 相除，填小数或百分比", "type": "number", "expected": 0.367422, "tolerance": 0.0005, "number_format": "0.0%"}
+    ]
+  },
+  "chart_lab": {
+    "guide": [
+      {"type": "柱形图", "fit": "比较不同类别的数值大小（类别 ≤ 12）", "avoid": "展示时间趋势；类别太多", "example": "各地区销售额对比"},
+      {"type": "条形图", "fit": "类别名称长、类别多时的排名", "avoid": "强调时间顺序", "example": "产品销量排行"},
+      {"type": "折线图", "fit": "连续时间上的趋势和变化", "avoid": "比较互不相关的类别占比", "example": "12 个月销售额趋势"},
+      {"type": "饼图 / 环形图", "fit": "少量类别的部分-整体占比", "avoid": "类别多、数值接近、需要看变化", "example": "产品结构占比"},
+      {"type": "散点图", "fit": "两个数值变量之间的关系 / 相关性", "avoid": "只有类别没有数值", "example": "广告投入 vs 销售额"},
+      {"type": "雷达图", "fit": "多个维度的综合对比（3–8 个维度）", "avoid": "精确比较或维度太多", "example": "产品综合评分对比"}
+    ],
+    "charts": [
+      {
+        "kind": "line",
+        "label": "折线图 · 月度销售额趋势（万元）",
+        "title": "月度销售额趋势（万元）",
+        "headers": ["月份", "销售额（万元）"],
+        "rows": [["1月", 120], ["2月", 135], ["3月", 128], ["4月", 160], ["5月", 175], ["6月", 190]],
+        "note": "折线图看趋势：整体上升，4 月有明显跃升。改任一数据点，图会自动更新。",
+        "x_title": "月份",
+        "y_title": "销售额（万元）"
+      },
+      {
+        "kind": "column",
+        "label": "柱形图 · 各地区销售额（万元）",
+        "title": "各地区销售额（万元）",
+        "headers": ["地区", "销售额（万元）"],
+        "rows": [["华东", 42], ["华南", 28], ["华北", 22], ["西南", 18]],
+        "note": "柱形图比大小：华东最高、西南最低；类别越少越清晰。",
+        "y_title": "销售额（万元）"
+      },
+      {
+        "kind": "pie",
+        "label": "饼图 · 产品结构占比",
+        "title": "产品结构占比（销售额 %）",
+        "headers": ["产品", "销售额（万元）"],
+        "rows": [["工业交换机", 45], ["边缘网关", 30], ["传感器", 25]],
+        "note": "饼图看部分-整体：类别少（3 个）时清楚；若有 20 个产品就别用饼图。"
+      },
+      {
+        "kind": "scatter",
+        "label": "散点图 · 广告投入 vs 销售额",
+        "title": "广告投入 vs 销售额",
+        "headers": ["广告投入（万元）", "销售额（万元）"],
+        "rows": [[5, 80], [8, 105], [10, 120], [12, 140], [15, 165], [18, 178]],
+        "note": "散点图看关系：每个点是一条观测；点越接近一条向右上的线，正相关越明显。",
+        "x_title": "广告投入（万元）",
+        "y_title": "销售额（万元）"
+      },
+      {
+        "kind": "radar",
+        "label": "雷达图 · 两款产品综合评分",
+        "title": "两款产品综合评分（1–5 分）",
+        "headers": ["维度", "产品 A", "产品 B"],
+        "rows": [["性能", 4.5, 4.0], ["易用性", 3.8, 4.6], ["价格", 3.2, 4.2], ["稳定性", 4.7, 4.0], ["扩展性", 4.1, 3.5], ["交付速度", 3.9, 4.4]],
+        "note": "雷达图看多维轮廓：两条线交叉处就是各有胜负的维度；只适合少量维度。",
+        "max_value": 5,
+        "y_title": "评分"
+      }
+    ]
+  },
+  "concept_diagrams": [
+    {
+      "kind": "flow",
+      "title": "学习闭环：先测再学",
+      "steps": [
+        {"title": "前测", "desc": "15 题定位盲区"},
+        {"title": "盲区地图", "desc": "已会 / 模糊 / 盲区"},
+        {"title": "学习路线", "desc": "按模块补短板"},
+        {"title": "实战练习", "desc": "动手写公式"},
+        {"title": "后测", "desc": "验证提升"},
+        {"title": "复盘", "desc": "记录下次避免"}
+      ]
+    },
+    {
+      "kind": "compare",
+      "title": "三种引用：$ 锁住谁，谁就不变",
+      "headers": ["写法", "向下复制时", "向右复制时", "典型用途"],
+      "rows": [
+        ["A1（相对）", "A1 → A2", "A1 → B1", "批量相对计算"],
+        ["$A$1（绝对）", "仍是 $A$1", "仍是 $A$1", "固定系数 / 参数"],
+        ["A$1（混合）", "行锁住：A$1", "列变动：B$1", "按列变化但固定行"],
+        ["$A1（混合）", "行变动：$A2", "列锁住：$A1", "固定列、按行变化"]
+      ]
+    },
+    {
+      "kind": "quadrants",
+      "title": "数据透视表四象限：拖字段的位置",
+      "items": [
+        {"name": "行", "desc": "要逐行分类的维度：地区、产品、销售员"},
+        {"name": "列", "desc": "要横向展开的维度：月份、产品"},
+        {"name": "值", "desc": "要计算的数字：销售额求和、订单计数、平均单价"},
+        {"name": "筛选", "desc": "先筛选范围：某地区、某销售员、某时间段"}
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "查找函数四步法（XLOOKUP / VLOOKUP）",
+      "steps": [
+        {"title": "查什么", "desc": "明确查找值（如订单号 A2）"},
+        {"title": "在哪找", "desc": "选查找列 / 区域（VLOOKUP 的查找列必须在首列）"},
+        {"title": "返回啥", "desc": "XLOOKUP 直接选返回列；VLOOKUP 填第几列"},
+        {"title": "找不到呢", "desc": "FALSE/0 精确匹配，加 IFERROR 或 XLOOKUP 第 4 参数"}
+      ]
+    },
+    {
+      "kind": "errors",
+      "title": "常见错误码速查",
+      "items": [
+        {"code": "#DIV/0!", "cause": "除数为 0 或引用空单元格", "fix": "检查分母；用 IFERROR 兜底"},
+        {"code": "#N/A", "cause": "查找函数找不到匹配", "fix": "检查查找值 / 区域；给默认值或 IFERROR"},
+        {"code": "#VALUE!", "cause": "参数类型不匹配、文本参与算术", "fix": "统一数据类型；用 VALUE 或分列转数字"},
+        {"code": "#REF!", "cause": "引用的单元格被删除或移动", "fix": "撤销删除 / 重写引用；用名称管理器检查"},
+        {"code": "#NAME?", "cause": "函数名拼错或文本未加引号", "fix": "检查拼写与引号；新函数旧版 Excel 可能不支持"},
+        {"code": "#NUM!", "cause": "数值非法（如负数开平方、数值溢出）", "fix": "检查输入与公式含义"}
+      ]
+    }
+  ],
+  "resources": [
+    {"module": "表格基础与数据规范", "name": "Microsoft Excel 帮助与学习（官方）", "type": "官方文档", "url": "https://support.microsoft.com/zh-cn/excel", "use": "遇到任何 Excel 基础问题先从这里查", "offline": "官方入口覆盖基础操作、函数、图表、数据透视表图文教程；中英文都有"},
+    {"module": "表格基础与数据规范", "name": "ExcelJet Keyboard Shortcuts", "type": "教程", "url": "https://exceljet.net/keyboard-shortcuts", "use": "按 Windows / Mac 查快捷键", "offline": "快捷键分类清晰，挑最常用的 8 个先背"},
+    {"module": "公式与引用", "name": "Excel 函数列表（按字母，Microsoft）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188", "use": "查某个函数的标准语法与示例", "offline": "按函数名查；先看语法和示例，再回「04 公式速查」对照"},
+    {"module": "公式与引用", "name": "ExcelJet Functions", "type": "教程", "url": "https://exceljet.net/functions", "use": "想学函数的用法和小例子时", "offline": "每个函数带示例与常见写法；适合查 XLOOKUP / SUMIFS / INDEX+MATCH"},
+    {"module": "公式与引用", "name": "ExcelJet Formulas", "type": "教程", "url": "https://exceljet.net/formulas", "use": "按任务找公式：查重、条件计数、日期计算…", "offline": "问题导向：搜你想做的任务，比记函数名更快"},
+    {"module": "公式与引用", "name": "XLOOKUP 函数（官方）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929", "use": "比较 XLOOKUP 与 VLOOKUP 时", "offline": "XLOOKUP 可以默认返回「未找到」、从后往前找、返回整列"},
+    {"module": "公式与引用", "name": "IFERROR 函数（官方）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/iferror-function-c526fd07-caeb-47b8-8bb6-63f3e417f611", "use": "想优雅地处理 #N/A / #DIV/0! 时", "offline": "IFERROR(值, 发生错误时的替代值)；先修复根因再兜底"},
+    {"module": "数据清洗与整理", "name": "TRIM 函数（官方）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/trim-function-410388fa-c5df-49c6-b16c-9e5630b479f9", "use": "清理导出数据里的空格时", "offline": "TRIM 只清普通空格；不可见字符可用 CLEAN 或 SUBSTITUTE"},
+    {"module": "数据分析与透视", "name": "创建数据透视表（Microsoft）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576", "use": "第一次做透视表或忘记刷新时", "offline": "先看四步：选数据 → 插入 → 拖字段 → 刷新"},
+    {"module": "数据分析与透视", "name": "Power Query 入门（Microsoft Learn）", "type": "官方文档", "url": "https://learn.microsoft.com/en-us/power-query/", "use": "想系统学数据导入 / 清洗 / 刷新时", "offline": "Power Query 会记住清洗步骤；源数据更新后一键刷新"},
+    {"module": "图表与可视化", "name": "Excel 图表类型指南（Microsoft）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90", "use": "不确定该选哪种图时", "offline": "按「要表达什么」挑图；本包「06 图表实验室」也有简版指南"},
+    {"module": "效率、常见坑与下一步", "name": "Excel 键盘快捷键（Microsoft）", "type": "官方文档", "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f", "use": "想提速、少用鼠标时", "offline": "先记 8 个高频：Ctrl+方向键 / Ctrl+Shift+方向键 / Ctrl+1 / Ctrl+T / Alt+= / F4 / Ctrl+E / Ctrl+;"},
+    {"module": "表格基础与数据规范", "name": "Bilibili 搜索：Excel 公式入门", "type": "视频搜索", "url": "https://search.bilibili.com/all?keyword=Excel%20%E5%85%AC%E5%BC%8F%E5%85%A5%E9%97%A8", "use": "想看视频讲解时；搜索页不是固定视频，避免死链", "offline": "把想搜的词直接放到搜索框；优先挑播放量高、近期评论好的教程"},
+    {"module": "数据分析与透视", "name": "Bilibili 搜索：Excel 数据透视表", "type": "视频搜索", "url": "https://search.bilibili.com/all?keyword=Excel%20%E6%95%B0%E6%8D%AE%E9%80%8F%E8%A7%86%E8%A1%A8", "use": "做「05 实战练习」前想看演示时", "offline": "看视频时跟着在自己的副本上点一遍，效果最好"},
+    {"module": "图表与可视化", "name": "Bilibili 搜索：Excel 图表", "type": "视频搜索", "url": "https://search.bilibili.com/all?keyword=Excel%20%E5%9B%BE%E8%A1%A8", "use": "想快速看各种图表的实际效果时", "offline": "先在本包「06 图表实验室」理解选图原则，再去看视频"},
+    {"module": "总览", "name": "思维导图（本地 HTML）", "type": "本地文件", "url": "excel-learning-map.html", "use": "先看知识地图，再开始学", "offline": "与工作簿同目录；如链接被安全策略拦截，手动打开同名 HTML 文件"},
+    {"module": "总览", "name": "学习包说明 README（本地）", "type": "本地文件", "url": "README.md", "use": "想重新生成或查看文件清单时", "offline": "与工作簿同目录"}
+  ]
+}
