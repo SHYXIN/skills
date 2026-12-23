@@ -33,7 +33,7 @@ set-excel {
 ```text
 新电脑 {
   1. /set-excel      ← 本技能（Python Excel 库 + xlsx 技能）
-  2. /set-mindlm     ← Mindlm MCP（或 /set-markmap 装 markmap 技能，二选一，用于思维导图）
+  2. /set-mindlm     ← Mindlm MCP（思维导图：文本/网页/PDF → Markdown 大纲 → 离线 HTML）
   3. /learn-kit       ← 生成「思维导图 + Excel 学习包」
 }
 ```
@@ -80,7 +80,7 @@ python "$env:USERPROFILE\.agents\skills\set-excel\scripts\smoke_excel.py"
 ## Step 4：与 `learn-kit` 的关系
 
 - `learn-kit` 的 Excel 生成器只硬依赖 `openpyxl`（本技能会装好）；`xlsx` 技能是通用 Excel 任务的规范手册（公式、格式、验证、重算）。
-- `learn-kit` 的思维导图部分不依赖 `xlsx`：用 Mindlm MCP（`/set-mindlm`）或 `/set-markmap` 的 markmap 技能生成 HTML；都没有时至少产出 Markdown 提纲。
+- `learn-kit` 的思维导图部分不依赖 `xlsx`：用 Mindlm MCP（`/set-mindlm`）生成 HTML；没有时至少产出 Markdown 提纲。
 - `learn-kit` 的 SKILL.md 会写明新机器先 `/set-excel`；缺 openpyxl 时 Python 会直接报 `ModuleNotFoundError`，先跑本技能。
 
 ## 排障速查

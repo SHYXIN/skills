@@ -1,6 +1,6 @@
 ---
 name: set-mindlm
-description: "在本机安装/配置 Mindlm MCP（mindlm-mcp：本地 stdio MCP server + CLI，把纯文本 / 网页 URL / PDF 转成 Markdown 大纲并导出单文件离线 HTML 思维导图；4 工具 text_to_mindmap / url_to_mindmap / pdf_to_mindmap / export_mindmap；零 API key 默认 client 模式、CLI 默认 heuristic、设 key 可切 llm 模式；Node ≥ 22.12，npm 包 v0.1.1，MIT）并接入 DSH（dsh-tui / web 的 cordis.patch.yml，stdio 用 node.exe + dist/cli.js serve 绕开 Windows npx .cmd 坑）、Claude Code（user 作用域）、Codex、CodeBuddy，统一 MINDMAP_OUTPUT_DIR 输出目录；含 MCP JSON-RPC 冒烟脚本、CLI 速查、限制与安全、与 set-markmap 的分工（Mindlm 抽大纲，markmap 出深色 100vh 交互 HTML）和回滚。用户手动调用（/set-mindlm）。换新机器装/接 Mindlm MCP、DSH 里没有 mcp__mindlm__* 工具、或想把 PDF/网页/文档一键转思维导图时用。"
+description: "在本机安装/配置 Mindlm MCP（mindlm-mcp：本地 stdio MCP server + CLI，把纯文本 / 网页 URL / PDF 转成 Markdown 大纲并导出单文件离线 HTML 思维导图；4 工具 text_to_mindmap / url_to_mindmap / pdf_to_mindmap / export_mindmap；零 API key 默认 client 模式、CLI 默认 heuristic、设 key 可切 llm 模式；Node ≥ 22.12，npm 包 v0.1.1，MIT）并接入 DSH（dsh-tui / web 的 cordis.patch.yml，stdio 用 node.exe + dist/cli.js serve 绕开 Windows npx .cmd 坑）、Claude Code（user 作用域）、Codex、CodeBuddy，统一 MINDMAP_OUTPUT_DIR 输出目录；含 MCP JSON-RPC 冒烟脚本、CLI 速查、限制与安全，以及回滚。用户手动调用（/set-mindlm）。换新机器装/接 Mindlm MCP、DSH 里没有 mcp__mindlm__* 工具、或想把 PDF/网页/文档一键转思维导图时用。"
 disable-model-invocation: true
 ---
 
@@ -33,11 +33,6 @@ mindlm-mcp {
   HTML 导出: 约 338 KB，单文件，内嵌 d3 + markmap + 工具栏；默认白底彩色分支
 }
 
-与 /set-markmap 的分工 {
-  Mindlm MCP = 原始材料（PDF/网页/长文）-> 大纲（+ 自己的 HTML）
-  markmap skill = 已有 Markdown 大纲 -> 深色 100vh 自适应 HTML（build_mindmap.py）
-  接力: Mindlm 出 .md 大纲 -> build_mindmap.py 出深色 HTML
-}
 ```
 
 ## 前置
@@ -163,7 +158,7 @@ node "$env:USERPROFILE\.agents\skills\set-mindlm\scripts\smoke_mcp.mjs"
 
 实测基线（2026-12-22，mindlm-mcp 0.1.1）：`initialize` 返回 `mindlm-mcp 0.1.1`；4 工具 `text_to_mindmap, url_to_mindmap, pdf_to_mindmap, export_mindmap`；导出 345,310 bytes（约 338 KB）离线单文件，无外部 `<script src>` / `<link href>`。
 
-agent 内实测：DSH 重启后工具列表出现 `mcp__mindlm__*`；对一段“本地跑大模型”文本调用 `text_to_mindmap(mode=auto)` 会返回草稿 + sourceText + 指令（client 模式），改写大纲后调 `export_mindmap` 即得导图。导出的 Mindlm HTML 是**白底彩色分支**（与 `/set-markmap` 的深色 100vh 版不同）。
+agent 内实测：DSH 重启后工具列表出现 `mcp__mindlm__*`；对一段“本地跑大模型”文本调用 `text_to_mindmap(mode=auto)` 会返回草稿 + sourceText + 指令（client 模式），改写大纲后调 `export_mindmap` 即得导图。导出的 Mindlm HTML 是**白底彩色分支**（单文件离线，内嵌 d3 + markmap + 工具栏）。
 
 ## 日常使用
 
@@ -218,7 +213,6 @@ node $CLI serve                                      # 手工起 MCP server（st
 | 导出落点不在 `Documents\mindmaps` | 配置没带 `MINDMAP_OUTPUT_DIR`，用了 cwd 默认 `./mindmaps` | 补 env 后重启/重连；或在工具调用里显式传 `outputPath` |
 | 默认 MCP 只回了草稿，没导出 HTML | 无 key 时 MCP 是 `client` 模式，草稿只是中间产物 | 按返回的 instructions 重写大纲，再调 `export_mindmap`；或改 `mode=heuristic` 直接拿最终大纲 |
 | `url_to_mindmap` 拒绝 localhost/私网 | SSRF 防护 | 本地页面提取正文走 text；确需抓私网设 `MINDMAP_ALLOW_PRIVATE_HOSTS=true` |
-| 想深色 100vh HTML / 底部不被截 | Mindlm 自带导出是白底 markmap | 用 `/set-markmap`：取 Mindlm 的 `.md` 大纲 → `build_mindmap.py` |
 | `npx -y mindlm-mcp` 首次很慢 | 每次拉包/缓存 | 全局安装 `npm i -g mindlm-mcp@latest` 后用 node 直跑 |
 
 ## 回滚 / 卸载
@@ -239,4 +233,3 @@ npm uninstall -g mindlm-mcp
 - 仓库：https://github.com/qingchejun/mindlm-io ，npm：`mindlm-mcp@0.1.1`（MIT）
 - 收录页：https://ai-powered.com/mcp/mindlm-mcp
 - 2026-12-22 本机实测：Node v24.9.0；全局安装 `C:\nvm4w\nodejs\node_modules\mindlm-mcp`；MCP 冒烟通过（`smoke_mcp.mjs`）；DSH `dsh-tui`/`web` `--dump-config` 识别 `mcp-mindlm`；Claude Code `✔ Connected`；Codex `codex mcp list` 可见 `mindlm`；CodeBuddy `mcp.json` 写入成功
-- 相关：`/set-markmap`（markmap skill 安装 + Markdown→深色 100vh HTML 生成）

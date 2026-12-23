@@ -63,7 +63,7 @@
 
 ## 重新生成
 
-前提：新电脑先跑 `/set-excel`（Python 的 openpyxl / pandas / xlsxwriter / markitdown + `xlsx` 技能），导图再跑 `/set-mindlm` 或 `/set-markmap`。工作簿生成只硬依赖 `openpyxl`。
+前提：新电脑先跑 `/set-excel`（Python 的 openpyxl / pandas / xlsxwriter / markitdown + `xlsx` 技能），导图再跑 `/set-mindlm`。工作簿生成只硬依赖 `openpyxl`。
 
 ```powershell
 # 0)（可选）重新收集附件：按 附件计划.json 抓取/快照并写回 spec

@@ -1,6 +1,6 @@
 ---
 name: learn-kit
-description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 生成 14/15 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），用 Mindlm MCP 或 /set-markmap 导出离线 HTML 思维导图；含 fetch_attachments.py、verify_pack.py、package_zip.py、pack-schema 参考与 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm 或 /set-markmap。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
+description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 生成 14/15 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、verify_pack.py、package_zip.py、pack-schema 参考与 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
 disable-model-invocation: true
 ---
 
@@ -29,12 +29,12 @@ learn-kit 产物 {
 ```text
 新电脑按顺序 {
   1. /set-excel    Python 的 openpyxl / pandas / xlsxwriter / markitdown（含 bs4 / markdownify）+ 官方 xlsx 技能
-  2. /set-mindlm   或 /set-markmap（二选一；导出思维导图 HTML）
+  2. /set-mindlm   （导出思维导图 HTML）
   3. /learn-kit    生成 学习包配置.json / 附件计划.json / xlsx / 导图 / 使用说明
 }
 ```
 
-本机若已能 `python -c "import openpyxl"` 且 Mindlm MCP 或 markmap 可用，可跳过对应步骤。`build_pack.py` 只硬依赖 `openpyxl`；`fetch_attachments.py` 需要 `beautifulsoup4` + `markdownify`（`markitdown` 会带上，缺失时默认 `md` 会保存失败并退回仅在线；需显式改用 `kind: "url"` 或 `"pdf_snapshot"`）。
+本机若已能 `python -c "import openpyxl"` 且 Mindlm MCP 可用，可跳过对应步骤。`build_pack.py` 只硬依赖 `openpyxl`；`fetch_attachments.py` 需要 `beautifulsoup4` + `markdownify`（`markitdown` 会带上，缺失时默认 `md` 会保存失败并退回仅在线；需显式改用 `kind: "url"` 或 `"pdf_snapshot"`）。
 
 ## 工作流
 
@@ -118,7 +118,7 @@ mcp__mindlm__export_mindmap(
 )
 ```
 
-检查：单文件离线（无外部 `<script src>`/`<link href>`）、可打开、节点不截断。没有 Mindlm 时用 `/set-markmap` 的 `build_mindmap.py`；都没有就只交付提纲并说明。
+检查：单文件离线（无外部 `<script src>`/`<link href>`）、可打开、节点不截断。没有 Mindlm 时就只交付提纲并说明。
 
 ### Step 6 — 使用说明与交付
 
