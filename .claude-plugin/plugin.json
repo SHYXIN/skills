@@ -36,6 +36,7 @@
     "./skills/personal/weekly-report",
     "./skills/personal/wx-flow",
     "./skills/productivity/ai-daily-brief",
+    "./skills/productivity/article-fetch-wx",
     "./skills/productivity/ask-wx",
     "./skills/productivity/bookpipe",
     "./skills/productivity/branch-management",

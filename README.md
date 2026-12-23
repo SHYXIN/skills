@@ -475,6 +475,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 ### 搜索
 
 - **web-reader-wx** — 网页读取工具路由器：按任务性质在 WebFetch（静态最省）、lightpanda MCP（JS 渲染+匿名交互）、opencli browser（真实 Chrome 登录态+像素截图）之间一次选对，附降级链与反模式；含 lightpanda 的部署事实与 opencli browser 分工要点。
+- **article-fetch-wx** — 文章发现与抓取：按公众号/作者/关键词找文章列表并批量抽取全文——公众号用搜狗微信（www.sogou.com/iweixin）或网易/搜狐等镜像找近期文章，anysearch extract 读正文，反爬页面用 opencli browser 兜底；镜像不覆盖全量历史。用户说“抓某公众号/某作者的文章”“找几篇文章全文”“批量读文章”时使用。
 
 ### 效率
 
@@ -680,6 +681,7 @@ skills/
 │   ├── ai-daily-brief/  # AI 每日简报（AI HOT 新闻 + GitHub trending + Star History 月报）
 │   ├── dsh-plugin-brief/  # DSH 插件简报（插件动态 + 周下载热榜，ai-daily-brief 姊妹篇）
 │   ├── web-reader-wx/  # 网页读取工具路由器（WebFetch/lightpanda/opencli browser 三分流 + 降级链）
+│   ├── article-fetch-wx/  # 文章发现与抓取（公众号搜狗/镜像列表 + anysearch extract + opencli 兜底）
 │   ├── upward-networking/ # 向上社交和高价值关系经营
 │   ├── doc-append-log/  # 只追加文档/日志历史机制（INDEX.md + 脚本，目录无关）
 │   ├── find-capability/  # 缺工具/能力时自动用 ai-powered 找替代（search → listing → status → install）
