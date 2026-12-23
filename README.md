@@ -450,17 +450,17 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 ### 教学
 
-- **socratic-tutor** — 自适应教学技能。通过对话探测学习者的理解水平，动态调整讲解深度（术语密度、抽象层级、前置知识假设、例子复杂度），支持任意领域知识。自动跟踪学习进度，持续校准层级。内置**面试模式**（复习第 3 次起自动升级），用挑战式问题做深度检验，支持用户主动发起。
+- **socratic-tutor** — 自适应教学 skill，根据用户实际理解水平动态调整讲解深度。 当用户想学习某知识、要求适合自己水平的解释、或接触新话题时触发。 触发词："教我"、"我想学"、"解释一下"、"我不懂"、"怎么理解"、"什么是"、"帮我理解"、 "我是新手"、"入门"、"深入讲讲"、"讲简单点"、"讲深入一点"、"学习"。 面试触发词："来一轮面试"、"面试模式"、"考考我"、"challenge me"、"面试"。 当用户提出一个知识性问题时，也可以触发——先提供简要回答，然后主动询问是否想深入了解。 不适用于：代码调试、文件操作、项目管理、纯事实查询（无学习意图的请求）。
 
-- **eli5-zh** — 像给五岁小孩一样解释（ELI5）中文版。按受众的年龄、学历、职业角色或关系，自动调整讲解的词汇、类比、语气、深度与切入角度，把任意主题、代码、概念或报错讲得任何人都能听懂。触发词如「用五岁小孩能懂的话说」「给我经理解释一下」「给我妈解释这个报错」「给设计师简化一下」。改编自 DreambigOu/ELI5，全中文化并做了适度本地化。
+- **eli5-zh** — 用符合特定受众理解水平的方式，解释任意主题、代码、概念或报错。当用户说「用五岁小孩能懂的话说」「ELI5」「给我经理解释一下」「给五年级学生讲讲」「讲给外行听」「用大白话讲」「给我妈解释这个错误」「给设计师简化一下」，或要求向某个具体的人/人群解释事物（如「给我老板讲讲」「怎么跟我老婆说清楚」），或想按某个层级理解某事物、面向非技术受众求解释时触发。即便是不完整提及，如「给我老婆讲」「告诉我老板」，也应触发本技能。
 
-- **learn-by-minimal** — 从最小实例学起。用「最小可运行/可体验实例 → 逐部件点亮 → 全景可视化」的方法，带用户学会任何可拆解的知识或系统（代码框架、算法、协议、业务流程…）。先生成最小 demo 与一张 Mermaid 组件学习地图（按依赖排序），再逐个点亮部件、扩展 demo、高亮地图节点，每步用有深度的选择题/判断题校验理解，最终地图长成完整结构图即全景可视化。进度按主题存于 `~/.learn-by-minimal/<主题>/`，支持跨会话续学。
+- **learn-by-minimal** — 用「定位 → 最小实例 → 逐部件扩展 → 全景可视化」的方法，带用户学会任何可拆解的知识或系统。当用户想学某个框架/库/算法/协议/业务流程/概念，并希望从最小可运行或可体验的 demo 起步、一步步搞懂每个部件、最后看到整体结构时使用。触发词：「教我 XXX」「用最小 demo 学一下 XXX」「从零带我学 XXX」「一步步学 XXX」「最小实例学 XXX」「learn-by-minimal XXX」。也适用于「我想搞懂 React/Vue/TCP/快速排序/下单链路…是怎么搭起来的」这类诉求。非适用：纯事实查询、代码调试、一次性问答、无需结构化渐进学习的简单问题。
 
 
 - **learn-kit** — 把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 生成 14/15 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），用 Mindlm MCP 或 /set-markmap 导出离线 HTML 思维导图；含 fetch_attachments.py、verify_pack.py、package_zip.py、pack-schema 参考与 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm 或 /set-markmap。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。
-- **mental-map** — 领域地图师。攻克概念型学科（有理论体系、有学术争议的领域）的三阶段 skill：全量灌料（候选材料清单确认制）→ 画地图（提取专家共享的 5 个心智模型 + 3 处根本性分歧 + 共识/开放问题，产出独立可复习的 map.md）→ 自测陪练（10 道区分"真懂与背书"的鉴别题，一次一题，答错触发追问纠错）。产物按主题落盘 `learning/<主题>/`。不适用于实操型技能（学 Rust/K8s 靠动手）和单点概念澄清。user-invoked。
+- **mental-map** — 领域地图师：攻克概念型学科的三阶段学习法——全量灌料（材料清单确认制）→ 画地图（专家心智模型 + 根本性分歧 + 共识/开放问题，产出独立可复习的 map.md）→ 自测陪练（鉴别题逐题问答，答错触发追问纠错）。触发词：「帮我攻克」「画出这个领域的地图」「48小时学完」「mental-map」。不适用于实操型技能和单点概念澄清。
 
-- **learn-by-doing** — 项目驱动式技能学习。通过做出一个真实项目习得实操技能（学 Rust、学 K8s、学框架）：Agent 设计项目并写码、逐段讲解，用户带「看懂每个动作」的目标旁观学习（阶段前置小卡 + 随手提问），每阶段以一个亲手小改动验收（可查资料，代码自己敲，跑通才过关）。项目与学习文件一体落盘（`learning/` 内 plan / cards / reviews）。与 learn-by-minimal 成系列：minimal 管理解，doing 管上手。user-invoked。
+- **learn-by-doing** — 项目驱动式技能学习：通过做出一个真实东西来习得实操技能（学 Rust、学 K8s、学某框架）。Agent 负责设计与写码并逐段讲解，用户带着「看懂每个动作」的目标旁观学习，每阶段以一个亲手小改动验收（可查资料，代码自己敲）。触发词：「带我做项目学 X」「learn-by-doing」「用项目带学」「我想做出来一个 X」 。不适用于概念型学科的地图式理解（那是灌料+心智模型的领地）。
 
 ### 卡兹克 Prompt
 
@@ -482,149 +482,146 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 ### 面试
 
-- **interview-coach** — 面试备战教练。通过知识梳理、问答练习和全真模拟三种模式，帮求职者系统准备面试。覆盖技术面试（算法、系统设计、编码）和行为面试（STAR、文化匹配）。内置 5 家公司情报（字节/阿里/Google/Amazon/腾讯），支持能力图谱追踪、错题本和艾宾浩斯复习计划。进度文件独立存储于 `~/.interview-coach/`，更新 skill 不丢数据。
+- **interview-coach** — 面试备战教练，通过知识梳理、问答练习和全真模拟三种模式帮求职者系统准备面试， 覆盖技术面试（算法、系统设计、编码）和行为面试（STAR、文化匹配）。 触发词："帮我准备面试"、"面试准备"、"考考我"、"来一轮模拟面试"、"模拟面试"、 "帮我梳理考点"、"明天面试"、"面试模式"、"准备面试"。 当用户提到在准备某公司面试时也应主动触发。 不适用于：纯知识问答、简历修改、职业规划咨询。
 
 ### 验证
 
-- **verify-manual-after-implementation** — 实现完成后的通用手动验收手册生成器。适用于 `to-spec -> to-tickets -> implement-spec` 后，自动审计仓库、必要时补 `scripts/dev.sh`，并生成 `docs/verification/manual-test-guide.md`；验收步骤采用结构化「操作」约定（open/click/fill/curl/wait 动词 + 预期），可被 verify-run 照单自动执行。
-- **verify-run** — opencli 驱动的通用自动验证执行器。三档输入自动探测：有验收手册照单执行、有仓库无手册轻量审计现场推导、只有 URL 探索式驱动；每步 pass/fail 带证据（截图/响应），产出 `docs/verification/verify-run-report.md`。与 verify-manual-after-implementation / verify-replay 成系列。
-- **verify-replay** — 验证全绿后的回放清单固化。把 verify-run 跑通的执行过程固化为 YAML 步骤清单（`docs/verification/replay.yml`），重放由 agent+opencli 逐条执行、agent 判定断言；报告有 fail 时拒绝固化（YAML 是执行产物，不是预生成物）。
+- **verify-manual-after-implementation** — 在 to-spec -> to-tickets -> implement-spec 或类似实现流程完成后，生成可人工打开网站/API/CLI 执行的验收手册。用于用户要求“生成测试手册”“手动验收”“怎么打开网站测试”“implement 完之后验收”“写一份手动测试指南”“补 dev.sh 后生成验收手册”等场景。会审计当前仓库、必要时创建 scripts/dev.sh，并输出 docs/verification/manual-test-guide.md；手册中的验收步骤采用结构化「操作」约定，可被 verify-run 技能直接照单自动执行。
+- **verify-run** — opencli 驱动的通用自动验证执行器。三档输入自动探测：有验收手册则照单执行；有仓库无手册则轻量审计现场推导验证步骤；只有 URL 则探索式驱动。产出带证据（截图/API 响应/控制台错误）的 Markdown 验证报告。用于用户要求"自动验证""帮我跑一遍验收""验证这个网站能不能用""执行验收手册""回归验证一下"等场景。
+- **verify-replay** — 在 verify-run 验证报告全绿后，把本次执行过程固化为 YAML 回放清单，供后续 agent+opencli 快速回归重放。用于用户要求"固化回放""生成回归清单""把这次验证存成可重放的""以后一键回归"等场景。报告有 fail 时拒绝固化。
 
 ### 搜索
 
-- **web-reader-wx** — 网页读取工具路由器：按任务性质在 WebFetch（静态最省）、lightpanda MCP（JS 渲染+匿名交互）、opencli browser（真实 Chrome 登录态+像素截图）之间一次选对，附降级链与反模式；含 lightpanda 的部署事实与 opencli browser 分工要点。
+- **web-reader-wx** — 网页读取工具路由器：在 WebFetch、lightpanda MCP、opencli browser 之间按任务性质一次选对。抓取/读取网页内容、JS 渲染页面、网页截图、网页交互（点击/填表）、WebFetch 失败换工具时使用。
 - **article-fetch-wx** — 文章发现与抓取：按公众号/作者/关键词找文章列表并批量抽取全文——公众号用搜狗微信（www.sogou.com/iweixin）或网易/搜狐等镜像找近期文章，anysearch extract 读正文，反爬页面用 opencli browser 兜底；镜像不覆盖全量历史。用户说“抓某公众号/某作者的文章”“找几篇文章全文”“批量读文章”时使用。
 
 ### 效率
 
 - **consensus-tech-research** — 基于已达成的设计共识，调研并比较适合的技术库、包或框架，输出有证据支撑的技术选型报告与推荐结论。在 grilling、grill-me 或 grill-with-docs 达成共识后，需要技术调研、框架比较、依赖选型，或为 to-spec 准备技术决策时使用。
 
-- **guided-book-reader** — 带读英文技术书 PDF 的工作流技能。用于认真阅读英文技术书、论文集或长篇 PDF：先读取和解析 PDF、转成 txt、按章节拆分，再用中文为主的 teach 风格逐小节讲解、出选择题检查理解，并把每节阅读总结追加到 notes markdown。
+- **guided-book-reader** — 带读英文技术书 PDF 的工作流 skill。用于用户想认真阅读一本英文技术书、论文集或长篇 PDF，并希望 Codex 先读取和解析 PDF、转成 txt、按章节拆分，然后用中文为主的 teach 风格逐小节讲解、出选择题检查理解，并把每节阅读总结追加到 notes markdown。
 
-- **bookpipe** — forcoder.net → suufun.com 加速 → book-to-skill 的每日书籍流水线，下载到 skill 闭环。带 URL 跑单本全链路（下载+解压+即记账）；不带参数抓今日书目并分级预勾选（AI/编程默认勾选，MP4 永不自动）；status 三态查漏单，转换默认值已固化不再问。浏览器操作走 opencli（认证零凭据进脚本），hCaptcha 暂停等人工。
+- **bookpipe** — forcoder.net → suufun.com 加速 → book-to-skill 转换的每日书籍流水线，下载到 skill 全链路闭环。带 URL 跑单本（下载+解压+即记账）；不带参数抓今日书目并分级预勾选（AI/编程默认勾选，MP4 永不自动）；status 三态查漏单（下载未转/已转未提交/已闭环）；转换默认值已固化（technical+study、落 book-skills、scan/validate 绿、登记、commit），不再每次询问。浏览器操作走 opencli session bookpipe（认证在浏览器，脚本零凭据），hCaptcha 暂停等人工。
 
-- **show-me-wx** — 通用结果导览：AI 长时间工作后，把已完成工作的 shape 摊给用户看。四节骨架（一句话总览 / 产物地图 / 图示 / 推荐路线），节固定内容自适应裁剪；图示双轨自适应——图进对话走 tui-diagram 字符画、图进文件/网页走 mermaid，默认 1 张总览、节点超 ~10 拆分且每张一个焦点；参数含 save 落盘（temp/ → tmp/ → OS 临时目录的 show-me/ 子目录）。不限代码，调研/开发/部署/写作都适用。与 where-am-i-wx 成对：过程迷路喊地图，做完想看成果喊导览。user-invoked。
-- **handoff-wx** — 把当前对话压缩成交接文档，供下一个 agent 会话无缝接手。适用于任何场景（开发/调研/写作/协作），不限代码。存储按序探测当前目录的 `temp/handoffs/` → `tmp/handoffs/`，都没有则退回 OS 临时目录；文件名 `YYYY-MM-DD_HHMM_主题.md`。保留原版纪律：不复制已有工件（只给路径/URL 指针）、脱敏、参数=下个会话重点。改编自 mattpocock/skills 的 handoff，与其存取策略不同。user-invoked。
-- **domain-modeling-wx** — 构建并打磨项目的领域模型：讨论代码库术语、写/改 GLOSSARY.md（术语层，与 matt 上游完全兼容）、CONTEXT.md（关系/对话/歧义 wx 扩展层）或记录 ADR 时使用。
+- **show-me-wx** — 通用结果导览——AI 长时间工作后，把已完成工作的 shape 摊给用户看：做了什么、产出了什么（文件/URL/目录/图）、按目的推荐游览路线。不限代码，调研/开发/部署/写作都适用。用户说"show me""给我看看成果""这都做了啥""导览一下产物"时使用。用户手动调用（/show-me-wx）。
+- **handoff-wx** — 把当前对话压缩成交接文档，供下一个 agent 会话无缝接手。适用于任何场景（开发/调研/写作/协作），不限代码。用户说"交接""handoff""存个交接文档""下个会话继续"时使用。用户手动调用（/handoff-wx）。
+- **domain-modeling-wx** — 构建并打磨项目的领域模型。讨论代码库术语、写/改 GLOSSARY.md（术语）、CONTEXT.md（关系/对话/歧义）或记录 ADR 时使用。GLOSSARY.md 与 matt 的 domain-modeling 完全兼容；CONTEXT.md 是 wx 扩展层。
 - **goal-recall** — 强制回忆锚点：重读对话开头找回最初目标与步骤计划，用对话中的实际工作证据对照出「已完成/进行中/卡住/未开始」，输出状态卡后立即继续干活。用户说「回顾目标」「goal」「跑偏了」「我们在干什么」「想想当初」「现在到哪一步了」时使用；模型自查发现当前讨论远离原始目标时也应主动调用。不落盘——对话历史是唯一真相源，每次回忆从现场重建。
 
 - **grill-one** — 单问版 grilling。用于把用户的计划、决策或想法通过追问打磨清楚，但每轮只问一个问题，避免一次抛出多个问题。适合用户明确要求“一次只问一个问题”或希望更慢、更聚焦的设计访谈。
-- **grill-one-with-docs** — 单问版 grill-with-docs。边访谈边沉淀文档：调 grill-one 一轮一问打磨设计，调 domain-modeling-wx 把术语写进 GLOSSARY.md（与 matt 上游兼容）、术语关系/歧义写进 CONTEXT.md、决策写进 ADR。原版（grilling 多问版）来自 mattpocock/skills，install.sh 会配套安装。
-- **retro-wx** — 复盘一次编码会话，向 agent 的环境提出改进建议（改环境不改代码，只提议不执行）。按导航/自动检查/编码标准/steering 瘦身/工具经济/no-op/信息可达七类扫描痛点，按严重度排序；默认复盘当前会话，也可直接 grep 本机五源会话日志（codebuddy/claude/codex/copilot/pi 的 jsonl，无需服务）复盘任意 harness 的历史会话，落点含个人 skills 仓库新 skill 提议与 auto-memory。改编自 mattpocock/skills 的 retro（主体同构），与 matt 版共存。user-invoked。
-- **ask-wx** — 工作流主线路由器：问该用哪个技能。入口裁决区默认 `/grill-one-with-docs`（有工作目录即起步：单问快磨 + GLOSSARY/CONTEXT/ADR 沉淀），无工作目录退 `/grill-one`，确定走 matt 全流程想多问深挖才用 matt 的 grill-with-docs；共识已定走 consensus-tech-research 选型。主流含原型绕行（handoff 出 → prototype → handoff 回）与 matt 系中后段（spec/tickets/implement/review），验证层（代码产物 verify-run 系 / agent 行为载体 agent-eval-first）与复盘（retro vs retro-wx）用自有技能；附纠错层（where-am-i-wx/wait-what-wx/source-trace-wx/next-step/show-me-wx）与支线（triage/diagnosing-bugs/wayfinder/research-wx）。推荐前必读目标技能的 SKILL.md。user-invoked。
+- **grill-one-with-docs** — 单问版 grill-with-docs。一轮一问把计划或设计打磨清楚，同时随手沉淀文档（ADR 与术语表）。用户手动调用（/grill-one-with-docs）。
+- **retro-wx** — 复盘一次编码会话（中文版，支持复盘任意 harness 的历史会话）。
+- **ask-wx** — 问该用哪个技能或流程。A router over the skills in this repo's main flow. 当用户说「该用哪个」「ask-wx」「从哪开始」「这个情况用什么技能」，或面对多个相似技能拿不准时触发。
 - **step-card-wx** — 生成保姆级测试/操作步骤卡，让不看代码的人也能照着走并把结果交回判定。基础档=通用操作指引（分步+命令原文+说明）；验收档=叠加排雷第0步+每步预期结果+测试者/判定者分离闭环。用于"给我测试步骤""怎么测""写个操作指引""验收步骤卡"等场景。
 - **rust-windows-setup** — Windows 上安装 Rust 工具链（含需要 C 编译器的项目，如 rusqlite）。覆盖 rustup 国内镜像加速、Missing manifest 修复、MinGW/MSVC 选择、dlltool/ld 的 PATH 坑。在 Windows 配 Rust 环境或遇到 'Missing manifest' / 'dlltool not found' 报错时使用。
 
 
-- **ssh-key-setup** — 新机器 SSH 密钥初始化。生成一对 ed25519 密钥（一机一钥），登记到任意多个远端 git 服务（gitLab / GitHub / Gitee 等），逐一 `ssh -T` 验证，清除旧 https/PAT 凭据残留。全中文引导，不自动上传密钥（由用户粘贴入库），含 4 条踩坑记录（CRLF、老 sshd、2FA 绕过、一机一钥）。
-- **sync-workbuddy** — 把技能仓库的本地克隆同步（复制覆盖）到 WorkBuddy 的 `~/.workbuddy/skills/`。WorkBuddy 不在 `npx skills` 支持的 agent 列表里，故用脚本直接复制；只增改、永不删除目标目录中已有技能（第三方/商店安装的不受影响）。适用于改完 skill 后同步到本机 WorkBuddy、新电脑初始化 WorkBuddy 环境。
+- **ssh-key-setup** — 在一台新机器上生成一对 SSH 密钥并登记到多个远端 git 服务（gitLab、GitHub、Gitee 等）。每台机器只生成一次密钥，同一把公钥可登记到任意多个远端；最后 ssh -T 验证每个远端连通、清除 https 残留凭据。换新机器要配 git SSH 时手动调用（/ssh-key-setup）。
+- **sync-workbuddy** — 把技能仓库的本地克隆同步（复制覆盖）到 WorkBuddy 的 ~/.workbuddy/skills/。npx skills 暂不支持 workbuddy agent，故用直接复制；只增改、永不删除目标目录中已有技能。适用于改完 skill 后同步、新电脑初始化 WorkBuddy 环境。
 
-- **branch-management** — 通用 Git 分支管理操作技能。用于在当前仓库中新建 feature 分支、同步 develop、提交并 push、MR 前检查、合并后清理分支。分支名默认 `feature/<initials>-YYYYMMDD-<task>`，initials 从 git config 读取（`skill.initials`），不硬编码用户身份。提交前校验作者邮箱（`skill.email`），不一致则拒绝提交。会主动执行低风险 Git 操作；历史重写、远端删除、生产分支相关动作需明确确认。
-- **worktree** — 通用 Git worktree 隔离工作技能。从基线分支切 feature 分支到主仓库旁的 `.wt-<短任务名>` 目录做目录级隔离，覆盖创建 → 开发 → 合并后清理全生命周期；支持多 worktree 并行与归属盘点（按分支名前缀判断，只动自己的）。分支命名/提交规范沿用 branch-management；一切删除动作（含 worktree、本地/远端分支）执行前必须先确认。本机装了 worktrunk（`git-wt`）时提供可选加速通道（list/switch/remove/step commit），删除确认语义对 git-wt 同样生效。
-- **set-worktrunk** — worktrunk（git worktree 管理 CLI，为并行 AI agent 设计）的一次性安装配置：winget 安装、PATH 验证、shell 集成、Windows Terminal wt.exe 撞名提醒（本机用 git-wt）、NTFS 下 CoW 构建缓存不可用说明。装完即结束，日常操作归 worktree skill。
+- **branch-management** — 通用 Git 分支管理操作技能。用于在当前仓库中新建 feature 分支、同步 develop、提交并 push、MR 前检查、合并后清理分支。分支名默认 feature/<initials>-YYYYMMDD-<task>，initials 从 git config 读取（skill.initials），不硬编码用户身份。提交前校验作者邮箱（skill.email），不一致则拒绝提交。会主动执行低风险 Git 操作；历史重写、远端删除、生产分支相关动作需明确确认。
+- **worktree** — 通用 Git worktree 隔离工作技能。用 git worktree 做目录级任务隔离：从基线分支切 feature 分支到主仓库旁的 .wt-<短任务名> 目录、在 worktree 里开发提交、合并后清理 worktree 与分支。支持多 worktree 并行与归属盘点（不碰别人的工作现场）。分支命名、基线判断、提交规范沿用 branch-management 技能。一切删除动作执行前必须先向用户确认。
+- **set-worktrunk** — 安装并配置 worktrunk（git worktree 管理 CLI，为并行 AI agent 工作流设计）。覆盖 Windows 本机安装全链路：winget 安装、PATH 验证、shell 集成（bash/powershell）、Windows Terminal wt.exe 撞名提醒（本机用 git-wt）、CoW 构建缓存不可用说明。装完即结束；日常 worktree 操作归 worktree skill。触发词：装 worktrunk / git-wt 找不到 / wt switch 不存在。
 - **set-freefall** — 安装并配置 Freefall（开源语音+屏幕桌面代理，OpenAI Skydive 替代）的 Windows 预览版：校验安装 v0.3.0 MSI、写 ~/.config/freefall/config.toml 把 planner 接到任意 OpenAI 兼容视觉模型网关（tokenhub 示例，DeepSeek-V4.1-Flash）、doctor/ping/dry-run/Background 验证、Windows 预览版限制与排障、卸载回滚。语音现状：Windows MSI 暂不支持实时语音（无麦克风入口 + 缺 sounddevice/onnx 运行时），只记现状与 --voice-file 边路。用户手动调用（/set-freefall）。
-- **set-douyin-open-cli** — 抖音开放 CLI（douyin-open-cli，官方原生二进制 + 自带 Skill）的新机器安装配置：免 Node/免管理员，Windows 走 install.ps1 -AddToPath、macOS/Linux 走 install.sh，覆盖扫码授权（含 `--begin`/`--complete` 非阻塞流程）、`auth status` 验证、**登录即授予 22 个 scope 含发视频/发评论写权限**的告知纪律、Windows 不支持 `self update` 的升级路径与排障表。装完即结束，日常操作归官方 douyin-open-cli skill。
-- **oss-finder** — GitHub 项目发现：按贡献 / 选型 / 学习三种意图搜索、评估、推荐。贡献意图用 gh CLI 按默认画像（近期活跃、中等规模、带 good first issue）搜候选打分；选型和学习走「web 发现社区共识 → gh 验证硬指标」两段式，分别产出对比决策表与带阅读路径的推荐。
-- **oss-triage** — GitHub 开源贡献第二步：选 issue + 读代码。给定目标仓库，拉取 good first issue / help wanted 候选，筛掉已认领、有关联 PR、已过期的，浅克隆到 `<workspace>/oss-proj/<owner>/<repo>` 读代码验证，输出「选题 + 改动方案」。
-- **oss-contribute** — GitHub 开源贡献第三步：fork → 改 → PR。在 `<workspace>/oss-proj` 工作区建分支实现改动、本地验证、push 到自己的 fork、按上游 CONTRIBUTING 开 PR 并跟进 review；fork、push、PR、留言一律先确认。
+- **set-douyin-open-cli** — 在一台新机器上安装并配置抖音开放 CLI（douyin-open-cli，官方原生二进制 + 自带 Skill）——让 agent 能操作抖音开放平台：作品查询/上传/投稿、评论、搜索、用户资料、观看与互动历史、AI 分身管理。覆盖前置检查、Windows/macOS/Linux 安装、扫码授权（含非阻塞 begin/complete）、auth status 验证、权限范围警告与排障。用户手动调用（/set-douyin-open-cli）。
+- **oss-finder** — GitHub 项目发现：按贡献 / 选型 / 学习三种意图搜索、评估、推荐。贡献意图用 gh CLI 按默认画像搜候选并打分，产出候选清单（后续走 oss-triage）；选型和学习走「web 发现社区共识 → gh 验证硬指标」两段式，选型产出对比决策表，学习产出带阅读路径的推荐。触发词：「找开源项目」「有什么项目可以贡献」「帮我找个开源项目」「找个库用」「推荐个工具」「想读好代码」「学架构看什么源码」；贡献意图已指定仓库时不要用本技能，直接走 oss-triage / oss-contribute；选型 / 学习意图指定了仓库时本技能接，跳过发现段直接评估。
+- **oss-triage** — GitHub 开源贡献第二步：选 issue + 读代码。给定目标仓库（用户指定或 oss-finder 选出的候选），用 gh CLI 拉取候选 issue（good first issue / help wanted），筛选出「未分配、无关联 PR、仍有效」的可接 issue，浅克隆到 <root> 读代码，验证 issue 现状并给出「选题 + 改动方案」。触发词：「给 <repo> 挑个 issue」「这个项目能做什么」「看看这个 issue 能不能接」。
+- **oss-contribute** — GitHub 开源贡献第三步：fork → 改 → PR。在 <root>/<owner>/<repo> 工作区建分支、实现 oss-triage 选出的 issue 改动、本地验证、push 到自己的 fork、按上游 CONTRIBUTING 开 PR，并在 review 后跟进。fork、push、开 PR、issue 留言等改动 GitHub 共享状态的操作一律先征得确认。触发词：「提 PR」「贡献到 <repo>」「把 #<n> 做掉」。
 
-- **writing-for-agents-wx** — 中文版写给 agent 的文档写作规范（skill / AGENTS.md / CLAUDE.md）：让 agent 每次走同一套过程，而非产出相同文本。覆盖 context pointer、信息层级、完成标准、引导词与删减等杠杆。
+- **writing-for-agents-wx** — 给 agent 写文档时使用：创建或编辑 skill、修改 AGENTS.md 或 CLAUDE.md，或编写任何 agent 会读取的规则/上下文文档。关注点不是产出一致的文本，而是让 agent 每次都走同一套过程。
 
-- **wait-what-wx** — 中文版「没懂就喊停」：agent 上一句没说清时，让你手动触发它重讲——补上下文、用更短更主动的句式（技术词保留英文原词）、用词遵循 `GLOSSARY.md` 的通用语言（多 context 跟 `GLOSSARY-MAP.md`）、表达方式参考 `CONTEXT.md` 的 `## Example dialogue` 示范对话。双层承接 domain-modeling-wx。user-invoked，模型不会自触发。
+- **wait-what-wx** — 停。上一句没说清——重讲一遍。
 
-- **where-am-i-wx** — 中文版「迷路就喊地图」：任务/对话中不知道走到哪时，手动触发画一张纯文字决策地图——已定结论、📍当前位置、未决问题、被否决的选项（附否决原因），关键节点旁标注前置知识（名词+一句话解释，深挖交给 eli5-zh / learn-by-minimal）。与 wait-what-wx 成对：单点没懂→重讲那句；整体迷路→喊地图。user-invoked，模型不会自触发。
+- **where-am-i-wx** — 迷路就喊"where am i"——画出当前任务/对话的决策地图：走到哪了、还有什么路、每步该懂什么。
 
-- **ai-daily-brief** — AI 每日简报：把「AI HOT 每日新闻」「GitHub 热门仓库」和「Star History 月报」合并成一份中文简报，一次调用出完整结果。AI 新闻走 aihot.news 匿名只读 API，GitHub trending 走 github.com/trending（WebFetch），Star History 走其 newsletter RSS，均免 API Key；支持「今天(24h)」「本周(7d)」「最热(hot-topics)」三种模式。model-invoked。
+- **ai-daily-brief** — 一次性生成「AI HOT 每日新闻 + GitHub 热门仓库 + Star History 月报」中文简报。用户说"今天AI圈新闻""AI每日简报""AI HOT""github热门仓库""AI圈动态"时使用。AI 新闻走 aihot.news 匿名只读 API，GitHub trending 走 github.com/trending（WebFetch），Star History 走其 newsletter RSS，均免 API Key。支持「今天(24h)」「本周(7d)」「最热(hot-topics)」三种模式。
 - **find-capability** — 任务缺少工具/能力时自动去 ai-powered 目录找替代：当当前 agent 做不了某一步——没有对应 CLI/工具/依赖、没有可用 MCP、没有合适的 skill、需要访问没有 API 的数据、现有工具报错或能力不够，或用户问「有没有 X 的工具/能不能做 Y/有什么替代品」时自动加载。流程：先查本机已装与现有技能，再用 ai-powered 的 MCP 工具（search_directory → get_listing → get_server_status → get_install_config）搜工具/Agent/MCP/Skill 候选，按免费/开源/维护活跃/健康度筛选，给出 2-3 个候选和推荐，经用户确认后按客户端落地安装（skill 走 cn-skills/npx skills，MCP 写 DSH cordis.patch.yml 或用 get_install_config，CLI 走 npm/pipx/winget 等）。不用于能力已具备的普通编码或改 bug 任务。
-- **dsh-plugin-brief** — DSH 插件简报：一次性生成「DSH 插件动态 + 周下载热榜」中文简报。动态走 awesome-dsh-plugin 目录 index.json（三镜像源轮询），热榜走 npm 官方下载量 API，均免 API Key、匿名只读；支持「今天(24h)」「本周(7d)」「30天」三种窗口。ai-daily-brief 的姊妹篇。
+- **dsh-plugin-brief** — 一次性生成「DSH 插件动态 + 周下载热榜」中文简报。用户说"DSH插件新闻""DSH插件动态""dsh插件热榜""最近有什么新插件""插件市场有什么新的"时使用。动态走 awesome-dsh-plugin 目录 index.json（三镜像源轮询），热榜走 npm 官方下载量 API，均免 API Key、匿名只读。支持「今天(24h)」「本周(7d，默认)」「30天」三种窗口。ai-daily-brief 的姊妹篇。
 
 - **upward-networking** — 设计真诚、克制、可执行的向上社交和高价值关系经营动作，支持邀约、请教、跟进、复盘，以及可选的 Obsidian 笔记草稿。想走向上社交流程时手动调用（/upward-networking）。
 
-- **doc-append-log** — 只追加、不改写的文档/日志历史机制。每次变更新建 `YYYY-MM-DD_主题.md`，并用 `INDEX.md` 时间线索引（含"当前事实/当前参考/历史背景"状态）串联，供 CodeBuddy / Claude Code / Codex 等智能体阅读完整历史；目录无关（自动定位 docs/log/logs/ 等，也接受显式路径），附带 `init_index.sh` / `append_entry.sh` / `locate_docs.sh` 三个幂等脚本。model-invoked。
-- **next-step** — 规划"下一步做什么"：用户做完一段事或卡住时，列出 3-5 个带价值/代价/何时选/可照做动作的下一步并标出性价比最高者。适用代码/学习/生活/通用。用户手动调用（/next-step）。
+- **doc-append-log** — 维护"只追加、不改写"的项目文档/日志历史机制：每次变更新建 YYYY-MM-DD_主题.md，并用 INDEX.md 时间线索引串联，供 CodeBuddy / Claude Code / Codex 等智能体阅读完整历史。当用户说"记录一下""写个日志""追加文档""整理文档历史""建个 docs 索引""把这次改动记下来"时使用。model-invoked。
+- **next-step** — 规划"下一步做什么"：做完一段事或卡住时，列出 3-5 个带价值/代价/何时选/可照做动作的下一步并标出性价比最高者。用户手动调用（/next-step）。
 - **closed-loop** — 把一件事逼到真正闭环：动态体检差距清单（排序 + 指定首选）、每一步带推荐推进、曳光弹端到端拿证据。约束 AI——宣布完成必须附证据。用户手动调用（/closed-loop），当你要确认「这事真的完成了吗」时用。
-- **playbook** — 领域专家路线：先给 2-3 个候选行家角色让用户拍板，再按该行当手册给当前局面一条带顺序、完成标准、坑位预警的推荐路线；复杂权衡可升级多专家会诊。方向已定、想知道「行家会怎么走」时手动调用（/playbook）。
-- **consensus-check** — 共识审计：grill、访谈或长讨论结束后，把双方达成的共识逐条罗列并具体化到可检验细节，标出 ✅ 已对齐 / ⚠️ 有出入 / ❓ AI 补全，暴露隐藏的模糊点。想确认「我们真的对齐了吗」时手动调用（/consensus-check）。
-- **skill-iterate** — 迭代打磨一个已存在的 skill：把一次使用中的摩擦（误触发、抢跑、粒度不对、步骤缺失）变成一个小步修改，并同步真相源。文本审计（授权检查/no-op 判定）派全新上下文子 agent 冷眼执行，摩擦取证与改法拍板留主会话。user-invoked。
+- **playbook** — 领域专家路线：先给 2-3 个候选行家角色让用户拍板，再按该行当手册给当前局面一条带顺序、完成标准、坑位预警的推荐路线。手动调用（/playbook），方向已定、想知道「行家会怎么走」时用。
+- **consensus-check** — 共识审计：grill、访谈或长讨论结束后，把双方达成的共识逐条罗列并具体化到可检验的细节，暴露隐藏的模糊点。用户手动调用（/consensus-check），想确认「我们真的对齐了吗」时用。
+- **skill-iterate** — 迭代打磨一个已存在的 skill：把一次使用中的摩擦（误触发、抢跑、粒度不对、步骤缺失）变成一个小步修改，并同步真相源。文本审计（授权检查/no-op 判定）派全新上下文子 agent 冷眼执行，摩擦取证与改法拍板留主会话。用于用户说「这个 skill 又踩坑了」「改一下 XX skill」「skill 触发不对」，或复盘/评审发现某 skill 需要修订。
 - **loop-driver** — 环式自进化调度器。把任务逼成一个自我改进的循环：收集目标 → 按经验选 skill 组合 → 执行 → 用闭环信号记分 → 沉淀到 ledger 并调权重 → 等下一个目标，一圈比一圈选得准。人只在无共识决策和红线处被拍板。说"转起来""跑一整个循环""让 loop 转一圈"时手动调用（/loop-driver）。
-- **cn-brief-wx** — 中文简报：agent 刚才的英文步骤/工具调用/输出看不懂时，用中文复述"做了什么、为什么、现在到哪"，不替你改方向。model-invoked。
-- **research-wx** — 中文版 research：派后台 agent 调研一手来源，结论写成带出处的 Markdown 存进仓库。model-invoked。
-- **skill-curator** — 技能市场策展人：维护 plugin.json / README 与磁盘上 skills/ 目录三者一致（注册新技能、移除旧技能、重同步漂移），改动后自动 git commit（push 由用户手动触发），含本地安装试用环与非交互参数硬要求。手动调用（/skill-curator）。
+- **cn-brief-wx** — 当用户被 agent/大模型的英文步骤、工具调用或输出搞晕、跟不上时，用中文复述"刚才做了什么、为什么、现在到哪了"。触发：用户说"中文说一遍""刚才干了啥""用中文复盘""我跟不上""这都英文看不懂"，或一段英文密集的工具调用/输出后用户流露困惑。仅做中文汇报，不替用户改方向、不自动继续任务。
+- **research-wx** — 针对高信任的一手来源调研一个问题，并把发现作为 Markdown 文件存进仓库。当用户想调研某个主题、收集文档或 API 事实、或把阅读功课委派给后台 agent 时使用。
+- **skill-curator** — 维护本技能市场的 plugin.json / README 与磁盘上 skills/ 目录三者一致。注册新 skill、移除旧 skill、重同步漂移的元数据。改动文件后自动 git commit（git push 由用户手动触发）。要注册/移除/同步 skill 时手动调用（/skill-curator）。
 
-- **source-trace-wx** — 追踪 agent 回答的原始依据与来源。先列出对话里真实读过的来源，再对没有出处的 claim 去一手来源（官方文档/源码/规范/第一方 API）补查，写成注明出处、区分一手/二手信任级的 Markdown 文件。触发词如「查出处」「原始依据在哪」。model-invoked。
+- **source-trace-wx** — 在 agent 回答之后，追踪这条回答的原始依据与来源。当用户说“查出处”“show sources”“原始依据在哪”“这条回答的来源是什么”或想核实用以支撑某条回答的网址/文档时使用；先列出对话里 agent 真实读过的来源，再对没有出处的 claim 去一手来源补查，并写成 Markdown 文件。
 
-- **setup-opencli** — 在一台新机器上配置 OpenCLI 浏览器桥接：让 agent 通过 Chrome 扩展操控用户日常 Chrome（带全部登录态）。覆盖前置检查、npm 安装 CLI、引导安装 Chrome 扩展、opencli doctor 验证、冒烟测试与常见排障（扩展 Reconnecting、daemon 未启动等）。手动调用（/setup-opencli）。
+- **setup-opencli** — 在一台新机器上配置 OpenCLI——让 AI agent 通过 Chrome 扩展桥接操控用户日常 Chrome（带登录态）。覆盖前置检查、npm 安装 CLI、引导安装 Chrome 扩展、opencli doctor 验证、冒烟测试与常见排障（扩展 Reconnecting、daemon 未启动等）。换新机器要配浏览器桥接时手动调用（/setup-opencli）。
 
-- **setup-dws** — 在一台新机器上配置 dws CLI（钉钉 Workspace CLI，npm 包 dingtalk-workspace-cli）：让 agent 操作钉钉消息/日历/文档/待办等 25+ 服务。覆盖 npm 安装、OAuth 扫码登录（认证 dws 自管，无需配环境变量）、auth status 验证与排障。手动调用（/setup-dws）。
+- **setup-dws** — 在一台新机器上配置 dws CLI（钉钉 Workspace CLI，npm 包 dingtalk-workspace-cli）——让 agent 能操作钉钉消息/日历/文档/待办/审批等 25+ 服务。覆盖前置检查、npm 安装、OAuth 扫码登录、auth status 验证与常见排障。用户手动调用（/setup-dws）。
 
 - **setup-feishu-cli** — 在一台新机器上配置飞书 CLI（lark-cli，npm 包 @larksuite/cli）——让 agent 能操作飞书消息/日历/云文档/多维表格/邮箱等。覆盖前置检查、安装与更新（lark-cli update）、官方 lark-* 技能包、config init / config bind 配置、OAuth 设备流登录与二维码、auth status 验证及常见排障（含 hermes 误判、缺 scope 等）。日常操作交给 lark-* 官方技能。手动调用（/setup-feishu-cli）。
 
-- **setup-tapd** — 在一台新机器上配置 tapd-cli（TAPD OpenAPI CLI）：覆盖从官方 cnb.cool 发版页获取 exe、用户级环境变量三件套（TAPD_API_ENDPOINT / TAPD_TOKEN / TAPD_WORKSPACE_IDS，个人访问令牌不进仓库）、只读命令验证与排障。手动调用（/setup-tapd）。
+- **setup-tapd** — 在一台新机器上配置 tapd-cli（TAPD OpenAPI CLI）——让 agent 能查询/更新 TAPD 需求、缺陷、任务、评论、迭代、Wiki、测试用例等。覆盖 exe 获取（官方 cnb.cool 发版页）、用户级环境变量三件套（TAPD_API_ENDPOINT / TAPD_TOKEN / TAPD_WORKSPACE_IDS）、只读命令验证与排障。用户手动调用（/setup-tapd）。
 
-- **setup-tencent-docs** — 在一台新机器上配置腾讯文档访问：安装官方 tencent-docs 技能、配置 TENCENT_DOCS_TOKEN 用户级环境变量（tokenUrl 页面自助获取）、API 连通性验证与排障。无本地 CLI，纯 token 认证。手动调用（/setup-tencent-docs）。
+- **setup-tencent-docs** — 在一台新机器上配置腾讯文档（docs.qq.com）访问——安装官方 tencent-docs 技能、配置 TENCENT_DOCS_TOKEN 用户级环境变量、API 连通性验证与排障。无本地 CLI，认证走个人 token。用户手动调用（/setup-tencent-docs）。
 
-- **setup-claude-code** — 在新机器上初始化 Claude Code 关键设置：`skipWebFetchPreflight`（跳过 WebFetch 域名预检，解决国内网络 "Unable to verify if domain is safe to fetch" 报错）、`permissions.defaultMode: bypassPermissions`（完全权限免确认框）。幂等改写 `~/.claude/settings.json`，含 JSON 校验、生效条件说明与 5 条踩坑记录。手动调用（/setup-claude-code）。
+- **setup-claude-code** — 在一台新机器上初始化 Claude Code 的关键设置：skipWebFetchPreflight（跳过 WebFetch 域名预检，解决国内网络下 'Unable to verify if domain is safe to fetch' 报错）、permissions.defaultMode: bypassPermissions（完全权限，不再弹确认框）。幂等改写 ~/.claude/settings.json，含 JSON 校验。首次配置 Claude Code、或 WebFetch 报域名校验错误、或想关掉权限确认框时使用。
 
 
 - **setup-last30days** — 在一台新机器上配置 last30days 研究技能（mvanhorn/last30days-skill，话题深挖：过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论，ai-daily-brief 的深挖搭档）。覆盖 Python 3.12+ 解析（LAST30DAYS_PYTHON 用户级环境变量，含 pyenv 版本过旧/shim 损坏等坑）、~/.config/last30days/.env 最小配置（SETUP_COMPLETE=true 跳过 setup wizard）、--diagnose 免费源健康检查与 --quick 冒烟、国内网络下 Reddit/网页搜索不可用的替代策略。手动调用（/setup-last30days）。
 
-- **setup-cli-hub** — 在一台新机器上配置 CLI-Anything / CLI-Hub（HKUDS，agent-native CLI 市场：cli-hub 包管理器 + 79 个让 agent 操控真实软件的 CLI + matrix 能力矩阵）。覆盖 hub 安装（双分支：有 uv 走 uv tool install，免 PATH 加固；只有 pyenv-win 时版本内直装 + Scripts 目录进 PATH）、cli-hub-meta-skill 安装（agent 自主发现/安装 CLI）、零依赖 CLI 冒烟验证与三大安装坑（wheel 空包 bug、npm 版本断层、Python 壳≠真依赖）。手动调用（/setup-cli-hub）。
+- **setup-cli-hub** — 在一台新机器上配置 CLI-Anything / CLI-Hub（HKUDS，agent-native CLI 市场：cli-hub 包管理器 + 79 个让 agent 操控真实软件的 CLI + matrix 能力矩阵）。覆盖 hub 安装（双分支：有 uv 走 uv tool install，免 PATH 加固；只有 pyenv-win 时版本内直装 + Scripts 目录进 PATH）、cli-hub-meta-skill 安装（agent 自主发现/安装 CLI）、冒烟验证与三大安装坑（wheel 空包 bug、npm 版本断层、Python 壳≠真依赖）。手动调用（/setup-cli-hub）。
 
-- **setup-git-bash** — 在装好 Git for Windows 的机器上，把 Git Bash 注册成 Windows Terminal 的 profile（下拉菜单出现 Git Bash 项，可设为默认）。覆盖 Git 安装路径检测（`where git` 反推）、固定 GUID 幂等写入 settings.json（备份 + JSON 校验 + 回滚）、可选设默认 profile 与验证（菜单可见 + `$MINGW_PREFIX` 非空），含 `python -c` 内插 Windows 路径触发 unicode 转义报错的踩坑与 `sys.argv` 修法；另附 fragment 文件方案（多机器脚本化更稳，不动 settings.json 主体）。装完即结束。手动调用（/setup-git-bash）。
+- **setup-git-bash** — 在装好 Git for Windows 的机器上，把 Git Bash 注册成 Windows Terminal 的 profile（下拉菜单出现 Git Bash 项，可设为默认）。覆盖：检测 Git 安装路径、固定 GUID、settings.json 安全插入（带备份、JSON 校验、幂等）、设默认 profile、验证。装完即结束；日常 bash 操作不经本技能。触发词：Windows Terminal 没有 Git Bash / 终端下拉菜单缺 Git Bash / 把 Git Bash 加进终端。
 
 - **lean-describe-wx** — 用户描述一个东西但信息不足以开工时（丢截图说「加个类似的功能」「帮我看看这个」、描述含糊就要你干活），立即回一组 lean 引导词让用户一轮填空锁定对象，再组装成可复制给任何 agent 的结构化描述；任何领域通用。用户说「引导词」「帮我把这事说清楚」「/lean-describe-wx」时也触发。
 
-- **pathfinder** — 拒绝许愿的任务找路手册：盘点现有弹药 → 写缺口清单 → 找开源复用 → 造 → 带证据回报。
+- **pathfinder** — 拒绝许愿的任务找路手册。当任务不知道怎么下手、缺工具缺依赖、被用户要求「想办法」「找路」「别放弃」、或你准备说「做不到」之前使用——系统性穷尽途径：盘点现有弹药 → 写缺口清单 → 找开源复用 → 造 → 带证据回报。
 
 ### DevOps
 
-- **bot-skill-sync** — 把本地技能同步到 bot 宿主（open-superagent DSH 技能目录）：list 对比两端清单、push 覆盖推送（保护远端 .env 与 DEPLOY-NOTES.md，推送前后 md5 校验）、remove 软删到 /tmp 备份并记台账。宿主地址不内置，环境事实从运行时记忆取。升级/下线/盘点 bot 技能时使用。手动调用（/bot-skill-sync）。
+- **bot-skill-sync** — 把本地技能同步到 bot 宿主（open-superagent DSH 技能目录）：list 对比两端清单、push 覆盖推送（保护远端 .env 与 DEPLOY-NOTES.md）、remove 软删到 /tmp 备份。升级/下线/盘点 bot 技能时使用。
 
-- **gitlab-runner-provision** — GitLab Runner 新机器部署全流程引导：SSH 免登录 → 安装 Docker → 安装/注册 GitLab Runner → 最小 CI/CD 流水线跑通。半自动（scripts/ 做检测/生成/校验），通用化不绑定具体机器，验收标准是 push hello-world 流水线变绿。
+- **gitlab-runner-provision** — 从一台新机器开始，完成「SSH 免登录 → 安装 Docker → 安装/注册 GitLab Runner → 最小 CI/CD 成功」的全流程引导。半自动：SKILL.md 给出步骤与命令模板，scripts/ 提供检测/配置/校验脚本，用户只需提供机器地址与 GitLab token。当用户说"配 runner"、"新机器装 gitlab runner"、"给 gitlab 加个 runner"、"跑通 CICD"时触发。
 
-- **set-openmausbot** — 在一台有 Docker 的 Linux 服务器上从零部署 OpenMausBot（开源 AI bot 车队聊天壳）并出公网 HTTPS 地址。覆盖：镜像离线搬运（服务器直连 ghcr.io 超时时）、邮箱验证码登录（QQ 码易混淆推荐 Gmail）、容器常驻启动、cloudflared 二进制手动落位、设备配对（每个新设备一次）、OpenAI-compat 引擎接入（直写 config.json）、端到端验收与排障速查。环境事实（服务器地址/邮箱/key）一律占位符，由运行时记忆提供。手动调用（/set-openmausbot）。
+- **set-openmausbot** — 在一台有 Docker 的 Linux 服务器上从零部署 OpenMausBot（开源 AI bot 车队聊天壳），并出公网 HTTPS 地址。覆盖：镜像离线搬运（服务器直连 ghcr.io 超时时）、邮箱验证码登录（QQ 码易混淆推荐 Gmail）、容器常驻启动、cloudflared 二进制手动落位（大文件下载被掐时）、设备配对（每个新设备一次）、OpenAI-compat 引擎接入（直写 config.json）、BYO-VPS 云端电脑（bot 的 Computer 容器跑本服务器，含老内核补丁）、端到端验收。用户手动调用（/set-openmausbot）。
 - **set-excel** — 在一台新机器上把 Excel 相关能力准备好（learn-kit 的前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown、pillow；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。换新电脑跑 /learn-kit 之前先跑本技能，或补装/更新 xlsx 技能与 Python Excel 库时用。
 - **set-lightpanda** — 在一台有 Docker + Nginx 的 Linux 服务器上部署 Lightpanda Browser（Zig 写的 headless 浏览器，专为 AI agent 设计）的 MCP 服务，并接入本机 agent CLI。覆盖：镜像离线搬运（服务器直连 Docker Hub 慢时本地中转）、MCP-only 容器启动、Nginx 反代（硬编码 Host 校验坑：域名必须改写 Host 头）、IP 白名单（MCP 无鉴权时的唯一防线）、codebuddy/claude mcp add 接入、端到端验收、镜像升级。用户手动调用（/set-lightpanda）。
 - **set-markmap** — 在本机安装/更新 mindmap-markmap-viewer 技能（Markdown 大纲 → 单文件离线交互思维导图，markmap.js：缩放/折叠/导出 SVG·PNG）并同步到各 agent 技能目录（~/.agents/skills 为主；检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode 的 skills 目录就幂等复制）；随包附带通用生成脚本 build_mindmap.py（自动补预设、展开层级、关键词过滤，输出单文件离线 HTML，并固化 100vh 自适应高度 + 窗口 resize 自动 fit 修复，解决地图下半部分被 888px 固定高度截断），含验收、用法速查、排障与回滚；不负责从 PDF/网页抽大纲（Mindlm MCP 的活）、不产出 .xmind。用户手动调用（/set-markmap）。换新机器配思维导图技能、更新 markmap skill、把 Markdown 大纲出成交互 HTML 时用。
 - **set-mindlm** — 在本机安装/配置 Mindlm MCP（mindlm-mcp：本地 stdio MCP server + CLI，把纯文本 / 网页 URL / PDF 转成 Markdown 大纲并导出单文件离线 HTML 思维导图；4 工具 text_to_mindmap / url_to_mindmap / pdf_to_mindmap / export_mindmap；零 API key 默认 client 模式、CLI 默认 heuristic、设 key 可切 llm 模式；Node ≥ 22.12，npm 包 v0.1.1，MIT）并接入 DSH（dsh-tui / web 的 cordis.patch.yml，stdio 用 node.exe + dist/cli.js serve 绕开 Windows npx .cmd 坑）、Claude Code（user 作用域）、Codex、CodeBuddy，统一 MINDMAP_OUTPUT_DIR 输出目录；含 MCP JSON-RPC 冒烟脚本、CLI 速查、限制与安全、与 set-markmap 的分工（Mindlm 抽大纲，markmap 出深色 100vh 交互 HTML）和回滚。用户手动调用（/set-mindlm）。换新机器装/接 Mindlm MCP、DSH 里没有 mcp__mindlm__* 工具、或想把 PDF/网页/文档一键转思维导图时用。
 - **set-ai-powered** — 把 ai-powered.com（AI 工具 / Agent / MCP / Skill 目录）接进 DSH（DeepSeek Harness）并教 agent 用它找工具：远程 MCP server https://ai-powered.com/api/mcp（streamable-http、无需认证、4 个工具 search_directory / get_listing / get_install_config / get_server_status），写各 profile 的 cordis.patch.yml（幂等检查 / 备份 / dump-config 校验 / 重启生效 / 回滚）；含代理坑实测解法——DSH 的 Node 不读 Windows 系统代理，直连 ai-powered.com 不稳定会报 mcp-client(ai-powered): server is disconnected，需在 $DSH_HOME/.env 写 HTTPS_PROXY/HTTP_PROXY/NO_PROXY（dsh-http-proxy 启动时读取），内网域名走 NO_PROXY；并注明 mcp.so 已弃用。Use when 用户要接/换 ai-powered MCP、在 DSH 里找 AI 工具或 MCP server、问 ai-powered 怎么配、遇到 ai-powered server disconnected。手动调用（/set-ai-powered）。
-- **set-dsh-tui** — 本机安装 DSH CLI 并配置 TUI 终端界面：profile 体系认知（web/headless/tui 各自独立不继承）、credentials 凭据服务机制（.credentials.yaml + 插件注入）、自定义模型 patch 实测模板（DTH + DTS 双路由 + danger-full-access 权限）、headless credentials 插件默认禁用坑、@deepseek-harness-tui/dsh-tui 插件安装（含 0.1.x 传递依赖 allow-version 豁免）。换新机器或帮别人配 DSH 时用。手动调用（/set-dsh-tui）。
-- **set-dsh-tui-panels** — 在 dsh-tui profile 上安装侧栏面板四件套（GitHub/GitLab/Gitee/CNB 收件面板）：准确 npm 包名（gitlab/gitee 必须 @theshyxin scope，无 scope 名被 npm 品牌拦截）、每面板前置（gh/glab CLI 登录、GITEE_TOKEN/CNB_TOKEN 用户级环境变量、公司 GitLab instanceUrl patch）、验收键位（Ctrl+B 胶囊列 + R/Enter/1-N/a/f）、tag→CI 发版套路与三大坑（manifest 同步 bump / patch name=包名 / 新包 CDN 传播）。dsh-tui 能跑后补面板时用。手动调用（/set-dsh-tui-panels）。
+- **set-dsh-tui** — 在本机安装 DSH CLI 并配置 TUI 终端界面的完整流程。覆盖：npm 装 dsh（选型警告：用 rc 别用 alpha）、profile 体系认知（web/headless/tui 各自独立）、credentials 凭据服务机制、自定义模型 patch（dts + tokenhub 双网关实测配置，含 baseURL/模型名大小写/多模态声明三坑）、TUI 插件两条安装路径（A：全局启动器 dsh-tui 自动自举；B：plugin-manager 手动装 + 版本豁免）、win32 自带全权限说明；侧栏面板四件套（gh/gitlab/gitee/cnb 收件面板）另见 /set-dsh-tui-panels。用户手动调用（/set-dsh-tui）。换新机器或帮别人配 DSH 时用。
+- **set-dsh-tui-panels** — 在已装好的 dsh-tui profile 上安装配置侧栏面板四件套（GitHub / GitLab / Gitee / CNB 收件面板）。覆盖：四个 npm 包的准确包名（gitlab/gitee 无 scope 名会被 npm 品牌拦截，必须用 @theshyxin scope）、每面板前置（gh/glab CLI 登录、GITEE_TOKEN/CNB_TOKEN 用户级环境变量、公司 GitLab instanceUrl patch）、验收（Ctrl+B 胶囊列 + R/Enter/1-N/a/f 键位）、以及面板自己发版的 tag→CI 流水线与三大坑（manifest 版本同步 bump、cordis.patch.yml name 必须等于包名、新包 CDN 传播慢）。用户手动调用（/set-dsh-tui-panels）。dsh-tui 已能跑、要补收件面板时用；DSH 本体安装见 /set-dsh-tui。
 - **set-dsh-tui-fork** — dsh-tui hard fork（github.com/SHYXIN/dsh-TUI，MIT）的安装、更新、跟随上游与回滚：fork-main 产品线 = upstream main + 自研修复集；构建发布三步（pnpm build → npm pack → npm i -g tarball）；一条命令回滚官方版；真实 merge 跟随节奏；cutover 必须整包覆盖 profile 副本（只换 lib 会拼出混合包、启动报 no dsh-tui row）与版本闸注意。Use when 用户要在新机器装自己 fork 版的 dsh-tui、更新 fork 版、同步上游 main、回滚官方版、问 fork 与官方版怎么切换/共存，或报 fork 构建门禁本地红。官方版安装走 /set-dsh-tui；模型路由走 /set-dsh-models。
 
 - **dst-change-handoff** — dsh-tui（含 dst / fork 版）改动的收口门与交接文档：每当可能弄坏这个包——覆盖运行时副本、换构建、升级依赖、改渲染/输入/渠道/设置、准备宣布完成——先写/更新一份自包含 MD（改了什么、验证跑到哪、哪些没验、怎么退回、判层自检脚本），另一个 agent 拿到这份 MD 就能冷启动排障或接手。自动触发：即将执行或刚执行完上述高风险动作、看到 no dsh-tui row / 混合包 / 版本错位、或用户说「改完了/收口/发布/升级 dsh-tui/fork」。装与升级的机械步骤在 /set-dsh-tui-fork。
 
 - **set-dsh-models** — DSH（DeepSeek Harness）模型路由层的配置与排障：写/改各 profile 的 cordis.patch.yml 模型配置（自定义 OpenAI 兼容网关 provider、默认模型 agent-default-model、多模态 input 声明、禁用内置官方路由），并定位发消息失败类问题。Use when 用户报 DSH/web 面板/dsh-tui/orca chat 发消息 0s 或几秒后失败、no API key / MISSING_CREDENTIAL、no configured model、贴图报「当前模型不支持图片」或 does not declare image input、改了 patch 没生效、旧会话模型路由异常、想换默认模型/增删模型目录/从下拉移除官方模型，或问 orca 的 dsh chat 用哪个 profile。DSH 本体与 TUI 安装走 /set-dsh-tui。
 - **troubleshoot-deepexiworks** — 滴普works（DeepexiWorks 2.0 桌面端）排障：默认只读取证，按启动时间线定位卡点，再处理卡在「正在启动本地服务…」、登录/账号恢复失败、本地服务 host 退出或超时、插件/profile/技能加载异常、启动报错或页面白屏。自动触发：用户说滴普works/DeepexiWorks 进不去、一直转圈、打不开、启动失败、登录不上、插件异常；也可手动 /troubleshoot-deepexiworks。Windows + 2.0 已实测；macOS 与 1.5.x 仅作未验证兼容提示。
-- **set-skill-stack** — 技能栈的目录与按需安装器：全景目录表（基线常驻 + 按需真装两级，每条带来源/装法/配套 setup 技能/验证），按需安装流程（cn-skills add + setup 串联 + 验收）与对账流程（对照本机各 agent 技能目录报缺失/多装）。Use when 用户想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能为什么默认没装。仓库内技能登记同步走 /skill-curator。
-- **set-orca** — 安装 Orca 客户端并只补装 3 个官方技能（`orca-cli` / `orca-computer-use` / `orchestration`）：检测 `orca` CLI、缺客户端时下载官方安装包并启动安装、用 `orca skills install` 幂等写入 `~/.agents/skills` 并链接各 agent、验证；不装其余 8 个 Orca 技能。作为按需项，通过 `/set-orca` 手动调用。
+- **set-skill-stack** — 技能栈的目录与按需安装器：维护推荐技能栈的全景目录表（基线常驻 + 按需真装两级），提供按需安装流程（cn-skills add 对应条目 + 串联配套 setup 技能 + 验证）与对账流程（读表对照本机各 agent 技能目录，报缺失基线/未登记多装）。Use when 用户说想用某个还没装的技能、装 X 技能、技能栈缺什么/多了什么、对账技能目录、新机器补装技能栈，或问某个推荐技能怎么装、为什么默认没装。仓库内技能登记同步走 /skill-curator；DSH 模型层走 /set-dsh-models。
+- **set-orca** — 安装 Orca 客户端并按需补装 3 个官方技能：orca-cli、orca-computer-use、orchestration（不装其余 8 个）。覆盖检测 orca CLI/常见安装路径、缺客户端时下载官方 Windows 安装包并启动安装、用 orca skills install 写入 ~/.agents/skills 并链接各 agent、幂等重跑与验证；仅手动调用（/set-orca）。
 - **set-opengame-gui** — 把 OpenGame Game UI Database 的远程 MCP server `opengame-gui` 接进 DSH（`https://gui.opengame.io/mcp`，streamable-http，无需 API key）：幂等写入各 profile 的 `cordis.patch.yml`（`@deepseek-ai/dsh-mcp-client` / `id: mcp-opengame-gui` / `serverName: opengame-gui`，写前备份 + `dsh --dump-config` 校验），处理直连超时所需的 DSH 代理（`~/.dsh/.env` 的 HTTPS_PROXY/HTTP_PROXY/NO_PROXY 合并已有键）；含重启生效、工具验收、其他客户端命令与回滚。用户手动调用（/set-opengame-gui）。换新机器接 OpenGame MCP、DSH 里没有 `mcp__opengame-gui__*` 工具、或排查远程 MCP 超时时用；配置好后做游戏 UI 参考检索走 /opengame-gui。
 - **set-sheet** — 在本机安装/更新 Sheet（DeepanshuMishraa/sheet：Rust 原生、本地优先的无限画布 UI 设计桌面端，Windows x64 预编译包 Sheet-windows-x64.zip，解压到 %LOCALAPPDATA%/Programs/Sheet + 开始菜单快捷方式，SHA-256 校验）并接入 MCP：DSH dsh-tui（stdio 调 sheet-mcp.exe --stdio）、Claude Code / Codex / OpenCode（HTTP http://127.0.0.1:4100/mcp）；安装 Sheet 官方设计指南技能 sheet-design-guide；用 smoke_mcp.mjs 做 HTTP + stdio 冒烟（initialize / tools/list / 可选 createDesign + writeHtml + 读回）；含目录/数据路径、端口冲突、GitHub API 限流与 CDN 被重置、DSH 配置校验、回滚说明。用户手动调用（/set-sheet）。换新机器装 Sheet、更新版本、接 Sheet MCP、agent 里没有 mcp__sheet__* 工具、或要装官方 sheet-design-guide 时用；日常在 Sheet 里设计走 sheet-design-guide，不做电子表格。
-- **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 agent 接入它：Windows 两条安装路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 速查、codebuddy mcp.json 注册模板、升级时 exe 被 MCP 常驻进程占用的处理、实测坑（更新检查拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。手动调用（/set-engram）。记忆内容迁移导入配对用 /agent-memory-sync。
+- **set-engram** — 给本机安装/升级 engram（AI coding agent 持久记忆系统：单 Go 二进制 + SQLite，MCP/CLI/TUI 三用）并把任意 AI coding agent 接入它，幂等写入 ~/.agents/AGENTS.md 全局纪律块。覆盖：Windows 安装两条路径（GitHub release zip 实测 / Go install）、doctor 体检、save/search/timeline/stats 常用命令、codebuddy mcp.json 注册模板、升级时 exe 被 agent 的 MCP 常驻进程占用的处理、实测坑（更新检查每次调用拖慢 2-4 秒、搜索偏关键词、scope 是枚举）。用户手动调用（/set-engram）。换新机器配记忆工具、升级 engram、给新 agent 接记忆时用。
 
-- **gitlab** — GitLab 平台操作技能（只做平台层，本地 git 流程归 branch-management）：MR 创建/查看/合并/关闭/rebase、指定审核者(reviewer)与指派人(assignee)、labels/milestone、approve 与评论讨论；MR 之外的 REST API 调用、CI pipeline 查询、tag/发布操作、分支保护（protected_branches 禁直推）、token/凭据获取；内置 glab 优先 + 挂死/误报 422 时改 curl + PRIVATE-TOKEN 直连 API 的兜底，以及合并前 merge-tree 冲突预检。通用化不绑定实例，本机/公司特有信息隔离在 references/。凡是涉及 GitLab 实例、GitLab API、MR、pipeline、tag、分支保护、凭据的任务触发。
+- **gitlab** — GitLab 平台操作技能，覆盖任意 GitLab 实例的全部远端交互：MR 生命周期（创建/查看/合并/关闭/rebase）、reviewer/assignee、labels/milestone、approve 与评论讨论；以及 REST API 调用（curl + PRIVATE-TOKEN）、CI pipeline 查询、tag/发布操作、分支保护（protected_branches 禁直推）、token/凭据获取。凡是涉及 GitLab 实例、GitLab API、MR、pipeline、tag、分支保护、凭据的任务就用本技能。本地 git 流程（建分支 / commit / push）见 branch-management。
 
-- **repo-init** — 仓库初始化引导器（一次性仪式）。两条路径：新仓库从 0 到 1（git init → 远程建仓 GitLab/GitHub → dev→main|master 分支模型 → 脚手架落盘 → push 点亮 → 设分支保护）；存量仓库只补缺、不改既有，不一致仅标注。GLOSSARY/CONTEXT 遵 domain-modeling-wx 纪律，GitLab 平台操作引用 gitlab skill。手动调用（/repo-init）。
+- **repo-init** — 仓库初始化引导器（一次性仪式）。两条路径：新仓库从 0 到 1 （init → 远程 → 分支模型 → 脚手架 → 点亮 → 保护）；存量仓库只补缺。 说「初始化仓库 / 新建仓库」或「给这个仓库补规范」时手动调用（/repo-init）。
 
-- **npm-publish** — 把本地 npm 包发到 registry.npmjs.org（首次配置 + 日常发包两段合一的单技能，前置检测自动分流）。覆盖：镜像源不接 publish 的根因与 `publishConfig` 钉源、`npm adduser` 设备授权（≠ passkey）、passkey/WebAuthn 2FA（npm 已永久停用 TOTP 新建，2FA 页面只有 Security key）、发包前预检（包名占用 / prepublishOnly）、发后 `npm view` 验证，以及 ENEEDAUTH / EOTP / 403 / EPUBLISHCONFLICT 与「gh keyring 报红跟 npm 无关」等真实踩坑。附截至 2026-11 的政策事实与来源链接（bypass-2FA token 直发 2027-01 取消，CI 走 trusted publishing）。发布不可逆，故只允许手动调用（/npm-publish）。
+- **npm-publish** — 把本地 npm 包发到 registry.npmjs.org 的完整流程（首次配置 + 日常发包，同一个技能内两段）。覆盖：镜像源与官方源的区分、npm adduser 设备授权登录、passkey/WebAuthn 2FA（npm 已停用 TOTP 新建）、CI 发版主线（Granular Token + GitHub Actions NPM_TOKEN + release 触发，已实证）、发包前预检（包名占用 / publishConfig / prepublishOnly）、发后验证，以及 ENEEDAUTH / EOTP / 403 / EPUBLISHCONFLICT 排障。触发词：npm 发包 / npm publish 报错 / 新电脑发包 / ENEEDAUTH / EOTP / npm 2FA 没有验证器选项 / 账号要 --otp / GitHub Actions 发 npm。user-invoked：只允许用户手动调用，不得自动触发。
 
 ### 个人
 
-- **weekly-report** — 周报生成器。把多人的例会全文（如钉钉/飞书导出的周会记录）整理成单人周报邮件正文，自动提取指定成员（默认 王鑫）的「本周内容/进度」与「下周计划」，并起草「新技术/个人思考」一段，输出带主题行的三段式邮件正文。调用：`/weekly-report [成员名]`。
+- **weekly-report** — 把多人的例会全文（如钉钉/飞书导出的周会记录）整理成单人周报邮件正文。 自动提取指定成员（默认 王鑫）的「本周内容/本周进度」与「下周计划」， 并基于本周工作（含自学的新技术）起草「新技术/个人思考」一段， 输出带主题行的三段式邮件正文，可直接复制发送。要把例会记录整理成周报时手动调用（/weekly-report [成员名]）。
 
-- **wx-flow** — 个人全任务流程驱动器（适用于所有代码任务，不限仓库）。五个阶段：需求澄清（grill）→ 隔离判断（worktree 硬裁决）→ 开发 → 收尾验证（按改动类型分流提示）→ 提交 + 清理（三档停靠：只提交 / 提交+push / 完整 MR，兜底只提交，升级由用户触发）。AI 领路，每个阶段收口处停下等用户拍板后再进下一阶段。调用：`/wx-flow`。
+- **wx-flow** — 王鑫个人全任务流程驱动器（适用于所有代码任务，不限仓库）。 五个阶段：需求澄清（grill）→ 隔离判断（worktree 硬裁决）→ 开发 → 收尾验证（按改动类型分流提示）→ 提交 + 清理（三档停靠：只提交 / 提交+push / 完整 MR，兜底只提交，升级由用户触发）。AI 领路， 每个阶段收口处停下等用户拍板后再进下一阶段。 要跑完整代码任务流程时手动调用（/wx-flow）。动机：并行 agent 会话共用一个工作区时， 未提交改动会被另一会话的 git 操作清掉——隔离判断前置到动工之前。
 
 - **machine-snap** — agent 工具箱快照与还原：whitelist.json 记录有利于 agent 工作的 CLI 白名单（core = agent 直接用的 CLI 如 rg/jq/fzf/duckdb/sg/http，coreRuntimes = MCP/skills 依赖的 runtime），doctor 逐条对账本机在位情况，restore 照单还原 + 三客户端 MCP 配置 + PATH 增量，redact 出脱敏版。换新电脑快速给 agent 配齐工具箱时用。用户手动调用（/machine-snap）。
-- **agent-memory-sync** — 把本机各 AI agent（codebuddy/Claude Code/Codex/DSH/WorkBuddy 等）的历史记忆增量导入 engram 持久记忆库，并生成用户级 AGENTS.md 记忆指引：混合扫描（内置适配器 + 兜底特征扫描 + 人肉勾选）、按工作区分库、内容指纹对比只灌增量、跨项目纪律类记忆 global scope 约定。三条纪律：md 记忆源只读、写入只进 engram、入库前列清单人肉勾选。换新机器迁移记忆、定期同步时用。手动调用（/agent-memory-sync）。前置：engram 已装（/set-engram）。
+- **agent-memory-sync** — 把本机各 AI agent（codebuddy/Claude Code/Codex/DSH/WorkBuddy 等）的历史记忆扫描出来、增量导入 engram 持久记忆库，并生成用户级 AGENTS.md 记忆指引。覆盖：混合扫描（内置适配器 + 兜底特征扫描 + 人肉勾选）、按工作区分库（project 名自动推断）、增量同步（内容指纹对比只灌新增变更）、首跑对账已有条目、AGENTS.md 指引段幂等更新、跨项目纪律类记忆 global scope 约定。用户手动调用（/agent-memory-sync）。换新机器迁移记忆、定期同步、接入新 agent 记忆源时用。
 
-- **agent-memory-sync** — 各 agent 历史记忆 → engram 增量同步器：混合扫描（codebuddy 双层记忆 + claude/codex/DSH/WorkBuddy 探测点 + 兜底特征扫描，清单人肉勾选）、按工作区分库（project 名推断）、内容指纹增量只灌新增变更、首跑 --reconcile 对账已有条目、AGENTS.md 指引段幂等生成、跨项目纪律类 global scope 约定。md 源只读，写入只进 engram。换新机迁移记忆、定期同步、接新记忆源时用。手动调用（/agent-memory-sync）。
-
-
-- **engram-usage** — engram 记忆库日常使用手册：存结论/决策/踩坑前先 search 查重；高级操作（查重/合并/时间线/tui）。装机走 /set-engram。
+- **engram-usage** — engram 记忆库日常使用手册。当要往 engram 存结论/决策/踩坑、判断一条信息值不值得存成记忆、或需要查重/合并/时间线等高级操作时使用。装机/升级/接入走 /set-engram；分库与触发纪律见 ~/.agents/AGENTS.md（缺失则提示用户先跑 /set-engram 写入）。
 
 ### 前端开发
 
-- **astryx-usage** — Meta 开源设计系统 Astryx（React 19+/StyleX，Beta）的 agent 使用元工作流：何时用（前端任务且项目未 init 时建议接入）、五步工作流（build → template → component → doctor --built 交付门禁）、agent 向 CLI flag（--json/--dense/--zh）、实测坑（模板依赖不代装、init 产物命名与文档出入、Beta 漂移）。明确不覆盖组件 API——运行时以项目 AGENTS.md 与 `astryx docs`/`search` 为准。手动调用（/astryx-usage）。
+- **astryx-usage** — Meta 开源设计系统 Astryx 的 agent 使用元工作流。何时用（前端/UI 任务且项目未装 Astryx 时建议 init）、五步工作流（build → template → component → doctor --built 交付门禁）、agent 向 CLI flag（--json/--dense/--zh）、实测坑。触发词："astryx"、"搭页面"、"做 UI"、"新建页面"、"设计系统"。明确不覆盖组件 API——运行时以项目 AGENTS.md 和 astryx docs/search 为准。
 
 ### 后端开发
 
@@ -641,12 +638,12 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 ### 设计
 
-- **visualise** — 内联可视化渲染技能。把 SVG 图表、HTML 交互组件、Chart.js 图表等直接渲染进对话（sandboxed iframe，token 流式输出），用于画流程图、架构图、数据可视化、UI mockup、对比布局等；内置 design-system / diagrams / components / charts 四套参考规范（位于 `references/`）。触发：用户说"画个图""visualize""diagram""show me""对比布局"。
-- **tui-diagram** — TUI 终端字符画图技能。用 Unicode 盒线字符（┌─┐│└┘ → ▼）在 Claude Code / CodeBuddy 等纯终端 Agent 里直接画流程图、架构图、时序图、状态机、层级树、对比矩阵、数据条、UI 线框、时间线共 9 类图；被调用时按对话上下文自动选型，内置中英混排宽度对齐规则。说"存下来"时能转 Mermaid 的图转入工作目录根部 `diagrams.md`，转不了的以 text 块原样保留。触发：仅显式调用 /tui-diagram。
-- **excalidraw-diagram** — 手绘风 Excalidraw 图生成技能。基于 `excalidraw-cli`（统一 `npx -y excalidraw-cli@0.0.2`，首次运行自动下载，无需全局安装）把需求变成 `.excalidraw` 文件，需要时再 `export` 成 excalidraw.com 可分享链接。内置「图要论证不是陈列」方法论、9 类图型选型（流程/关系/思维导图/架构/数据流/泳道/类图/时序/ER）与配色单一真源（浅色 + 深色）。与 `visualise`（对话内联）、`tui-diagram`（终端字符）三线分离。触发：仅显式调用 /excalidraw-diagram。
-- **image-to-svg-flowchart** — 把已有的流程图/架构图/泳道图截图还原成可编辑矢量 SVG + 单文件交互 HTML。流程：视觉读图 → OpenCV(cv2) 检测节点/色块坐标并生成 debug 叠图校验 → 通用 layout JSON → 渲染；交互 HTML 默认 100% 完整展示、下方工具条、Ctrl+滚轮/拖动平移、点击节点显示节点编号/阶段/泳道/标签/描述；不绑定业务字段，不做 Excel/规则映射。缺 cv2 自动装 `opencv-python-headless`，失败降级为人工估坐标。触发：用户提供流程图截图并要求「照着这张图重画成 SVG / 可编辑流程图 / 交互流程图 / 还原流程图」。
+- **visualise** — 在对话中直接渲染内联交互式可视化——SVG 图、HTML 组件、图表、讲解图。当用户要求画图、做图、画流程图、架构图、数据可视化、UI mockup，或说'画个图''show me''draw''map out''visualize''diagram'时触发；即使没明说，只要主题有空间/顺序/系统性关系、用图比文字更清楚，也应主动使用。
+- **tui-diagram** — TUI 终端字符画图技能——用 Unicode 盒线字符（┌─┐│└┘ → ▼）在 Claude Code / CodeBuddy 等纯终端 Agent 里直接画流程图、架构图、时序图、状态机、层级树、对比矩阵、数据条、UI 线框、时间线。仅显式调用 /tui-diagram 时触发；被调用时自动分析当前对话上下文选最合适的图型。用户说「存下来」时把图追加到工作目录根部的 diagrams.md。
+- **excalidraw-diagram** — 手绘风 Excalidraw 图生成技能——把自然语言或结构化需求变成 .excalidraw 文件与可分享链接。基于 excalidraw-cli（npx 首次自动下载）生成流程图、关系图、思维导图、架构图、数据流图、泳道图、类图、时序图、ER 图共 9 类，内置「图要论证不是陈列」方法论与配色单一真源。仅显式调用 /excalidraw-diagram 时触发。
+- **image-to-svg-flowchart** — 把已有的流程图/架构图/泳道图截图或图片，还原成可编辑的矢量 SVG + 单文件交互 HTML。先用视觉读图理解结构，再用 OpenCV(cv2) 辅助检测节点/色块坐标并生成 debug 叠图校验，然后编写通用 layout JSON 渲染 SVG/HTML；支持节点点击显示节点标题/阶段/泳道、默认 100% 完整展示、Ctrl+滚轮/按钮缩放和拖动平移。适用于用户提供流程图图片并要求「照着这张图重画成 SVG / 可编辑流程图 / 交互流程图 / 还原流程图」；不用于凭空画图或业务数据映射。
 - **opengame-gui** — 做游戏 UI / 游戏界面设计时，用 OpenGame Game UI Database（MCP server `opengame-gui`，工具 `mcp__opengame-gui__*`）按游戏、屏幕类型、美术风格、品类、平台、年代、视角找参考画面与整套界面。自动触发：用户要做游戏 HUD、主菜单、背包、地图、技能树、角色选择、商店、任务、结算、设置等界面，或说「参考某某游戏的界面」「游戏 UI 灵感」「游戏界面风格」「找几个游戏 UI 参考」；也用于为 Sheet / Figma / Web 游戏界面设计收集视觉参考。工具不可用时按 references/setup.md 接入。不用于电子表格；参考图是 AI 生成的概念图，不是真实游戏截图。
-- **webshot** — HTML/URL → PNG 截图技能。用系统已有浏览器（Edge/Chrome/Chromium/Brave 自动探测，零安装）无头渲染 HTML 文件、字符串或网址为 PNG；支持宽高、2x 缩放、等待 JS 渲染（--virtual-time-budget，图表类页面）。内置浏览器探测链脚本 webshot.ps1（防 stderr 误杀、输出校验）。触发：用户说"截图""HTML转图片""网页截图""README 配图""生成分享图""图表截成 PNG"。
+- **webshot** — 把 HTML（文件/字符串）或 URL 用系统已有浏览器（Edge/Chrome/Chromium/Brave 自动探测）无头渲染成 PNG 截图。用户说「截图」「HTML转图片」「网页截图」「把这个页面出成图」「README 配图」「生成分享图」「图表截成 PNG」时使用。零依赖零安装——只探测本机已有浏览器，全没有才报安装指引。支持宽高、2x 缩放、等待 JS 渲染（图表类页面）。
 
 ### CNB
 
@@ -654,8 +651,8 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 ### Web
 
-- **firecrawl-usage** — Firecrawl 抓取服务的 agent 使用元工作流。何时用（批量 crawl 整站转 Markdown、search 全文返回、changeTracking 页面监控、Alexandria 结构化数据源）、三层接入（零安装 npx scrape 免注册 / login --browser 解锁 crawl·search·map / Local 版 cargo install，Windows 未实测）、CLI 速查与实测坑（无 --markdown flag、Cloud 代理隧道坑、scrape 是唯一免 key 操作）。与 web-reader-wx 分工：单页读取走那个路由器，批量/搜索取数走本技能。
-- **modern-web-guidance-usage** — Google 官方 Web 现代化指导工具（Chrome/Edge/Firefox/MDN 联合维护）的 agent 使用元工作流。何时用（写 Web UI/CSS/客户端 JS 前查最佳实践、legacy-scan 扫描旧代码现代化机会）、CLI 三入口（search/retrieve/legacy-scan --json）、实测坑（install 非 TTY 必须带参、query 不带框架名、遥测关闭）。与 astryx-usage 分工：那个管组件从哪来，本技能管代码写法对不对。
+- **firecrawl-usage** — Firecrawl 抓取服务的 agent 使用元工作流。何时用（批量 crawl 整站、search 全文返回、changeTracking 页面监控、Alexandria 结构化数据源）、三层接入（零安装 npx / login 解锁 / Local 版）、CLI 速查、实测坑。触发词："firecrawl"、"抓取"、"整站爬"、"批量抓网页"。与 web-reader-wx 分工：单页读取走那个路由器，本技能管 Firecrawl 产品线。不搬运 API/SDK 细节——运行时以 CLI help 和官方文档为准。
+- **modern-web-guidance-usage** — Google 官方 Web 现代化指导工具（Chrome/Edge/Firefox/MDN 联合维护）的 agent 使用元工作流。何时用（写 Web UI/CSS/客户端 JS 前查最佳实践、扫描旧代码现代化机会）、CLI 三入口（search/retrieve/legacy-scan）、实测坑、与 astryx-usage/firecrawl-usage 的边界。触发词："modern-web-guidance"、"web 最佳实践"、"legacy-scan"、"现代化扫描"、"过时写法"。不搬运 262 条指南内容——运行时以 CLI 输出为准。
 
 ## 目录结构
 
