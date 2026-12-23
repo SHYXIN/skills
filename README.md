@@ -476,9 +476,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **minimum-viable-experiment** — 把纠结中的决定转化为低成本、可逆、短周期的最小实验，用现实反馈验证最关键假设；适用于继续分析也难以增加确定性的选择或想法。
 - **multi-expert-consultation** — 为复杂问题选择三个真正互补的专业视角，让各视角独立提出路径并互相质疑，最后综合方案、条件、风险和第一步；适用于跨学科问题，不用于模拟真实人物发言。
 - **reverse-example-deconstruction** — 从用户提供的优秀产品、网页、方案、流程、数据看板或其他成品中反向拆解其有效机制，并生成可迁移规律、执行清单和练习；适用于模仿学习，不适用于没有具体范例的泛泛建议。
-- **socratic-question-diagnosis** — 通过最多6轮、每次只问一个问题的苏格拉底式澄清，帮助用户从混乱困惑中找到真正值得回答的问题；适用于问题尚未定义清楚的场景，不用于直接回答简单明确的问题。
-
-> 这 13 个是直接复制/改编自数字生命卡兹克的 Prompt：12 个来自社区改写仓库 [liunianlh/kazik-12-prompts-skills](https://github.com/liunianlh/kazik-12-prompts-skills)，`cognitive-expansion` 来自 2026-12-23 文章。出处与权利说明见 `skills/kazik/NOTICE.md`。
+- **socratic-question-diagnosis** — 通过逐个提问、每轮只问一个问题的苏格拉底式澄清，帮助用户从混乱困惑中找到真正值得回答的问题；适用于问题尚未定义清楚的场景，不用于直接回答简单明确的问题。
 
 ### 面试
 

@@ -32,7 +32,3 @@ description: "把纠结中的决定转化为低成本、可逆、短周期的最
 ## 收尾
 
 最后给出一个明天就能开始、最好在 30 分钟内完成的第一动作。
-
-## 出处与改编
-
-本 Skill 改编自数字生命卡兹克的“用最小实验替代空想” Prompt，出处为文章《都 Agent 时代了，我还是想分享给你这 12 个我最常用的 Prompt。》（2026-08-21）：https://mp.weixin.qq.com/s/NAdhdFrUq9-BKelqzqpwBQ

@@ -32,7 +32,3 @@ description: "在两个方向之间难以决策时，分别构建最强论证、
 3. 判断的适用条件；
 4. 什么变化会让结论反转；
 5. 下一步行动。
-
-## 出处与改编
-
-本 Skill 改编自数字生命卡兹克的“双向钢人论证” Prompt，出处为文章《都 Agent 时代了，我还是想分享给你这 12 个我最常用的 Prompt。》（2026-08-21）：https://mp.weixin.qq.com/s/NAdhdFrUq9-BKelqzqpwBQ
