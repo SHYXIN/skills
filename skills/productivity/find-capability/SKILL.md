@@ -1,6 +1,6 @@
 ---
 name: find-capability
-description: "任务缺少工具/能力时自动去 ai-powered 与 GitHub 找替代（不局限 CLI：MCP server、Agent Skill、AI Agent、AI 工具、CLI、库/SDK、插件、API/云服务、Prompt 等都可以）：先查本机已装与现有技能，ai-powered MCP 搜 MCP/Skill（并用网站筛选 Platform/Pricing/Runs/Skills 等维度缩小范围），GitHub 搜未被收录的 CLI/库/插件/MCP/Skill（按 star、活跃度与 agent 友好度筛），必要时用 last30days 补最近 30 天 X/社区信号；给出 2-3 个候选和推荐，经用户确认后按客户端落地安装（skill 走 cn-skills/npx skills，MCP 写配置，CLI/库按 README 官方方式并验证）。当当前 agent 做不了某一步——没有对应 CLI/工具/依赖、没有可用 MCP、没有合适的 skill、需要访问没有 API 的数据、现有工具报错或能力不够，或用户问「有没有 X 的工具/能不能做 Y/有什么替代品」时自动加载。不用于能力已具备的普通编码或改 bug 任务。"
+description: "任务缺少工具/能力时自动去 ai-powered 与 GitHub 找替代（不局限 CLI：MCP server、Agent Skill、AI Agent、AI 工具、CLI、库/SDK、插件、API/云服务、Prompt 等都可以）：先查本机已装与现有技能，ai-powered MCP 搜 MCP/Skill（并用网站筛选 Platform/Pricing/Runs/Skills 等维度缩小范围），GitHub 搜未被收录的 CLI/库/插件/MCP/Skill（按 star、活跃度与 agent 友好度筛），必要时用 last30days 补最近 30 天 X/社区信号；选型/落地时检查原仓库或工具自带的官方 skill 并一并推荐/接入；给出 2-3 个候选和推荐，经用户确认后按客户端落地安装（skill 走 cn-skills/npx skills，MCP 写配置，CLI/库按 README 官方方式并验证）。当当前 agent 做不了某一步——没有对应 CLI/工具/依赖、没有可用 MCP、没有合适的 skill、需要访问没有 API 的数据、现有工具报错或能力不够，或用户问「有没有 X 的工具/能不能做 Y/有什么替代品」时自动加载。不用于能力已具备的普通编码或改 bug 任务。"
 ---
 
 # Find Capability（缺工具/能力时自己去找）
@@ -86,6 +86,19 @@ gh search repos "<能力词> cli" --limit 20 --sort stars \
 - 结果只作为候选线索；工具名/链接仍要回 GitHub 或 ai-powered 核实。
 - `last30days` 不可用时注明「X/社区信号未查」，继续主流程，不阻塞。
 
+### 4. 原仓库 / 官方内置 skill 检查（选型与落地必做）
+
+找到候选后，别只拿二进制 / MCP / 库：先查原仓库或产品有没有自带 agent skill，有就一并评估、推荐和安装。
+
+- **GitHub 仓库**：`gh api repos/<owner>/<repo>/contents --jq '.[].name'` 看是否有 `skills/`、`skill/`、`.claude/skills/`、`.agents/skills/`、`SKILL.md`；再读 README 里 skill / agent / install 段落。例：OfficeCLI 的 `skills/` 含 base + 10 个专项（仓库目录 `officecli-docx` 对应 CLI 名 `word` 等）。
+- **工具自带安装器**：跑 `<tool> skills list` / `<tool> --help` / `<tool> install --help`；例：`officecli skills list`、`officecli skills install <name>`、`officecli load_skill <name>`。
+- **MCP / 库 / 插件**：看 README / 包内目录有没有 `skills/`、`SKILL.md`、prompt 模板或 skills 安装命令；部分 MCP 安装配置也附推荐 skill。
+- **装前检查**：可用 ai-powered `/free-tools/skill-checker` 看 GitHub skill 能做什么、能碰什么；仍要读 SKILL.md 与其脚本，注意许可证、依赖、副作用。
+- **怎么处理**：
+  - 有官方 skill → 在候选对比里写「配套官方 skill：<name>」；落地时一并装/注册（工具自带命令优先，否则 `cn-skills` / `npx skills` / 复制到 agent 技能目录）。多个专项默认先问用户装全量还是核心/按需。
+  - 没有官方 skill → 明确写「原仓库无官方 skill」，不要静默省略；第三方 skill 仅作备选并标明非官方。
+  - 与已装 skill 重叠（如 `officecli` 的 `excel` vs 现有 `xlsx`）→ 先说明冲突/重叠，让用户决定保留哪个，不悄悄双装。
+
 ## 工作流
 
 1. **一句话说清缺口**：「缺的是<干什么>的能力」，避免被泛需求带偏。
@@ -94,8 +107,8 @@ gh search repos "<能力词> cli" --limit 20 --sort stars \
    - MCP / Skill / AI 工具 / Agent / Prompt：`mcp__ai-powered__search_directory(query="短词", kind?, limit=8)`；0 条就换词（先名词后任务：`pdf` → `pdf to markdown` → `document extraction`）。
    - 硬约束/浏览：按「ai-powered 网站筛选」用 `/mcp`、`/tools`、`/agents`、`/skills` 的 Platform / Pricing / Runs / Read-only / Type / Contents / License / Works with、排序与榜单缩小范围（这些筛选 MCP 工具没有）。
    - GitHub 未收录的（CLI / 库 / 插件 / MCP / Skill 等）：按「GitHub 开源项目搜索」用 `gh search repos`，按形态加 `cli`/`library`/`sdk`/`plugin`/`mcp`/`skill` 等词；需要最近 30 天社区信号时再跑 `last30days`。
-4. **筛**：先按用户硬约束过一遍（平台/系统、免费开源、本地/远程、只读、技能 Works with 等，用「ai-powered 网站筛选」）；再对前 2-4 个候选 `get_listing(slug)` 并/或读 GitHub README；看 Pricing / Licence / Health / 最近提交 / 工具数 / 安装方式 / 风险；托管 MCP 再 `get_server_status(slug)`；优先免费开源、维护活跃、自带安装配置、对 agent 友好；标出付费 / 需 API key / 需账号 / 需交互登录的。
-5. **给选项（默认先问再装）**：2-3 个候选 + 1 个推荐 + 理由/成本/风险；问用户选哪个/装哪个、装到哪个 agent（AI 工具/Agent/Prompt 则问要不要试用或落盘）。只有用户已明确说「自己找并装上」才跳过确认，且必须先看 `SKILL.md` / README。
+4. **筛**：先按用户硬约束过一遍（平台/系统、免费开源、本地/远程、只读、技能 Works with 等，用「ai-powered 网站筛选」）；再对前 2-4 个候选 `get_listing(slug)` 并/或读 GitHub README；看 Pricing / Licence / Health / 最近提交 / 工具数 / 安装方式 / 风险；托管 MCP 再 `get_server_status(slug)`；优先免费开源、维护活跃、自带安装配置、对 agent 友好；标出付费 / 需 API key / 需账号 / 需交互登录的；同时按「4. 原仓库 / 官方内置 skill 检查」查原仓库/工具是否带官方 skill（有则纳入候选与落地计划，没有就注明）。
+5. **给选项（默认先问再装）**：2-3 个候选 + 1 个推荐 + 理由/成本/风险，并标注配套官方 skill（有/无）；问用户选哪个/装哪个、装到哪个 agent（AI 工具/Agent/Prompt 则问要不要试用或落盘）。只有用户已明确说「自己找并装上」才跳过确认，且必须先看 `SKILL.md` / README。
 6. **落地**：
    - **agent skill**：
      - 国内：`cn-skills add <owner/repo> --skill <name> --copy --yes --global --agent <agents>`
@@ -115,8 +128,9 @@ gh search repos "<能力词> cli" --limit 20 --sort stars \
    - **MCP（其它客户端）**：`get_install_config(slug, client)` 原样给用户，或按其格式写入 `.mcp.json` / `~/.claude.json` / `~/.codex/config.toml` 等。
    - **CLI**：按候选 README 的官方方式（单二进制 / 发布页 / `npm i -g` / `pipx install` / `winget install` 等）；默认先给命令并确认，安装后运行 `--help` / `--version` 验证；说明文件落点与卸载方式。
    - **库 / SDK / 插件**：按 README 的包管理器/安装说明（`npm i` / `pip install` / `cargo add` / IDE 扩展等）给出命令并确认；说明版本、依赖、许可证与卸载方式。
+   - **官方内置 skill**：原仓库/工具自带 skill 时，和主能力一起装/注册（工具自带安装器如 `officecli skills install <name>` 优先；否则 `cn-skills` / `npx skills` / 复制到 agent 技能目录），装后确认目录；多个专项默认先问装全量还是核心/按需；与已有 skill 重叠时先说明。
    - **AI 工具 / Agent / Prompt / API**：给官网/入口、价格、数据边界、是否需要登录/鉴权；Prompt 给可复制模板或落盘文件；API 给端点、鉴权方式与最小调用示例。
-7. **回执**：装了哪个（来源/版本/落点）、没装的候选、怎么撤销（删目录/删块/恢复 `.bak`/卸载命令）、是否要重启。
+7. **回执**：装了哪个（来源/版本/落点）、官方 skill 装了哪些/没装哪些、没装的候选、怎么撤销（删目录/删块/恢复 `.bak`/卸载命令）、是否要重启。
 
 ## 避坑
 
@@ -131,6 +145,9 @@ gh search repos "<能力词> cli" --limit 20 --sort stars \
 - 装前可用 `/free-tools/skill-checker` 看 GitHub skill 能做什么、能碰什么；MCP 配置/客户端位置可查 `/clients` 与 `/free-tools/mcp-config-generator`。
 - GitHub 搜索别只看 star：agent-first 信号、最近提交、README 可安装性都要看；过滤 awesome 列表/教程。
 - 库/插件引入前看依赖重量、许可证、运行时版本与供应链风险；能用轻量 skill/CLI 解决就别引入重依赖。
+- 装能力别漏原仓库/工具自带 skill：先查 `skills/`、`SKILL.md`、`.claude/skills`、`.agents/skills` 和 `<tool> skills list/install`；仓库目录名和 CLI 名可能不同（OfficeCLI `officecli-docx`→`word`）。
+- 官方 skill 也可能与现有 skill 重叠/重复（如 OfficeCLI `excel` vs `xlsx`）；默认不要悄悄双装，先说明再让用户选。
+- `officecli skills install` 默认只装 base，专项要 `load_skill` 或 `skills install <name>`；别以为安装主工具就自动带上全部 skill（本仓库 `set-officecli` 已按用户偏好默认全装）。
 - CLI 安装前先读 README，优先官方推荐方式；装后跑 `--help`/`--version`；不支持的平台明确说。
 - X/社区信号只作线索，必须回 GitHub/ai-powered 核实；`last30days` 不可用就注明跳过。
 - 别重复装：先查本机已有（`find-skills`、同类 skill、已配 MCP）。

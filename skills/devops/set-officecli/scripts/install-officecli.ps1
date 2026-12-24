@@ -1,16 +1,19 @@
-# Install/update OfficeCLI and its official agent skill on Windows.
+# Install/update OfficeCLI, its base skill and all 10 specialized agent skills on Windows.
 #
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File install-officecli.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File install-officecli.ps1 -ProxyUrl http://127.0.0.1:7897
 #   powershell -NoProfile -ExecutionPolicy Bypass -File install-officecli.ps1 -Version v1.0.166
-#   ... -LocalBinary C:\path\to\officecli-win-x64.exe -SkipSkills / -SkipSmoke
+#   ... -LocalBinary C:\path\to\officecli-win-x64.exe -SkipExtraSkills / -SkipSkills / -SkipSmoke
 #
 # Behavior:
 #   - Resolves the latest GitHub release (or -Version), downloads asset + SHA256SUMS.
 #   - Verifies SHA256, backs up an existing binary, installs to ~/.local/bin.
 #   - Ensures ~/.local/bin is on the user PATH.
-#   - Runs `officecli --version` and `officecli skills install` (all detected agents).
+#   - Runs `officecli --version`.
+#   - Runs `officecli skills install` (base) and installs all 10 specialized skills
+#     (pptx, word, excel, word-form, morph-ppt, morph-ppt-3d, pitch-deck,
+#     academic-paper, data-dashboard, financial-model); -SkipExtraSkills skips the 10.
 #   - Runs scripts/smoke-officecli.ps1 (docx / xlsx / pptx).
 #   - ASCII-only output for Windows PowerShell 5.1 compatibility.
 
@@ -18,6 +21,7 @@ param(
   [string] $Version = '',
   [string] $ProxyUrl = '',
   [string] $LocalBinary = '',
+  [switch] $SkipExtraSkills,
   [switch] $SkipSkills,
   [switch] $SkipSmoke
 )
@@ -28,6 +32,7 @@ $homeDir = $env:USERPROFILE
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $warnings = @()
 $repo = 'iOfficeAI/OfficeCLI'
+$extraSkills = @('pptx', 'word', 'excel', 'word-form', 'morph-ppt', 'morph-ppt-3d', 'pitch-deck', 'academic-paper', 'data-dashboard', 'financial-model')
 
 function Get-SystemProxyUrl {
   try {
@@ -166,6 +171,17 @@ if ($SkipSkills) {
   $skillCode = $LASTEXITCODE
   $skillOut | ForEach-Object { Write-Output ('skills: ' + [string]$_) }
   if ($skillCode -ne 0) { $warnings += 'officecli skills install failed' }
+
+  if ($SkipExtraSkills) {
+    Write-Output 'extra skills: skipped (-SkipExtraSkills)'
+  } else {
+    foreach ($extraSkill in $extraSkills) {
+      $extraOut = & $target skills install $extraSkill 2>&1
+      $extraCode = $LASTEXITCODE
+      $extraOut | ForEach-Object { Write-Output ('skills[' + $extraSkill + ']: ' + [string]$_) }
+      if ($extraCode -ne 0) { $warnings += ('officecli skills install failed: ' + $extraSkill) }
+    }
+  }
 }
 
 if ($SkipSmoke) {
