@@ -20,6 +20,7 @@
     "./skills/devops/set-dsh-tui",
     "./skills/devops/set-engram",
     "./skills/devops/set-excel",
+    "./skills/devops/set-officecli",
     "./skills/devops/set-lightpanda",
     "./skills/devops/set-mindlm",
     "./skills/devops/set-openmausbot",
