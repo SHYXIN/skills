@@ -533,7 +533,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **where-am-i-wx** — 迷路就喊"where am i"——画出当前任务/对话的决策地图：走到哪了、还有什么路、每步该懂什么。
 
 - **ai-daily-brief** — 一次性生成「AI HOT 每日新闻 + GitHub 热门仓库 + Star History 月报」中文简报。用户说"今天AI圈新闻""AI每日简报""AI HOT""github热门仓库""AI圈动态"时使用。AI 新闻走 aihot.news 匿名只读 API，GitHub trending 走 github.com/trending（WebFetch），Star History 走其 newsletter RSS，均免 API Key。支持「今天(24h)」「本周(7d)」「最热(hot-topics)」三种模式。
-- **find-capability** — 任务缺少工具/能力时自动去 ai-powered 与 GitHub 找替代：先查本机已装与现有技能，ai-powered 搜 MCP/Skill，gh search repos 搜 GitHub CLI（按 star、活跃度与 agent 友好度筛），必要时用 last30days 补最近 30 天 X/社区信号；给出 2-3 个候选和推荐，经用户确认后按客户端落地安装（skill 走 cn-skills/npx skills，MCP 写配置，CLI 走 README 官方方式并验证）。当当前 agent 做不了某一步——没有对应 CLI/工具/依赖、没有可用 MCP、没有合适的 skill、需要访问没有 API 的数据、现有工具报错或能力不够，或用户问「有没有 X 的工具/能不能做 Y/有什么替代品」时自动加载。不用于能力已具备的普通编码或改 bug 任务。
+- **find-capability** — 任务缺少工具/能力时自动去 ai-powered 与 GitHub 找替代（不局限 CLI：MCP server、Agent Skill、AI Agent、AI 工具、CLI、库/SDK、插件、API/云服务、Prompt 等都可以）：先查本机已装与现有技能，ai-powered MCP 搜 MCP/Skill（并用网站筛选 Platform/Pricing/Runs/Skills 等维度缩小范围），GitHub 搜未被收录的 CLI/库/插件/MCP/Skill（按 star、活跃度与 agent 友好度筛），必要时用 last30days 补最近 30 天 X/社区信号；给出 2-3 个候选和推荐，经用户确认后按客户端落地安装（skill 走 cn-skills/npx skills，MCP 写配置，CLI/库按 README 官方方式并验证）。当当前 agent 做不了某一步——没有对应 CLI/工具/依赖、没有可用 MCP、没有合适的 skill、需要访问没有 API 的数据、现有工具报错或能力不够，或用户问「有没有 X 的工具/能不能做 Y/有什么替代品」时自动加载。不用于能力已具备的普通编码或改 bug 任务。
 - **dsh-plugin-brief** — 一次性生成「DSH 插件动态 + 周下载热榜」中文简报。用户说"DSH插件新闻""DSH插件动态""dsh插件热榜""最近有什么新插件""插件市场有什么新的"时使用。动态走 awesome-dsh-plugin 目录 index.json（三镜像源轮询），热榜走 npm 官方下载量 API，均免 API Key、匿名只读。支持「今天(24h)」「本周(7d，默认)」「30天」三种窗口。ai-daily-brief 的姊妹篇。
 
 - **upward-networking** — 设计真诚、克制、可执行的向上社交和高价值关系经营动作，支持邀约、请教、跟进、复盘，以及可选的 Obsidian 笔记草稿。想走向上社交流程时手动调用（/upward-networking）。
