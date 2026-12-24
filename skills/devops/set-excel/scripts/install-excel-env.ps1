@@ -1,4 +1,4 @@
-# Install Excel prerequisites for learn-kit: Python packages + Anthropic xlsx skill.
+# Install generic Excel prerequisites: Python packages + Anthropic xlsx skill (learn-kit attachments/poster also use them).
 #
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File install-excel-env.ps1

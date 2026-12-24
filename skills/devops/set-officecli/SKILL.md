@@ -1,12 +1,12 @@
 ---
 name: set-officecli
-description: "在一台新机器上安装/升级 OfficeCLI（AI 友好的 .docx/.xlsx/.pptx 命令行工具：单二进制、无需安装 Office）：检测现有安装 → 从 GitHub Releases 下载 Windows x64/ARM64 或指定版本（SHA256 校验）→ 安装到 ~/.local/bin 并确保 PATH → 运行 officecli skills install 给检测到的 agent 装官方 base officecli 技能 → 默认再装 10 个官方专项 skill（word/excel/pptx/word-form/data-dashboard/financial-model/academic-paper/pitch-deck/morph-ppt/morph-ppt-3d；-SkipExtraSkills 可只装 base）→ 跑 docx/xlsx/pptx 冒烟（创建、读回、公式求值、validate）。不默认注册 MCP、不装 MarkItDown、不改 learn-kit 的 openpyxl 依赖。用户手动调用（/set-officecli）。换新电脑准备办公文档 CLI、或升级 OfficeCLI 时用。"
+description: "在一台新机器上安装/升级 OfficeCLI（AI 友好的 .docx/.xlsx/.pptx 命令行工具：单二进制、无需安装 Office）：检测现有安装 → 从 GitHub Releases 下载 Windows x64/ARM64 或指定版本（SHA256 校验）→ 安装到 ~/.local/bin 并确保 PATH → 运行 officecli skills install 给检测到的 agent 装官方 base officecli 技能 → 默认再装 10 个官方专项 skill（word/excel/pptx/word-form/data-dashboard/financial-model/academic-paper/pitch-deck/morph-ppt/morph-ppt-3d；-SkipExtraSkills 可只装 base）→ 跑 docx/xlsx/pptx 冒烟（创建、读回、公式求值、validate）。不默认注册 MCP、不装 MarkItDown。用户手动调用（/set-officecli）。换新电脑准备办公文档 CLI、或升级 OfficeCLI 时用。"
 disable-model-invocation: true
 ---
 
 # Set OfficeCLI（新机器先备好 Office 文档 CLI）
 
-给新电脑安装 OfficeCLI（[iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)，Apache-2.0），并装好官方 base `officecli` 技能与全部 10 个专项技能。**不默认注册 MCP，不装 MarkItDown，不改 learn-kit 的 openpyxl 依赖。**
+给新电脑安装 OfficeCLI（[iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)，Apache-2.0），并装好官方 base `officecli` 技能与全部 10 个专项技能。**不默认注册 MCP，不装 MarkItDown。**
 
 ## 装什么 / 不装什么
 
@@ -18,7 +18,7 @@ set-officecli {
             academic-paper / pitch-deck / morph-ppt / morph-ppt-3d
             -SkipExtraSkills 只装 base；-SkipSkills 跳过全部 skill
   验收: officecli --version + scripts/smoke-officecli.ps1（docx / xlsx / pptx）
-  不默认做: MCP 注册（officecli mcp <agent>）、MarkItDown、learn-kit 迁移
+  不默认做: MCP 注册（officecli mcp <agent>）、MarkItDown
 }
 ```
 
@@ -69,7 +69,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.agents\sk
 
 ## Step 3：MCP 与官方专项 skills
 
-- 默认安装 base `officecli` + 全部 10 个专项 skill；这比官方 `officecli install`（只装 base）更全，按用户偏好“skill 都带上”。
+- 默认安装 base `officecli` + 全部 10 个专项 skill。
 - 不注册 MCP；需要时另跑 `officecli mcp <agent>`（如 `claude`、`codex`、`dsh`），再重启对应 agent。
 - 10 个专项 skill 分组：
 
@@ -84,8 +84,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.agents\sk
 
 ## Step 4：与 learn-kit 的关系
 
-- learn-kit 的 `build_pack.py` / `verify_pack.py` 仍硬依赖 openpyxl，附件抓取仍需 bs4/markdownify；**OfficeCLI 不能直接替换这些 Python 依赖**。
-- 未来若要迁移 learn-kit 到 OfficeCLI，属于单独评估：需重写生成器/校验器并回归 14 张表、公式、图表、超链接；本技能不自动改 learn-kit。
+- learn-kit 的 `build_pack.py` / `verify_pack.py` 依赖 OfficeCLI 生成/校验 xlsx；新机器跑 `/learn-kit` 前先装好本技能。
+- `fetch_attachments.py` 需要 bs4/markdownify（由 `/set-excel` 的 Python 库提供）；海报 PNG 可由生成器直接嵌入；`xlsx` 技能是日常 Excel 任务的规范手册。
 
 ## 排障速查
 
@@ -111,6 +111,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.agents\sk
 ## 来源与实测
 
 - 项目：https://github.com/iOfficeAI/OfficeCLI （Apache-2.0，release `v1.0.166`）
-- `officecli skills list`：10 个专项 `pptx / word / excel / word-form / morph-ppt / morph-ppt-3d / pitch-deck / academic-paper / data-dashboard / financial-model`；官方 `officecli install` 只装 base，本技能按用户选择默认全装。
-- 2026-12-24 实测：本机实跑安装脚本后 `officecli skills list` 的 10 个专项全部 `[installed]`（7 个检测到的 agent；base 在 `officecli` 目录，专项目录多为 `officecli-*`）；`officecli load_skill word` 在未安装专项时也能返回完整规则。
-- 2026-12-24 本机实测：Windows x64；`officecli-win-x64.exe` SHA256 与 `SHA256SUMS` 一致；`officecli skills install` 装到 7 个检测到的 agent；smoke 的 docx/xlsx/pptx 均通过，`=SUM(B2:B2)` 自动求值为 90。
+- `officecli skills list`：10 个专项 `pptx / word / excel / word-form / morph-ppt / morph-ppt-3d / pitch-deck / academic-paper / data-dashboard / financial-model`。

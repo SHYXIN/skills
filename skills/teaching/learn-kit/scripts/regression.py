@@ -129,7 +129,7 @@ def main() -> int:
             prepare_case(out_dir, local_targets, with_poster, poster_name)
             xlsx = out_dir / "regression.xlsx"
 
-            build = run([sys.executable, str(BUILD_PACK), str(SPEC_PATH), "--out", str(out_dir), "--name", xlsx.name, "--verify"])
+            build = run([sys.executable, str(BUILD_PACK), str(SPEC_PATH), "--out", str(out_dir), "--name", xlsx.name])
             if build.returncode != 0 or not xlsx.is_file():
                 raise RuntimeError(
                     f"[{case_name}] build_pack.py failed (exit {build.returncode})\n"

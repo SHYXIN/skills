@@ -457,7 +457,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **learn-by-minimal** — 用「定位 → 最小实例 → 逐部件扩展 → 全景可视化」的方法，带用户学会任何可拆解的知识或系统。当用户想学某个框架/库/算法/协议/业务流程/概念，并希望从最小可运行或可体验的 demo 起步、一步步搞懂每个部件、最后看到整体结构时使用。触发词：「教我 XXX」「用最小 demo 学一下 XXX」「从零带我学 XXX」「一步步学 XXX」「最小实例学 XXX」「learn-by-minimal XXX」。也适用于「我想搞懂 React/Vue/TCP/快速排序/下单链路…是怎么搭起来的」这类诉求。非适用：纯事实查询、代码调试、一次性问答、无需结构化渐进学习的简单问题。
 
 
-- **learn-kit** — 把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 生成 14/15 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、verify_pack.py、package_zip.py、pack-schema 参考与 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。
+- **learn-kit** — 把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 调用 OfficeCLI 生成 14/15 个工作表（公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），scripts/verify_pack.py 同样用 OfficeCLI 读回校验；用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、package_zip.py、pack-schema 参考与样例。新电脑先 /set-officecli + /set-mindlm，附件抓取/海报另需 /set-excel 的 Python 库。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。
 - **mental-map** — 领域地图师：攻克概念型学科的三阶段学习法——全量灌料（材料清单确认制）→ 画地图（专家心智模型 + 根本性分歧 + 共识/开放问题，产出独立可复习的 map.md）→ 自测陪练（鉴别题逐题问答，答错触发追问纠错）。触发词：「帮我攻克」「画出这个领域的地图」「48小时学完」「mental-map」。不适用于实操型技能和单点概念澄清。
 
 - **learn-by-doing** — 项目驱动式技能学习：通过做出一个真实东西来习得实操技能（学 Rust、学 K8s、学某框架）。Agent 负责设计与写码并逐段讲解，用户带着「看懂每个动作」的目标旁观学习，每阶段以一个亲手小改动验收（可查资料，代码自己敲）。触发词：「带我做项目学 X」「learn-by-doing」「用项目带学」「我想做出来一个 X」 。不适用于概念型学科的地图式理解（那是灌料+心智模型的领地）。
@@ -581,8 +581,8 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 - **gitlab-runner-provision** — 从一台新机器开始，完成「SSH 免登录 → 安装 Docker → 安装/注册 GitLab Runner → 最小 CI/CD 成功」的全流程引导。半自动：SKILL.md 给出步骤与命令模板，scripts/ 提供检测/配置/校验脚本，用户只需提供机器地址与 GitLab token。当用户说"配 runner"、"新机器装 gitlab runner"、"给 gitlab 加个 runner"、"跑通 CICD"时触发。
 
 - **set-openmausbot** — 在一台有 Docker 的 Linux 服务器上从零部署 OpenMausBot（开源 AI bot 车队聊天壳），并出公网 HTTPS 地址。覆盖：镜像离线搬运（服务器直连 ghcr.io 超时时）、邮箱验证码登录（QQ 码易混淆推荐 Gmail）、容器常驻启动、cloudflared 二进制手动落位（大文件下载被掐时）、设备配对（每个新设备一次）、OpenAI-compat 引擎接入（直写 config.json）、BYO-VPS 云端电脑（bot 的 Computer 容器跑本服务器，含老内核补丁）、端到端验收。用户手动调用（/set-openmausbot）。
-- **set-excel** — 在一台新机器上把 Excel 相关能力准备好（learn-kit 的前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown、pillow；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。换新电脑跑 /learn-kit 之前先跑本技能，或补装/更新 xlsx 技能与 Python Excel 库时用。
-- **set-officecli** — 在一台新机器上安装/升级 OfficeCLI（AI 友好的 .docx/.xlsx/.pptx 命令行工具：单二进制、无需安装 Office）：检测现有安装 → 从 GitHub Releases 下载 Windows x64/ARM64 或指定版本（SHA256 校验）→ 安装到 ~/.local/bin 并确保 PATH → 运行 officecli skills install 给检测到的 agent 装官方 base officecli 技能 → 默认再装 10 个官方专项 skill（word/excel/pptx/word-form/data-dashboard/financial-model/academic-paper/pitch-deck/morph-ppt/morph-ppt-3d；-SkipExtraSkills 可只装 base）→ 跑 docx/xlsx/pptx 冒烟（创建、读回、公式求值、validate）。不默认注册 MCP、不装 MarkItDown、不改 learn-kit 的 openpyxl 依赖。用户手动调用（/set-officecli）。换新电脑准备办公文档 CLI、或升级 OfficeCLI 时用。
+- **set-excel** — 在一台新机器上把 Excel 相关能力准备好（通用 Excel 任务与 learn-kit 的附件/海报前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown、pillow；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。补装/更新 xlsx 技能或 Python Excel 库，或为 learn-kit 准备附件抓取/海报依赖时用。
+- **set-officecli** — 在一台新机器上安装/升级 OfficeCLI（AI 友好的 .docx/.xlsx/.pptx 命令行工具：单二进制、无需安装 Office）：检测现有安装 → 从 GitHub Releases 下载 Windows x64/ARM64 或指定版本（SHA256 校验）→ 安装到 ~/.local/bin 并确保 PATH → 运行 officecli skills install 给检测到的 agent 装官方 base officecli 技能 → 默认再装 10 个官方专项 skill（word/excel/pptx/word-form/data-dashboard/financial-model/academic-paper/pitch-deck/morph-ppt/morph-ppt-3d；-SkipExtraSkills 可只装 base）→ 跑 docx/xlsx/pptx 冒烟（创建、读回、公式求值、validate）。不默认注册 MCP、不装 MarkItDown。用户手动调用（/set-officecli）。换新电脑准备办公文档 CLI、或升级 OfficeCLI 时用。
 - **set-lightpanda** — 在一台有 Docker + Nginx 的 Linux 服务器上部署 Lightpanda Browser（Zig 写的 headless 浏览器，专为 AI agent 设计）的 MCP 服务，并接入本机 agent CLI。覆盖：镜像离线搬运（服务器直连 Docker Hub 慢时本地中转）、MCP-only 容器启动、Nginx 反代（硬编码 Host 校验坑：域名必须改写 Host 头）、IP 白名单（MCP 无鉴权时的唯一防线）、codebuddy/claude mcp add 接入、端到端验收、镜像升级。用户手动调用（/set-lightpanda）。
 - **set-mindlm** — 在本机安装/配置 Mindlm MCP（mindlm-mcp：本地 stdio MCP server + CLI，把纯文本 / 网页 URL / PDF 转成 Markdown 大纲并导出单文件离线 HTML 思维导图；4 工具 text_to_mindmap / url_to_mindmap / pdf_to_mindmap / export_mindmap；零 API key 默认 client 模式、CLI 默认 heuristic、设 key 可切 llm 模式；Node ≥ 22.12，npm 包 v0.1.1，MIT）并接入 DSH（dsh-tui / web 的 cordis.patch.yml，stdio 用 node.exe + dist/cli.js serve 绕开 Windows npx .cmd 坑）、Claude Code（user 作用域）、Codex、CodeBuddy，统一 MINDMAP_OUTPUT_DIR 输出目录；含 MCP JSON-RPC 冒烟脚本、CLI 速查、限制与安全，以及回滚。用户手动调用（/set-mindlm）。换新机器装/接 Mindlm MCP、DSH 里没有 mcp__mindlm__* 工具、或想把 PDF/网页/文档一键转思维导图时用。
 - **set-ai-powered** — 把 ai-powered.com（AI 工具 / Agent / MCP / Skill 目录）接进 DSH（DeepSeek Harness）并教 agent 用它找工具：远程 MCP server https://ai-powered.com/api/mcp（streamable-http、无需认证、4 个工具 search_directory / get_listing / get_install_config / get_server_status），写各 profile 的 cordis.patch.yml（幂等检查 / 备份 / dump-config 校验 / 重启生效 / 回滚）；含代理坑实测解法——DSH 的 Node 不读 Windows 系统代理，直连 ai-powered.com 不稳定会报 mcp-client(ai-powered): server is disconnected，需在 $DSH_HOME/.env 写 HTTPS_PROXY/HTTP_PROXY/NO_PROXY（dsh-http-proxy 启动时读取），内网域名走 NO_PROXY；并注明 mcp.so 已弃用。Use when 用户要接/换 ai-powered MCP、在 DSH 里找 AI 工具或 MCP server、问 ai-powered 怎么配、遇到 ai-powered server disconnected。手动调用（/set-ai-powered）。
@@ -657,7 +657,7 @@ skills/
 │   ├── socratic-tutor/
 │   ├── eli5-zh/
 │   ├── learn-by-minimal/
-│   ├── learn-kit/    # 主题→思维导图+Excel 学习包（盲区自测/学习路线/练习/图表/链接/仪表盘）
+│   ├── learn-kit/    # 主题→思维导图+Excel 学习包（OfficeCLI 生成/校验；盲区自测/路线/练习/图表/链接/仪表盘）
 │   ├── mental-map/
 │   └── learn-by-doing/
 ├── kazik/             # 卡兹克 Prompt 合集（12 个方法 skill + 每日认知拓展）
@@ -754,7 +754,7 @@ skills/
 │   ├── gitlab/  # GitLab 平台操作（MR 生命周期 / API·pipeline·tag·分支保护·凭据 / reviewer·assignee / glab→curl 兜底）
 │   ├── npm-publish/  # npm 发包：publishConfig 钉源 + 设备授权登录 + passkey 2FA + 发前预检 + 排障（TOTP 已停用）
 │   ├── set-openmausbot/  # OpenMausBot 服务器部署（镜像离线搬运→登录→隧道→配对→引擎→验收）
-│   ├── set-excel/    # 新机 Excel 前置：Python 库（openpyxl/pandas/xlsxwriter/markitdown）+ 官方 xlsx 技能
+│   ├── set-excel/    # 通用 Excel 技能与 learn-kit 附件/海报前置：Python 库 + 官方 xlsx 技能（learn-kit xlsx 已改用 OfficeCLI）
 │   ├── set-officecli/  # 新机 OfficeCLI：release+SHA256 → ~/.local/bin → base+10 专项 skill → docx/xlsx/pptx 冒烟
 │   ├── set-lightpanda/  # Lightpanda Browser MCP 服务器部署（镜像搬运→容器→Nginx 反代+白名单→接入→验收→升级）
 │   ├── set-mindlm/  # Mindlm MCP 安装/接入（DSH/Claude/Codex/CodeBuddy）+ JSON-RPC 冒烟

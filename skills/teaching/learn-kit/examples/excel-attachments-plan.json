@@ -4,7 +4,7 @@
     "module": "表格基础与数据规范",
     "title": "Microsoft Excel 帮助与学习（官方）",
     "url": "https://support.microsoft.com/zh-cn/excel",
-    "use": "遇到任何 Excel 基础问题先从这里查；附件为网页 PDF 快照",
+    "use": "遇到任何 Excel 基础问题先从这里查；附件为网页 Markdown 快照",
     "kind": "md",
     "filename": "A1_微软官方Excel帮助"
   },
@@ -13,7 +13,7 @@
     "module": "表格基础与数据规范",
     "title": "ExcelJet Keyboard Shortcuts",
     "url": "https://exceljet.net/keyboard-shortcuts",
-    "use": "按 Windows / Mac 查快捷键；附件为网页 PDF 快照",
+    "use": "按 Windows / Mac 查快捷键；附件为网页 Markdown 快照",
     "kind": "md",
     "filename": "A2_ExcelJet快捷键速查"
   },

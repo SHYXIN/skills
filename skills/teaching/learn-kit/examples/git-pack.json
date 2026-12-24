@@ -1,0 +1,886 @@
+{
+  "slug": "git",
+  "title": "Git 版本控制速通",
+  "subtitle": "从第一次提交到分支协作 · 轻量速通版",
+  "duration": "约 1.5–2 小时",
+  "description": "用「工作区 → 暂存区 → 本地仓库 → 远程仓库」走完一轮 Git 协作：先测再学、按路线练习、用图表和示意图理解，最后用前后测对比进步。",
+  "version": "1.0",
+  "generated": "2026-12-24",
+  "output_name": "Git版本控制速通-学习包.xlsx",
+  "mindmap_file": "Git版本控制速通-学习地图.html",
+  "quickref_title": "命令速查",
+  "local_links": [],
+  "modules": [
+    {
+      "id": "M1",
+      "name": "Git 基础与初始化",
+      "goal": "理解版本控制与 Git 的三个区域，完成首次配置和初始化",
+      "topics": [
+        "分布式版本控制",
+        "工作区 / 暂存区 / 仓库",
+        "user.name 与 user.email",
+        "git init"
+      ],
+      "practice": "初始化一个练习仓库并完成第一次提交",
+      "minutes": 15
+    },
+    {
+      "id": "M2",
+      "name": "提交与历史",
+      "goal": "能暂存改动、写出清晰的提交信息并查看历史",
+      "topics": [
+        "git add",
+        "git commit",
+        "git log --oneline",
+        "git diff",
+        "git show"
+      ],
+      "practice": "修改文件、查看 diff，并提交两次不同改动",
+      "minutes": 20
+    },
+    {
+      "id": "M3",
+      "name": "分支与合并",
+      "goal": "能创建分支、切换分支并处理合并冲突",
+      "topics": [
+        "git switch -c",
+        "git merge",
+        "冲突解决",
+        "rebase 的适用场景"
+      ],
+      "practice": "创建 feature 分支并与主分支合并",
+      "minutes": 20
+    },
+    {
+      "id": "M4",
+      "name": "远程协作",
+      "goal": "能关联远程仓库、拉取更新和推送本地提交",
+      "topics": [
+        "git remote",
+        "git fetch 与 git pull",
+        "git push -u",
+        "Pull Request / Merge Request"
+      ],
+      "practice": "把本地仓库推送到远端并同步一次更新",
+      "minutes": 20
+    },
+    {
+      "id": "M5",
+      "name": "撤销与回退",
+      "goal": "知道不同撤销手段的风险与适用场景",
+      "topics": [
+        "git restore",
+        "git restore --staged",
+        "git revert",
+        "git reset --hard 的风险",
+        "git stash"
+      ],
+      "practice": "分别撤销一次未暂存改动、暂存改动和已提交改动",
+      "minutes": 15
+    },
+    {
+      "id": "M6",
+      "name": "工作流实战",
+      "goal": "用分支、提交信息、PR 与标签完成一个小协作流程",
+      "topics": [
+        "提交信息规范",
+        "分支命名",
+        "PR / MR",
+        "版本标签",
+        "git clean"
+      ],
+      "practice": "按 feature 分支 → 提交 → PR → 合并 → 打标签走一遍",
+      "minutes": 20
+    }
+  ],
+  "pretest": [
+    {
+      "id": "Q1",
+      "module": "Git 基础与初始化",
+      "question": "Git 属于哪一类工具？",
+      "options": {
+        "A": "分布式版本控制系统",
+        "B": "关系型数据库",
+        "C": "文本编辑器",
+        "D": "包管理器"
+      },
+      "answer": "A",
+      "explain": "Git 用于记录文件版本并支持多人协作。"
+    },
+    {
+      "id": "Q2",
+      "module": "Git 基础与初始化",
+      "question": "第一次使用 Git 时通常优先配置什么？",
+      "options": {
+        "A": "数据库端口",
+        "B": "用户名和邮箱",
+        "C": "代理密码",
+        "D": "编辑器主题"
+      },
+      "answer": "B",
+      "explain": "每笔提交会记录 author，先配置 user.name / user.email。"
+    },
+    {
+      "id": "Q3",
+      "module": "Git 基础与初始化",
+      "question": "Git 的三个核心区域不包括下面哪项？",
+      "options": {
+        "A": "工作区",
+        "B": "暂存区",
+        "C": "编译缓存区",
+        "D": "本地仓库"
+      },
+      "answer": "C",
+      "explain": "Git 的三个核心区域是工作区、暂存区和本地仓库。"
+    },
+    {
+      "id": "Q4",
+      "module": "提交与历史",
+      "question": "查看简洁提交历史常用哪个命令？",
+      "options": {
+        "A": "git status",
+        "B": "git diff",
+        "C": "git init",
+        "D": "git log --oneline"
+      },
+      "answer": "D",
+      "explain": "--oneline 把每笔提交压缩成一行。"
+    },
+    {
+      "id": "Q5",
+      "module": "提交与历史",
+      "question": "暂存区的主要作用是什么？",
+      "options": {
+        "A": "挑选下一次提交要包含的改动",
+        "B": "永久保存远程代码",
+        "C": "自动删除历史",
+        "D": "编译程序"
+      },
+      "answer": "A",
+      "explain": "git add 把改动放入暂存区，git commit 才真正提交。"
+    },
+    {
+      "id": "Q6",
+      "module": "提交与历史",
+      "question": "哪个命令查看工作区与暂存区的差异？",
+      "options": {
+        "A": "git log",
+        "B": "git diff",
+        "C": "git branch",
+        "D": "git remote"
+      },
+      "answer": "B",
+      "explain": "git diff 默认显示未暂存的改动。"
+    },
+    {
+      "id": "Q7",
+      "module": "分支与合并",
+      "question": "创建并切换到新分支用哪个命令？",
+      "options": {
+        "A": "git merge <name>",
+        "B": "git branch <name>",
+        "C": "git switch -c <name>",
+        "D": "git remote add <name>"
+      },
+      "answer": "C",
+      "explain": "git switch -c 会创建分支并立即切换过去。"
+    },
+    {
+      "id": "Q8",
+      "module": "分支与合并",
+      "question": "把某个分支合并进当前分支用哪个命令？",
+      "options": {
+        "A": "git switch <branch>",
+        "B": "git clone <branch>",
+        "C": "git tag <branch>",
+        "D": "git merge <branch>"
+      },
+      "answer": "D",
+      "explain": "先切到目标分支，再 git merge 要合并的分支。"
+    },
+    {
+      "id": "Q9",
+      "module": "分支与合并",
+      "question": "合并发生冲突时，正确的第一步是什么？",
+      "options": {
+        "A": "打开冲突文件并手动解决冲突",
+        "B": "直接删除整个仓库",
+        "C": "强制推送覆盖远端",
+        "D": "重新安装 Git"
+      },
+      "answer": "A",
+      "explain": "解决冲突后 git add，再完成合并提交。"
+    },
+    {
+      "id": "Q10",
+      "module": "远程协作",
+      "question": "把本地提交推送到远程仓库用哪个命令？",
+      "options": {
+        "A": "git pull",
+        "B": "git push",
+        "C": "git clone",
+        "D": "git fetch"
+      },
+      "answer": "B",
+      "explain": "git push 把本地提交同步到远端。"
+    },
+    {
+      "id": "Q11",
+      "module": "远程协作",
+      "question": "拉取远程更新并合并到当前分支用哪个命令？",
+      "options": {
+        "A": "git push",
+        "B": "git tag",
+        "C": "git pull",
+        "D": "git init"
+      },
+      "answer": "C",
+      "explain": "git pull 约等于 git fetch + git merge。"
+    },
+    {
+      "id": "Q12",
+      "module": "远程协作",
+      "question": "git fetch 和 git pull 的关键区别是什么？",
+      "options": {
+        "A": "pull 只获取不合并",
+        "B": "两者完全相同",
+        "C": "fetch 会删除本地提交",
+        "D": "fetch 只获取远程更新，不自动合并"
+      },
+      "answer": "D",
+      "explain": "fetch 适合先检查远端变化，再决定是否合并。"
+    },
+    {
+      "id": "Q13",
+      "module": "撤销与回退",
+      "question": "撤销工作区中尚未暂存的改动用哪个命令？",
+      "options": {
+        "A": "git restore <file>",
+        "B": "git reset --hard",
+        "C": "git revert <commit>",
+        "D": "git commit --amend"
+      },
+      "answer": "A",
+      "explain": "git restore 默认恢复工作区文件。"
+    },
+    {
+      "id": "Q14",
+      "module": "撤销与回退",
+      "question": "生成一笔新提交来抵消旧提交用哪个命令？",
+      "options": {
+        "A": "git reset --soft",
+        "B": "git revert <commit>",
+        "C": "git restore",
+        "D": "git stash"
+      },
+      "answer": "B",
+      "explain": "revert 不改写历史，适合已推送的提交。"
+    },
+    {
+      "id": "Q15",
+      "module": "撤销与回退",
+      "question": "临时保存未提交改动用哪个命令？",
+      "options": {
+        "A": "git tag",
+        "B": "git clone",
+        "C": "git stash",
+        "D": "git clean"
+      },
+      "answer": "C",
+      "explain": "git stash 把当前改动暂存起来，稍后可以恢复。"
+    }
+  ],
+  "posttest": [
+    {
+      "id": "Q1",
+      "module": "Git 基础与初始化",
+      "question": "Git 的一次提交对象通常包含什么？",
+      "options": {
+        "A": "文件快照、作者、时间和提交说明等",
+        "B": "只包含文件名",
+        "C": "只包含远程地址",
+        "D": "只包含分支名"
+      },
+      "answer": "A",
+      "explain": "提交是 Git 历史中的基本快照单元。"
+    },
+    {
+      "id": "Q2",
+      "module": "Git 基础与初始化",
+      "question": "`.gitignore` 的用途是什么？",
+      "options": {
+        "A": "删除整个仓库",
+        "B": "忽略不应纳入版本控制的文件",
+        "C": "加密提交内容",
+        "D": "自动合并分支"
+      },
+      "answer": "B",
+      "explain": "把构建产物、密钥和缓存等写进 .gitignore。"
+    },
+    {
+      "id": "Q3",
+      "module": "提交与历史",
+      "question": "`git status` 主要显示什么？",
+      "options": {
+        "A": "所有历史提交的完整 diff",
+        "B": "远端所有分支列表",
+        "C": "工作区与暂存区的当前状态",
+        "D": "编辑器配置"
+      },
+      "answer": "C",
+      "explain": "status 是操作前确认状态的首选命令。"
+    },
+    {
+      "id": "Q4",
+      "module": "提交与历史",
+      "question": "查看某次提交具体改动用哪个命令？",
+      "options": {
+        "A": "git branch",
+        "B": "git remote",
+        "C": "git init",
+        "D": "git show <commit>"
+      },
+      "answer": "D",
+      "explain": "git show 显示提交元信息和改动。"
+    },
+    {
+      "id": "Q5",
+      "module": "分支与合并",
+      "question": "解决合并冲突后，通常还需要做什么？",
+      "options": {
+        "A": "git add 冲突文件并提交合并结果",
+        "B": "删除整个仓库",
+        "C": "必须先 force push",
+        "D": "重启操作系统"
+      },
+      "answer": "A",
+      "explain": "git 会把冲突标记留在文件里，解决后需暂存并提交。"
+    },
+    {
+      "id": "Q6",
+      "module": "分支与合并",
+      "question": "rebase 的主要作用是什么？",
+      "options": {
+        "A": "删除远程仓库",
+        "B": "把一串提交重放到另一条基线之上",
+        "C": "创建版本标签",
+        "D": "克隆仓库"
+      },
+      "answer": "B",
+      "explain": "rebase 能整理线性历史，但不要改写已共享的历史。"
+    },
+    {
+      "id": "Q7",
+      "module": "分支与合并",
+      "question": "什么时候应特别避免使用 rebase？",
+      "options": {
+        "A": "本地尚未推送的提交",
+        "B": "刚创建的空分支",
+        "C": "已经推送到共享分支的历史",
+        "D": "只读的文档仓库"
+      },
+      "answer": "C",
+      "explain": "改写已共享历史会影响其他协作者。"
+    },
+    {
+      "id": "Q8",
+      "module": "远程协作",
+      "question": "首次推送本地分支并建立跟踪关系，常用哪个命令？",
+      "options": {
+        "A": "git init",
+        "B": "git tag",
+        "C": "git clean",
+        "D": "git push -u origin <branch>"
+      },
+      "answer": "D",
+      "explain": "-u 设置上游跟踪，之后可直接 git push / git pull。"
+    },
+    {
+      "id": "Q9",
+      "module": "远程协作",
+      "question": "查看当前配置的远程仓库地址用哪个命令？",
+      "options": {
+        "A": "git remote -v",
+        "B": "git log",
+        "C": "git diff",
+        "D": "git status"
+      },
+      "answer": "A",
+      "explain": "git remote -v 列出 fetch 与 push 地址。"
+    },
+    {
+      "id": "Q10",
+      "module": "远程协作",
+      "question": "PR / MR 通常用于什么？",
+      "options": {
+        "A": "备份数据库",
+        "B": "合并前的代码评审与讨论",
+        "C": "安装系统依赖",
+        "D": "修改操作系统配置"
+      },
+      "answer": "B",
+      "explain": "Pull Request / Merge Request 是协作评审的载体。"
+    },
+    {
+      "id": "Q11",
+      "module": "撤销与回退",
+      "question": "`git reset --hard` 的主要风险是什么？",
+      "options": {
+        "A": "只删除远程分支",
+        "B": "只修改提交说明",
+        "C": "丢弃工作区和暂存区未保存的改动",
+        "D": "完全没有风险"
+      },
+      "answer": "C",
+      "explain": "reset --hard 会强制回退，执行前务必确认。"
+    },
+    {
+      "id": "Q12",
+      "module": "撤销与回退",
+      "question": "取消暂存但保留工作区改动用哪个命令？",
+      "options": {
+        "A": "git revert <commit>",
+        "B": "git clean -fd",
+        "C": "git commit --amend",
+        "D": "git restore --staged <file>"
+      },
+      "answer": "D",
+      "explain": "--staged 只把文件移出暂存区。"
+    },
+    {
+      "id": "Q13",
+      "module": "撤销与回退",
+      "question": "放弃所有未跟踪文件用哪个命令？",
+      "options": {
+        "A": "git clean -fd",
+        "B": "git restore .",
+        "C": "git reset --soft",
+        "D": "git commit"
+      },
+      "answer": "A",
+      "explain": "git clean -fd 会删除未跟踪文件和目录，需谨慎。"
+    },
+    {
+      "id": "Q14",
+      "module": "工作流实战",
+      "question": "一条好的提交说明应该包含什么？",
+      "options": {
+        "A": "只写一个点号",
+        "B": "这次改动的内容与原因",
+        "C": "只写日期",
+        "D": "只写作者名字"
+      },
+      "answer": "B",
+      "explain": "提交说明首先解释为什么改、改了什么。"
+    },
+    {
+      "id": "Q15",
+      "module": "工作流实战",
+      "question": "给发布版本打标签用哪个命令？",
+      "options": {
+        "A": "git branch v1.0.0",
+        "B": "git remote",
+        "C": "git tag v1.0.0",
+        "D": "git stash"
+      },
+      "answer": "C",
+      "explain": "tag 常用于标记发布点。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "git init",
+      "usage": "初始化仓库",
+      "syntax": "git init",
+      "example": "git init my-project",
+      "tip": "在项目目录执行一次即可"
+    },
+    {
+      "name": "git status",
+      "usage": "查看状态",
+      "syntax": "git status",
+      "example": "git status -sb",
+      "tip": "-sb 显示简洁分支和状态"
+    },
+    {
+      "name": "git add",
+      "usage": "暂存改动",
+      "syntax": "git add <file>",
+      "example": "git add README.md",
+      "tip": "git add . 会暂存当前目录全部改动"
+    },
+    {
+      "name": "git commit",
+      "usage": "生成提交",
+      "syntax": "git commit -m \"说明\"",
+      "example": "git commit -m \"add readme\"",
+      "tip": "提交说明写清原因"
+    },
+    {
+      "name": "git log",
+      "usage": "查看历史",
+      "syntax": "git log --oneline --graph",
+      "example": "git log --oneline -5",
+      "tip": "--graph 看分支合并"
+    },
+    {
+      "name": "git switch -c",
+      "usage": "新建并切换分支",
+      "syntax": "git switch -c <branch>",
+      "example": "git switch -c feature/login",
+      "tip": "旧命令是 git checkout -b"
+    }
+  ],
+  "practice": {
+    "title": "成员提交统计",
+    "dataset_name": "成员提交明细",
+    "table_name": "CommitData",
+    "columns": [
+      {
+        "key": "author",
+        "name": "成员",
+        "width": 12,
+        "align": "center"
+      },
+      {
+        "key": "commits",
+        "name": "提交数",
+        "width": 10,
+        "format": "0"
+      },
+      {
+        "key": "adds",
+        "name": "新增行",
+        "width": 10,
+        "format": "#,##0"
+      },
+      {
+        "key": "deletes",
+        "name": "删除行",
+        "width": 10,
+        "format": "#,##0"
+      },
+      {
+        "key": "net",
+        "name": "净增行",
+        "width": 12,
+        "format": "#,##0",
+        "formula": "=C{r}-D{r}"
+      }
+    ],
+    "rows": [
+      {
+        "author": "张三",
+        "commits": 12,
+        "adds": 480,
+        "deletes": 120
+      },
+      {
+        "author": "李四",
+        "commits": 9,
+        "adds": 320,
+        "deletes": 80
+      },
+      {
+        "author": "王五",
+        "commits": 15,
+        "adds": 620,
+        "deletes": 210
+      },
+      {
+        "author": "赵六",
+        "commits": 7,
+        "adds": 180,
+        "deletes": 40
+      },
+      {
+        "author": "陈七",
+        "commits": 11,
+        "adds": 410,
+        "deletes": 95
+      },
+      {
+        "author": "周八",
+        "commits": 5,
+        "adds": 140,
+        "deletes": 30
+      },
+      {
+        "author": "吴九",
+        "commits": 13,
+        "adds": 530,
+        "deletes": 160
+      },
+      {
+        "author": "郑十",
+        "commits": 8,
+        "adds": 260,
+        "deletes": 70
+      }
+    ],
+    "tasks": [
+      {
+        "id": "T1",
+        "task": "全部成员的提交总数",
+        "hint": "用 SUM",
+        "type": "number",
+        "expected": 80,
+        "tolerance": 0.01,
+        "number_format": "0"
+      },
+      {
+        "id": "T2",
+        "task": "新增行总数",
+        "hint": "对 C 列求和",
+        "type": "number",
+        "expected": 2940,
+        "tolerance": 0.01,
+        "number_format": "#,##0"
+      },
+      {
+        "id": "T3",
+        "task": "删除行总数",
+        "hint": "对 D 列求和",
+        "type": "number",
+        "expected": 805,
+        "tolerance": 0.01,
+        "number_format": "#,##0"
+      },
+      {
+        "id": "T4",
+        "task": "人均提交数",
+        "hint": "总提交数 ÷ 人数",
+        "type": "number",
+        "expected": 10.0,
+        "tolerance": 0.01,
+        "number_format": "0.0"
+      },
+      {
+        "id": "T5",
+        "task": "提交数最多的成员",
+        "hint": "看 B 列最大值的成员",
+        "type": "text",
+        "expected": "王五",
+        "tolerance": 0
+      }
+    ]
+  },
+  "chart_lab": {
+    "guide": [
+      {
+        "type": "折线图",
+        "fit": "看时间趋势",
+        "avoid": "比较类别占比",
+        "example": "每日提交数"
+      },
+      {
+        "type": "柱形图",
+        "fit": "比较不同成员/类别",
+        "avoid": "看连续趋势",
+        "example": "成员提交对比"
+      },
+      {
+        "type": "饼图",
+        "fit": "看整体构成",
+        "avoid": "比较接近的小差异",
+        "example": "提交类型分布"
+      }
+    ],
+    "charts": [
+      {
+        "kind": "line",
+        "label": "折线图 · 每日提交趋势",
+        "title": "每日提交趋势",
+        "headers": [
+          "日期",
+          "提交数"
+        ],
+        "rows": [
+          [
+            "周一",
+            8
+          ],
+          [
+            "周二",
+            12
+          ],
+          [
+            "周三",
+            15
+          ],
+          [
+            "周四",
+            10
+          ],
+          [
+            "周五",
+            18
+          ]
+        ],
+        "note": "横轴是日期，纵轴是提交数；看峰值和低谷。",
+        "x_title": "日期",
+        "y_title": "提交数"
+      },
+      {
+        "kind": "column",
+        "label": "柱形图 · 成员提交对比",
+        "title": "成员提交对比",
+        "headers": [
+          "成员",
+          "提交数"
+        ],
+        "rows": [
+          [
+            "张三",
+            12
+          ],
+          [
+            "李四",
+            9
+          ],
+          [
+            "王五",
+            15
+          ],
+          [
+            "赵六",
+            7
+          ]
+        ],
+        "note": "比较不同成员的提交量，柱高越直观。",
+        "x_title": "成员",
+        "y_title": "提交数"
+      },
+      {
+        "kind": "pie",
+        "label": "饼图 · 提交类型分布",
+        "title": "提交类型分布",
+        "headers": [
+          "类型",
+          "次数"
+        ],
+        "rows": [
+          [
+            "功能",
+            42
+          ],
+          [
+            "修复",
+            18
+          ],
+          [
+            "文档",
+            12
+          ],
+          [
+            "重构",
+            8
+          ]
+        ],
+        "note": "看整体构成，扇形大小表示占比。",
+        "x_title": "类型",
+        "y_title": "次数"
+      }
+    ]
+  },
+  "concept_diagrams": [
+    {
+      "kind": "flow",
+      "title": "Git 三个区域：工作区 → 暂存区 → 仓库",
+      "steps": [
+        {
+          "title": "工作区",
+          "desc": "编辑文件"
+        },
+        {
+          "title": "暂存区",
+          "desc": "git add 挑选要提交的改动"
+        },
+        {
+          "title": "本地仓库",
+          "desc": "git commit 生成提交"
+        },
+        {
+          "title": "远程仓库",
+          "desc": "git push 共享给团队"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "title": "merge 还是 rebase",
+      "headers": [
+        "方式",
+        "历史形态",
+        "优点",
+        "注意"
+      ],
+      "rows": [
+        [
+          "merge",
+          "保留分叉合并提交",
+          "可追溯分支历史",
+          "历史较复杂"
+        ],
+        [
+          "rebase",
+          "线性重放提交",
+          "历史整洁",
+          "不要改写已推送历史"
+        ]
+      ]
+    },
+    {
+      "kind": "errors",
+      "title": "常见 Git 卡点",
+      "items": [
+        {
+          "code": "CONFLICT",
+          "cause": "同一行被不同分支修改",
+          "fix": "手动解决冲突后 git add 并继续"
+        },
+        {
+          "code": "detached HEAD",
+          "cause": "直接检出某个提交",
+          "fix": "需要保留改动时新建分支"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "module": "总览",
+      "name": "Git 官方文档",
+      "type": "官方文档",
+      "url": "https://git-scm.com/docs",
+      "use": "查命令与选项",
+      "offline": "命令速查"
+    },
+    {
+      "module": "总览",
+      "name": "Pro Git 中文版",
+      "type": "教程",
+      "url": "https://git-scm.com/book/zh/v2",
+      "use": "系统学习 Git",
+      "offline": "从基础到进阶"
+    },
+    {
+      "module": "Git 基础与初始化",
+      "name": "Learn Git Branching",
+      "type": "教程",
+      "url": "https://learngitbranching.js.org/",
+      "use": "可视化练习分支",
+      "offline": "交互式练习"
+    },
+    {
+      "module": "远程协作",
+      "name": "GitHub Docs",
+      "type": "官方文档",
+      "url": "https://docs.github.com/",
+      "use": "远程协作与 PR",
+      "offline": "官方协作指南"
+    }
+  ],
+  "resources_note": "外链为公开页面；本地链接需要资源与工作簿同目录。",
+  "attachments": []
+}

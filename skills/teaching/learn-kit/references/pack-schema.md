@@ -1,6 +1,6 @@
 # learn-kit 学习包配置.json schema
 
-`build_pack.py` 读取一个 JSON spec（产物里命名 `学习包配置.json`），生成固定布局的 14 表学习包（13 可见 + 1 隐藏答案表）。完整样例：`examples/excel-pack.json`；导图提纲样例：`examples/excel-outline.md`；附件计划样例：`examples/excel-attachments-plan.json`。
+`build_pack.py` 读取一个 JSON spec（产物里命名 `学习包配置.json`），通过 OfficeCLI（`officecli batch`）生成固定布局的 14 表学习包（13 可见 + 1 隐藏答案表）；`verify_pack.py` 同样通过 OfficeCLI 读回校验。回归夹具/功能展示样例：`examples/excel-pack.json`（主题仅作夹具，不是学习模板）；通用非 Excel 示例：`examples/git-pack.json`；导图提纲样例：`examples/excel-outline.md`；附件计划样例：`examples/excel-attachments-plan.json`。
 
 ## 顶层字段
 
@@ -141,7 +141,7 @@
 ```
 
 - 由 agent 用 Sheet MCP 设计并 `exportDesign(format=png, rootId=frameId)` 导出到学习包目录；没有 Sheet 或文件缺失时自动跳过（不生成「一页看懂」表，其他内容不受影响）。
-- 需要 Python `Pillow`（`/set-excel` 已含）；`poster_sheet=yes images=1` 是 verify 的完成标志之一。
+- 生成器可直接嵌入 PNG（无需 Pillow）；`/set-excel` 仍会安装 Pillow 供 Sheet 素材/海报使用。
 - 可选最后用 `scripts/package_zip.py <pack_dir> --folder-name "<主题>-学习包"` 打成 zip（自动排除 `~$*`、旧 zip、`__pycache__`、`.bak`）。
 
 ## 生成与校验命令

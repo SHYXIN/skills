@@ -1,6 +1,6 @@
 ---
 name: learn-kit
-description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 生成 14/15 个工作表（openpyxl：公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、verify_pack.py、package_zip.py、pack-schema 参考与 Excel 样例。新电脑先 /set-excel，导图先 /set-mindlm。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
+description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 调用 OfficeCLI 生成 14/15 个工作表（公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），scripts/verify_pack.py 同样用 OfficeCLI 读回校验；用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、package_zip.py、pack-schema 参考与样例。新电脑先 /set-officecli + /set-mindlm，附件抓取/海报另需 /set-excel 的 Python 库。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
 disable-model-invocation: true
 ---
 
@@ -28,13 +28,14 @@ learn-kit 产物 {
 
 ```text
 新电脑按顺序 {
-  1. /set-excel    Python 的 openpyxl / pandas / xlsxwriter / markitdown（含 bs4 / markdownify）+ 官方 xlsx 技能
-  2. /set-mindlm   （导出思维导图 HTML）
-  3. /learn-kit    生成 学习包配置.json / 附件计划.json / xlsx / 导图 / 使用说明
+  1. /set-officecli  OfficeCLI（build_pack.py / verify_pack.py 生成与校验 xlsx 的唯一 Excel 引擎）
+  2. /set-mindlm     （导出思维导图 HTML）
+  3. /set-excel      （可选：附件抓取的 bs4/markdownify、海报素材与 xlsx 技能）
+  4. /learn-kit      生成 学习包配置.json / 附件计划.json / xlsx / 导图 / 使用说明
 }
 ```
 
-本机若已能 `python -c "import openpyxl"` 且 Mindlm MCP 可用，可跳过对应步骤。`build_pack.py` 只硬依赖 `openpyxl`；`fetch_attachments.py` 需要 `beautifulsoup4` + `markdownify`（`markitdown` 会带上，缺失时默认 `md` 会保存失败并退回仅在线；需显式改用 `kind: "url"` 或 `"pdf_snapshot"`）。
+本机若 `officecli --version` 可用且 Mindlm MCP 可用，可跳过对应步骤。`build_pack.py` / `verify_pack.py` 依赖 OfficeCLI 二进制；`fetch_attachments.py` 需要 `beautifulsoup4` + `markdownify`（`markitdown` 会带上，缺失时默认 `md` 会保存失败并退回仅在线；需显式改用 `kind: "url"` 或 `"pdf_snapshot"`）。
 
 ## 工作流
 
@@ -46,7 +47,7 @@ learn-kit 产物 {
 
 ### Step 1 — 产出 `学习包配置.json` 与 `思维导图提纲.md`
 
-- 先读 `references/pack-schema.md`；完整样例：`examples/excel-pack.json`、`examples/excel-outline.md`、`examples/excel-attachments-plan.json`。
+- 先读 `references/pack-schema.md`；回归夹具/功能展示样例：`examples/excel-pack.json`、`examples/excel-outline.md`、`examples/excel-attachments-plan.json`（主题是 Excel，仅作夹具，不要照搬主题）；通用非 Excel 示例：`examples/git-pack.json`。
 - `学习包配置.json` 覆盖：`modules`（6 个，含 goal/topics/practice/minutes）、`pretest` 15 题、`posttest` 15 题（`module` 必须等于模块 `name`；`options` A–D；`answer`；`explain`）、`formulas` 速查、`practice`（columns/rows/tasks 预期值）、`chart_lab`（guide + 5 种 kind：line/column/pie/scatter/radar）、`concept_diagrams`（flow/compare/quadrants/errors）、`resources`（外链 + 本地链接）、`local_links`、`attachments`（由 Step 2 收集后写入）。
 - 资源链接：优先官方文档 / 稳定教程；视频用搜索页而非单个视频；本地链接用**相对路径**（如 `Excel数据能力速通-学习地图.html`、`使用说明.md`），与 xlsx 同目录。
 - spec 里以 `=` 开头的文本（选项 `=A2*B2`、速查示例 `=SUM(...)`、题干中的公式）会被生成器强制写成文本；不要删掉 `=`。
@@ -76,15 +77,15 @@ python "$KIT\scripts\fetch_attachments.py" .\附件计划.json --out-dir . --spe
 "poster": {"file": "一页看懂.png", "title": "一页看懂", "caption": "一页看懂：视觉总览海报", "display_width": 1100}
 ```
 
-没有 Sheet / 导出失败 / 没有 Pillow：跳过海报，不阻塞 xlsx、导图与附件；builder 找不到海报文件会自动跳过「一页看懂」表。
+没有 Sheet / 导出失败：跳过海报，不阻塞 xlsx、导图与附件；builder 找不到海报文件会自动跳过「一页看懂」表。
 
-### Step 3 — 生成 Excel 工作簿
+### Step 3 — 生成 Excel 工作簿（OfficeCLI）
 
 ```powershell
 python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "<主题>-学习包.xlsx" --verify
 ```
 
-生成 14 表、公式、数据验证、条件格式、8 张原生图表、隐藏 `_答案`、内部/外部/本地超链接与「附件目录」。
+内部把工作簿操作批量交给 `officecli batch`：生成 14 表、公式（OfficeCLI 自动求值）、数据验证、条件格式、8 张原生图表、隐藏 `_答案`、内部/外部/本地超链接与「附件目录」。
 
 ### Step 4 — 校验（必须）
 
@@ -92,9 +93,9 @@ python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "<主�
 python "$KIT\scripts\verify_pack.py" ".\<主题>-学习包.xlsx"
 ```
 
-完成标准：`VERIFY_PASS`；核心 14 表齐全（有海报时另有「一页看懂」表，`poster_sheet=yes images=1`）；`_答案` 隐藏；本地链接目标存在；`attachments=总数 (local_offline=离线数, url_only=仅在线数)`；离线附件文件非空。
+完成标准：`VERIFY_PASS`；核心 14 表齐全（有海报时另有「一页看懂」表，`poster_sheet=yes images=1`）；`_答案` 隐藏；本地链接目标存在；`attachments=总数 (local_offline=离线数, url_only=仅在线数)`；离线附件文件非空。`verify_pack.py` 通过 OfficeCLI 读回并检查结构、图表、验证、超链接、附件与 `officecli validate`。
 
-**重算 / 公式错误**：openpyxl 不写缓存值。用本机 WPS（`Ket.Application`）或 Excel 打开重算一次：
+**公式与版式检查**：OfficeCLI 写入时会计算公式并自动求值；交稿前跑 `officecli validate <xlsx>` 与 `officecli view <xlsx> issues`，应为 0 errors / 0 issues。若本机 WPS/Excel 打开后公式显示为空，按 F9 / Ctrl+Alt+F9 重算；需要缓存值落盘时仍可用 WPS COM 重算一次：
 
 ```powershell
 $app = New-Object -ComObject Ket.Application
@@ -103,8 +104,7 @@ $wb = $app.Workbooks.Open((Resolve-Path ".\<主题>-学习包.xlsx").Path)
 $app.CalculateFull(); $wb.Save(); $wb.Close($false); $app.Quit()
 ```
 
-- 完成标准：重算后**公式单元格** 0 个错误（只扫 `data_type == "f"` 的单元格；选项里的 `#VALUE!`、错误码图解的 `#DIV/0!` 是普通文本）。
-- 未作答的判定 / 解析 / 任务结果为空（`None`）是预期。
+- 未作答的判定 / 解析 / 任务结果为空是预期；选项/图解里的 `#VALUE!`、`#DIV/0!` 是普通文本，不算公式错误。
 - 有 LibreOffice 时可用 xlsx 技能的 `scripts/recalc.py`；没有就只提示。
 - 外链另用 `curl` 核对并记录日期；附件条目中的 URL 也算外链，同一 URL 可复用资源表的核对结果。
 
@@ -143,7 +143,7 @@ $KIT = "$env:USERPROFILE\.agents\skills\learn-kit"
 python "$KIT\scripts\regression.py"
 ```
 
-- 基础分支（无海报）：临时目录用 `examples/excel-pack.json` 构建、补两个本地链接占位文件、跑 `verify_pack.py`，断言 14 表、8 图表、298 公式、69 超链接（38 内部 / 15 外链 / 4 本地）、6 组数据验证、12 条附件（全 URL）、`_答案` 隐藏、`poster_sheet=no`。
+- 基础分支（无海报）：临时目录用回归夹具 `examples/excel-pack.json` 构建、补两个本地链接占位文件、跑 `verify_pack.py`，断言 14 表、8 图表、298 公式、69 超链接（38 内部 / 15 外链 / 4 本地）、6 组数据验证、12 条附件（全 URL）、`_答案` 隐藏、`poster_sheet=no`。
 - 海报分支：临时生成最小 PNG 作为 `poster.file` 再构建，断言 15 表、71 超链接（40 内部 / 15 外链 / 4 本地）、`poster_sheet=yes images=1`；随后跑 `package_zip.py` 断言 `ZIP_PASS` 且 zip 内含 xlsx 与海报。
 - 负例：删掉基础分支的本地链接占位文件后重跑 `verify_pack.py`，必须失败（`PROBLEMS` / `local link target missing`）。
 - 不联网、不依赖 WPS/Excel，不覆盖附件抓取与 WPS/Excel COM 重算；输出 `LEARNKIT_REGRESSION_PASS` 才算通过。
@@ -151,9 +151,9 @@ python "$KIT\scripts\regression.py"
 
 ## 换主题 / 复用
 
-1. 复制 `examples/excel-pack.json` → `学习包配置.json`、`examples/excel-outline.md` → `思维导图提纲.md`、`examples/excel-attachments-plan.json` → `附件计划.json`。
+1. 从 `examples/git-pack.json` 复制一个非 Excel 主题（或复制回归夹具 `examples/excel-pack.json` 并把主题/内容全部换掉）→ `学习包配置.json`；提纲参考 `examples/excel-outline.md`，附件计划参考 `examples/excel-attachments-plan.json`。
 2. 改 `slug/title/subtitle/modules/pretest/posttest/...` 与提纲；模块 `name` 与题目 `module` 保持一致。
-3. 按上述流程：收集附件 → build → verify → WPS/Excel 重算 → 导图 → 使用说明。
+3. 按上述流程：收集附件 → build（OfficeCLI）→ verify → `officecli validate/view issues`（必要时 WPS/Excel 重算）→ 导图 → 使用说明。
 
 ## 附件目录（生成器固定布局）
 
@@ -163,18 +163,18 @@ python "$KIT\scripts\regression.py"
 
 | 症状 | 原因 | 解法 |
 | --- | --- | --- |
-| WPS 点内部链接报「无法打开指定的文件」 | 内部链接写成外部地址 `#'Sheet'!A1` | 用 `Hyperlink(location="'Sheet'!A1")`（生成器已处理；WPS 识别为 SubAddress 并可跳转） |
-| Excel/WPS 报修复或打不开 | spec 文本以 `=` 开头被当公式 | 题目/选项/解析/速查/附件标题已强制文本；新增文本字段也要 `cell.data_type="s"` |
-| 公式单元格 `#NAME?` / `#VALUE!` | 真公式写错或误把文本当公式 | 用 WPS/Excel 重算后只扫公式单元格；修 spec 或公式 |
+| WPS 点内部链接报「无法打开指定的文件」 | 内部链接写成外部地址 | 用 `#'Sheet'!A1` 形式（生成器已处理；WPS 识别为内部锚点并可跳转） |
+| Excel/WPS 报修复或打不开 | spec 文本以 `=` 开头被当公式 | 生成器对文本字段使用 `type=string`；新增文本字段也要强制文本 |
+| 公式单元格 `#NAME?` / `#VALUE!` | 真公式写错或误把文本当公式 | 用 `verify_pack.py` / `officecli view <xlsx> issues` 查；修 spec 或公式 |
 | 仪表盘 / 得分全 0 或空白 | 前测/后测/学习路线未填 | 先做「02 诊断自测」→「01 学习路线」→「09 后测」 |
 | 网页附件变成空/很短 | 页面是 JS 渲染 / 反爬 / 抽取失败 | 换官方可读页面；或用 `kind: "pdf_snapshot"` 浏览器打印；再不行只留真实 URL，不伪造 |
 | 附件脚本抓取失败 | TLS 抖动 / 超时 | URL 探测与网页抓取自动重试 3 次；单条失败可只保留该条计划重跑（按 id 合并回 spec）；必要时 `--proxy` |
 | 某附件只有 URL | 登录墙 / 费用 / 版权 / 抓取失败 | 状态标「仅在线（原因）」；可改用其它公开来源 |
-| 没有「一页看懂」表 | 没放 `一页看懂.png`、spec 没有 `poster`、或没装 Pillow | 把导出的 PNG 放到 xlsx 同目录并写 `poster.file`；`pip install pillow`（`/set-excel` 已含） |
+| 没有「一页看懂」表 | 没放 `一页看懂.png`、spec 没有 `poster` | 把导出的 PNG 放到 xlsx 同目录并写 `poster.file`；生成器可直接嵌入 PNG |
 | zip 里混入临时文件 | 打包时未过滤 | 用 `package_zip.py`（自动排除 `~$*`、旧 zip、`__pycache__`、`.bak`） |
 | 本地附件点不开 | 相对路径目标不存在 / 被策略拦截 | 整个文件夹一起移动；`verify_pack.py` 会检查本地文件存在；安全策略拦截时手动打开 |
 | `fetch_attachments.py` 报缺 bs4/markdownify | 没跑 `/set-excel` 或 markitdown 缺失 | 先 `/set-excel`；或临时只用 `kind: "url"` / `pdf_snapshot` |
-| Excel COM 打不开但 WPS 正常 | Office 自动化环境异常 | 用 WPS `Ket.Application` 重算；或手动打开 |
+| `officecli` 找不到 / 版式检查报 error | 没装 OfficeCLI 或不是 OfficeCLI 生成 | 先 `/set-officecli`；重跑 build/verify；`officecli validate` 与 `view issues` 应为 0 |
 
 ## 回滚 / 卸载
 
@@ -184,7 +184,6 @@ python "$KIT\scripts\regression.py"
 
 ## 来源与样例基线
 
-- 样例主题：Excel 数据能力速通；产物在 `C:\code_proj\learn-kit\excel\`。
-- 样例规模：15 表（14 可见 + 1 隐藏；含「一页看懂」Sheet 海报）、8 图表、82 超链接（40 内部 / 15 唯一外链 / 15 本地）、298 公式、6 组下拉验证、12 条附件（11 离线 Markdown 快照 + 1 仅在线）、1 张海报（2800×2000）；WPS 重算 + Excel 打开通过，公式 0 错误；外链 15 个 HTTP 200（2026-12-23）。
-- 导图：Mindlm MCP 导出，58 节点、344 KB 单文件离线。
-- 样例文件：`examples/excel-pack.json`、`examples/excel-outline.md`、`examples/excel-attachments-plan.json`、`examples/excel-README.md`。
+- 回归夹具：`examples/excel-pack.json`（Excel 主题，仅作夹具）；通用非 Excel 示例：`examples/git-pack.json`。
+- OfficeCLI 基线：基础 14 表 / 69 超链接（38 内部 / 15 外链 / 4 本地）/ 298 公式 / 6 组验证 / 12 附件；海报分支 15 表 / 71 超链接 / `poster_sheet=yes images=1`；8 图表；基础与海报 `officecli validate` 通过、`view issues` 0 issue、`regression.py` PASS。
+- 样例文件：`examples/excel-pack.json`、`examples/excel-outline.md`、`examples/excel-attachments-plan.json`、`examples/excel-README.md`、`examples/git-pack.json`。

@@ -7,7 +7,7 @@ The layout is shared by every learn-kit pack:
   09 后测 / 10 复盘 / 11 仪表盘 / _答案(hidden)
   optional: 一页看懂 (when poster file exists)
 
-Requires: openpyxl (pip install openpyxl).
+Requires: officecli (OfficeCLI binary; workbook is written via `officecli batch`).
 Usage:
   python build_pack.py 学习包配置.json --out <dir> [--name <主题>-学习包.xlsx]
 """
@@ -20,21 +20,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from openpyxl import Workbook, load_workbook
-from openpyxl.chart import (
-    BarChart, DoughnutChart, LineChart, PieChart, RadarChart, Reference,
-    ScatterChart, Series,
+from officecli_xlsx import (
+    Alignment, BarChart, Border, CellIsRule, DataLabelList, DataValidation,
+    DoughnutChart, Font, Hyperlink, LineChart, PatternFill, PieChart,
+    RadarChart, Reference, ScatterChart, Series, Side, Workbook, XLImage,
 )
-from openpyxl.chart.label import DataLabelList
-from openpyxl.formatting.rule import CellIsRule
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from openpyxl.worksheet.datavalidation import DataValidation
-from openpyxl.worksheet.hyperlink import Hyperlink
-
-try:
-    from openpyxl.drawing.image import Image as XLImage
-except Exception:  # Pillow missing: poster sheet is optional and will be skipped
-    XLImage = None
 
 # ---------- palette / fonts ----------
 INK = "1F3D34"
@@ -415,9 +405,7 @@ def sheet_poster(ws, poster, poster_path: Path):
               last_col=12)
     ws.sheet_view.showGridLines = False
     ws.sheet_properties.tabColor = "C97B2D"
-    set_widths(ws, {"A": 2, **{chr(ord("B") + i): 14 for i in range(0, 11)}})
-    if XLImage is None:
-        raise RuntimeError("Pillow not installed; install pillow or remove poster from spec")
+    set_widths(ws, {"A": 9, **{chr(ord("B") + i): 14 for i in range(0, 11)}})
     img = XLImage(str(poster_path))
     target_w = int(poster.get("display_width", 1100))
     try:
@@ -575,7 +563,7 @@ def sheet_blindmap(ws, spec):
     last_col = 7
     sheet_top(ws, "03 盲区地图",
               "自动读取「02 诊断自测」：先知道哪里不会，再把时间花在刀刃上。", last_col)
-    set_widths(ws, {"A": 22, "B": 11, "C": 8, "D": 10, "E": 10, "F": 32, "G": 13})
+    set_widths(ws, {"A": 22, "B": 11, "C": 46, "D": 10, "E": 10, "F": 32, "G": 13})
     ws.sheet_properties.tabColor = "B23A2B"
 
     merge_write(ws, 4, 1, 4, 7, "模块诊断", font_obj=font(12, True, INK),
@@ -624,8 +612,15 @@ def sheet_blindmap(ws, spec):
         r = header_row + 1 + i
         pre_r = 5 + i
         q = spec["pretest"][i]
+        # OfficeCLI's formula renderer treats a result starting with an Excel error
+        # token (e.g. "#DIV/0! ...") as an error. Prefix the rendered string with a
+        # zero-width space so the question text stays visually identical and valid.
+        qtext = str(q.get("question", ""))
+        q_formula = f"='02 诊断自测'!C{pre_r}"
+        if qtext.startswith(("#DIV/0!", "#N/A", "#VALUE!", "#NAME?", "#REF!", "#NUM!", "#SPILL!", "#CALC!")):
+            q_formula = f'="\u200b"&\'02 诊断自测\'!C{pre_r}'
         vals = [f"='02 诊断自测'!A{pre_r}", f"='02 诊断自测'!B{pre_r}",
-                f"='02 诊断自测'!C{pre_r}",
+                q_formula,
                 f'=IF(\'02 诊断自测\'!H{pre_r}="","",\'02 诊断自测\'!H{pre_r})',
                 f'=IF(\'02 诊断自测\'!I{pre_r}="","",\'02 诊断自测\'!I{pre_r})',
                 f"='02 诊断自测'!K{pre_r}"]
@@ -763,15 +758,6 @@ def sheet_practice(ws, spec):
             if col.get("format"):
                 c.number_format = col["format"]
     last_row = first_row + len(rows) - 1
-    try:
-        from openpyxl.worksheet.table import Table, TableStyleInfo
-        table = Table(displayName=practice.get("table_name", "PracticeData"),
-                      ref=f"A{header_row}:{chr(ord('A') + n_cols - 1)}{last_row}")
-        table.tableStyleInfo = TableStyleInfo(name="TableStyleMedium4", showRowStripes=True,
-                                              showColumnStripes=False)
-        ws.add_table(table)
-    except Exception as exc:  # table styling is optional
-        print(f"[warn] table style skipped: {exc}")
     ws.freeze_panes = f"A{first_row}"
     sr = last_row + 2
     merge_write(ws, sr, 1, sr, last_col,
@@ -880,7 +866,7 @@ def _draw_compare(ws, r, item):
             c.font = font(9.5, bold=(j == 2), color=INK)
             c.alignment = LEFT
             c.fill = fill(WHITE if k % 2 == 0 else ROW_ALT)
-        set_row(ws, rr, fit_height([(str(v), 18) for v in row], min_h=24))
+        set_row(ws, rr, fit_height([(str(v), 18) for v in row], min_h=30))
     return hr + 1 + len(item.get("rows", [])) + 1
 
 
@@ -918,14 +904,14 @@ def _draw_errors(ws, r, item):
             c.font = font(9.5, bold=(j == 2), color=INK)
             c.alignment = CENTER if j == 2 else LEFT
             c.fill = fill(WHITE if k % 2 == 0 else ROW_ALT)
-        set_row(ws, rr, fit_height([(err.get("cause", ""), 18), (err.get("fix", ""), 36)], min_h=22))
+        set_row(ws, rr, fit_height([(err.get("cause", ""), 16), (err.get("fix", ""), 16)], min_h=22))
     return hr + 1 + len(item.get("items", [])) + 1
 
 
 def sheet_concepts(ws, spec):
     sheet_top(ws, "07 概念图解",
               "把抽象的东西画成格子：引用、透视表、查找函数、错误码，看图比记文字快。", 8)
-    set_widths(ws, {"A": 3, "B": 18, "C": 16, "D": 16, "E": 16, "F": 16, "G": 16, "H": 16})
+    set_widths(ws, {"A": 9, "B": 18, "C": 16, "D": 16, "E": 16, "F": 16, "G": 16, "H": 16})
     ws.sheet_properties.tabColor = "2F6B5E"
     r = 4
     for item in spec.get("concept_diagrams", []):
@@ -1106,7 +1092,7 @@ def sheet_dashboard(ws, spec):
     last_col = 16
     sheet_top(ws, "11 仪表盘",
               "自动汇总「01 学习路线」「02 诊断自测」「03 盲区地图」「09 后测」：先完成前测/后测，数字才有意义。", last_col)
-    set_widths(ws, {"A": 2, **{chr(ord("B") + i): 8.5 for i in range(0, 15)}})
+    set_widths(ws, {"A": 9, **{chr(ord("B") + i): 8.5 for i in range(0, 15)}})
     ws.sheet_properties.tabColor = "1F6B56"
 
     n_pre = len(spec["pretest"])
@@ -1141,6 +1127,7 @@ def sheet_dashboard(ws, spec):
 
     merge_write(ws, 12, 2, 12, 4, "模块正确率（前测 vs 后测）",
                 font_obj=font(10, True, INK), fill_color=None, align=LEFT, border_obj=None)
+    set_row(ws, 12, 30)
     merge_write(ws, 12, 6, 12, 7, "学习状态", font_obj=font(10, True, INK),
                 fill_color=None, align=LEFT, border_obj=None)
     write_header_row(ws, 13, ["模块", "前测", "后测"], start_col=2)
@@ -1158,7 +1145,7 @@ def sheet_dashboard(ws, spec):
             cc.number_format = "0%"; cc.font = font(9.5, color=INK)
             cc.alignment = CENTER; cc.border = BORDER
             cc.fill = fill(WHITE if i % 2 == 0 else ROW_ALT)
-        set_row(ws, r, 22)
+        set_row(ws, r, 36)
     ws.conditional_formatting.add(f"C14:D{13+len(modules)}",
                                   CellIsRule(operator="greaterThanOrEqual", formula=["0.8"],
                                              fill=fill(GREEN_MID)))
@@ -1176,7 +1163,7 @@ def sheet_dashboard(ws, spec):
         c2 = ws.cell(r, 7, f"=COUNTIF('01 学习路线'!$G$5:$G$10,F{r})")
         c2.font = font(9.5, True, INK); c2.border = BORDER; c2.alignment = CENTER
         c2.fill = fill(WHITE if i % 2 == 0 else ROW_ALT)
-        set_row(ws, r, 22)
+        set_row(ws, r, 36)
     c = ws.cell(17, 6, "盲区模块"); c.font = font(9.5, color=INK); c.border = BORDER
     c.alignment = LEFT; c.fill = fill(PAPER)
     c2 = ws.cell(17, 7, f'=COUNTIF(\'03 盲区地图\'!$E$6:$E${5+len(modules)},"盲区")')
@@ -1330,25 +1317,13 @@ def build(spec: dict, out_path: Path) -> Path:
 
 
 def verify(out_path: Path):
-    wb = load_workbook(out_path, data_only=False)
-    sheets = wb.sheetnames
-    charts = sum(len(ws._charts) for ws in wb.worksheets)
-    hyperlinks = 0
-    formulas = 0
-    validations = 0
-    for ws in wb.worksheets:
-        for row in ws.iter_rows():
-            for c in row:
-                if c.hyperlink is not None:
-                    hyperlinks += 1
-                if c.data_type == "f":
-                    formulas += 1
-        validations += len(ws.data_validations.dataValidation)
-    print(f"[verify] sheets={len(sheets)} charts={charts} cell_hyperlinks={hyperlinks} "
-          f"formulas={formulas} validations={validations}")
-    print("[verify] " + " | ".join(sheets))
-    return {"sheets": sheets, "charts": charts, "hyperlinks": hyperlinks,
-            "formulas": formulas, "validations": validations}
+    from verify_pack import inspect_workbook
+    m = inspect_workbook(out_path, no_local_check=True)
+    print(f"[verify] sheets={len(m['sheets'])} charts={m['charts']} cell_hyperlinks={m['hyperlinks']} "
+          f"formulas={m['formulas']} validations={m['validation_ranges']}")
+    print("[verify] " + " | ".join(m["sheets"]))
+    return {"sheets": m["sheets"], "charts": m["charts"], "hyperlinks": m["hyperlinks"],
+            "formulas": m["formulas"], "validations": m["validation_ranges"]}
 
 
 def main(argv=None) -> int:

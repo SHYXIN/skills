@@ -136,21 +136,11 @@ gh search repos "<能力词> cli" --limit 20 --sort stars \
 
 - 不要默认只找 CLI：先判断缺口形态（MCP / Skill / CLI / 库 / 插件 / Agent / AI 工具 / Prompt），必要时同时比较 2 种形态的候选。
 - GitHub 搜索按形态换后缀（`cli` / `library` / `sdk` / `plugin` / `mcp` / `skill`），不要只搜 `cli`。
-- `search_directory` 长句空结果 → 换短词重试。
-- `get_listing` 的 slug **不要带前缀**。
 - ai-powered 条目含自动同步条目、质量参差：`get_listing` 看 star / 最近提交 / 许可 / 定价再推。
-- `search_directory` 只有 query/kind/limit；Platform / Pricing / Runs / Read-only / Type / Contents / License / Works with / Sort 要用 ai-powered 网站筛选页，不要因为工具没返回就当作没有。
 - `platform=cli` 是“支持 CLI 的平台标签”（MCP 34,021 / Tools 218 / Agents 383），不是独立 CLI 目录；GitHub-only CLI 仍走 `gh search repos`。Skills 的 `platform=cli` 无结果——用 Works with / Contents / License。
-- ai-powered MCP server 免费只读，但限 30 calls/min、600/hour、2000/day、每天最多 300 个不同 listing；批量搜索先控制调用或用网站榜单。
-- 装前可用 `/free-tools/skill-checker` 看 GitHub skill 能做什么、能碰什么；MCP 配置/客户端位置可查 `/clients` 与 `/free-tools/mcp-config-generator`。
-- GitHub 搜索别只看 star：agent-first 信号、最近提交、README 可安装性都要看；过滤 awesome 列表/教程。
 - 库/插件引入前看依赖重量、许可证、运行时版本与供应链风险；能用轻量 skill/CLI 解决就别引入重依赖。
 - 装能力别漏原仓库/工具自带 skill：先查 `skills/`、`SKILL.md`、`.claude/skills`、`.agents/skills` 和 `<tool> skills list/install`；仓库目录名和 CLI 名可能不同（OfficeCLI `officecli-docx`→`word`）。
-- 官方 skill 也可能与现有 skill 重叠/重复（如 OfficeCLI `excel` vs `xlsx`）；默认不要悄悄双装，先说明再让用户选。
-- `officecli skills install` 默认只装 base，专项要 `load_skill` 或 `skills install <name>`；别以为安装主工具就自动带上全部 skill（本仓库 `set-officecli` 已按用户偏好默认全装）。
+- `officecli skills install` 默认只装 base，专项要 `load_skill` 或 `skills install <name>`；别以为安装主工具就自动带上全部 skill。
 - CLI 安装前先读 README，优先官方推荐方式；装后跑 `--help`/`--version`；不支持的平台明确说。
-- X/社区信号只作线索，必须回 GitHub/ai-powered 核实；`last30days` 不可用就注明跳过。
-- 别重复装：先查本机已有（`find-skills`、同类 skill、已配 MCP）。
 - 第三方 skill 有脚本/指令风险：装前先看 SKILL.md；有副作用（写配置、花钱、要 key）先确认。
-- 别和 `find-skills` 打架：skill 域优先 ai-powered（信息更全）；skills.sh 的 `npx skills find` 可补查。
 - DSH 改了 `cordis.patch.yml` 只在进程启动时读一次 → 重启对应 profile 才生效。

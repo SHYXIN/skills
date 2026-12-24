@@ -1,12 +1,12 @@
 ---
 name: set-excel
-description: "在一台新机器上把 Excel 相关能力准备好（learn-kit 的前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown、pillow；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。换新电脑跑 /learn-kit 之前先跑本技能，或补装/更新 xlsx 技能与 Python Excel 库时用。"
+description: "在一台新机器上把 Excel 相关能力准备好（通用 Excel 任务与 learn-kit 的附件/海报前置）：安装/检查 Python 库 openpyxl、pandas、xlsxwriter、markitdown、pillow；从 anthropics/skills（Apache-2.0）稀疏拉取官方 xlsx 技能（含公式/格式规范、recalc.py 重算脚本）并幂等复制到各 agent 技能目录（~/.agents/skills 为主，检测到 Claude Code / Codex / CodeBuddy / WorkBuddy / OpenCode / Cursor / Copilot / Gemini 的 skills 目录就复制）；检测 Excel 桌面端与 LibreOffice（LibreOffice 只提示不默认装，xlsx 的 recalc.py 需要它）；用 openpyxl 冒烟生成/重读带公式、数据验证和图表的小工作簿。不默认安装 excel-mcp-server；不做业务表格内容。用户手动调用（/set-excel）。补装/更新 xlsx 技能或 Python Excel 库，或为 learn-kit 准备附件抓取/海报依赖时用。"
 disable-model-invocation: true
 ---
 
 # Set Excel（新机器先把 Excel 能力备齐）
 
-给新电脑准备 `learn-kit`（学习包生成器）和日常 Excel 任务所需的基础能力。**不默认装 MCP**，只装 Python 库 + 官方 `xlsx` 技能。
+给新电脑准备日常 Excel 任务与 `learn-kit` 的附件/海报所需的基础能力。**不默认装 MCP**，只装 Python 库 + 官方 `xlsx` 技能。
 
 ## 装什么 / 不装什么
 
@@ -32,9 +32,10 @@ set-excel {
 
 ```text
 新电脑 {
-  1. /set-excel      ← 本技能（Python Excel 库 + xlsx 技能）
+  1. /set-officecli  ← learn-kit 的 xlsx 生成/校验（OfficeCLI）
   2. /set-mindlm     ← Mindlm MCP（思维导图：文本/网页/PDF → Markdown 大纲 → 离线 HTML）
-  3. /learn-kit       ← 生成「思维导图 + Excel 学习包」
+  3. /set-excel      ← 通用 xlsx 技能 + 附件抓取/海报需要的 Python 库
+  4. /learn-kit       ← 生成「思维导图 + Excel 学习包」
 }
 ```
 
@@ -79,9 +80,9 @@ python "$env:USERPROFILE\.agents\skills\set-excel\scripts\smoke_excel.py"
 
 ## Step 4：与 `learn-kit` 的关系
 
-- `learn-kit` 的 Excel 生成器只硬依赖 `openpyxl`（本技能会装好）；`xlsx` 技能是通用 Excel 任务的规范手册（公式、格式、验证、重算）。
-- `learn-kit` 的思维导图部分不依赖 `xlsx`：用 Mindlm MCP（`/set-mindlm`）生成 HTML；没有时至少产出 Markdown 提纲。
-- `learn-kit` 的 SKILL.md 会写明新机器先 `/set-excel`；缺 openpyxl 时 Python 会直接报 `ModuleNotFoundError`，先跑本技能。
+- `learn-kit` 的 xlsx 生成/校验由 `/set-officecli`（OfficeCLI）负责。
+- `learn-kit` 的附件抓取需要 `beautifulsoup4` + `markdownify`（由 markitdown/pip 提供）；海报 PNG 可直接嵌入，Pillow 由本技能安装供素材/海报使用。
+- `xlsx` 技能是通用 Excel 任务的规范手册（公式、格式、验证、重算），本技能继续安装它和 openpyxl 等 Python 库。
 
 ## 排障速查
 
@@ -106,4 +107,3 @@ python "$env:USERPROFILE\.agents\skills\set-excel\scripts\smoke_excel.py"
 - xlsx 技能：https://github.com/anthropics/skills/tree/main/skills/xlsx （Apache-2.0，`skills/xlsx/LICENSE.txt`；53 个文件，约 1.2 MB）
 - ai-powered 收录页：https://ai-powered.com/skills/xlsx
 - 依赖（来自 xlsx SKILL.md）：openpyxl、pandas、markitdown、LibreOffice（重算）；本技能额外安装 pillow（learn-kit 海报）
-- 2026-12-23 本机实测：Python 3.12 + pip 26.1.2；openpyxl/pandas/xlsxwriter 已装，markitdown 由本技能安装；xlsx 技能复制到各 agent 目录；`smoke_excel.py` 通过
