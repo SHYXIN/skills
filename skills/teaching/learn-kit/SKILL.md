@@ -143,9 +143,11 @@ $KIT = "$env:USERPROFILE\.agents\skills\learn-kit"
 python "$KIT\scripts\regression.py"
 ```
 
-- 在临时目录用 `examples/excel-pack.json` 构建，补两个本地链接占位文件，跑 `verify_pack.py`，断言基线：14 表、8 图表、298 公式、69 超链接（38 内部 / 15 外链 / 4 本地）、6 组数据验证、12 条附件（全 URL）、`_答案` 隐藏、`poster_sheet=no`。
-- 不联网、不依赖 WPS/Excel，不覆盖附件抓取、海报与 zip 打包；输出 `LEARNKIT_REGRESSION_PASS` 才算通过。
-- 如果改动是有意改变基线，先确认新结果，再更新 `scripts/regression.py` 的 `GOLDEN` 指标。
+- 基础分支（无海报）：临时目录用 `examples/excel-pack.json` 构建、补两个本地链接占位文件、跑 `verify_pack.py`，断言 14 表、8 图表、298 公式、69 超链接（38 内部 / 15 外链 / 4 本地）、6 组数据验证、12 条附件（全 URL）、`_答案` 隐藏、`poster_sheet=no`。
+- 海报分支：临时生成最小 PNG 作为 `poster.file` 再构建，断言 15 表、71 超链接（40 内部 / 15 外链 / 4 本地）、`poster_sheet=yes images=1`；随后跑 `package_zip.py` 断言 `ZIP_PASS` 且 zip 内含 xlsx 与海报。
+- 负例：删掉基础分支的本地链接占位文件后重跑 `verify_pack.py`，必须失败（`PROBLEMS` / `local link target missing`）。
+- 不联网、不依赖 WPS/Excel，不覆盖附件抓取与 WPS/Excel COM 重算；输出 `LEARNKIT_REGRESSION_PASS` 才算通过。
+- 如果改动是有意改变基线，先确认新结果，再更新 `scripts/regression.py` 的 `GOLDEN_BASE` / `GOLDEN_POSTER` 指标。
 
 ## 换主题 / 复用
 
