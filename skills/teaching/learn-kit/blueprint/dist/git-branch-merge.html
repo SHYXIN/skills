@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Learn Kit · 学习蓝图</title>
+  <style>:root {
+  color-scheme: light dark;
+  --bg: #f2f5f1;
+  --bg-deep: #e6ece6;
+  --surface: #fcfdfb;
+  --surface-2: #eef3ee;
+  --ink: #14231d;
+  --muted: #5b6b62;
+  --faint: #89978f;
+  --line: #d5dfd8;
+  --line-strong: #b7c6bd;
+  --accent: #0f766e;
+  --accent-soft: #def1ed;
+  --signal: #c2410c;
+  --signal-soft: #fbeadf;
+  --blue: #255f9e;
+  --blue-soft: #e4eef8;
+  --good: #167246;
+  --good-soft: #e0f2e7;
+  --bad: #a8281f;
+  --bad-soft: #f8e1de;
+  --side-bg: #10231d;
+  --side-ink: #e7efe9;
+  --side-muted: #a0b4a8;
+  --side-line: #274038;
+  --side-accent: #5eead4;
+  --shadow: 0 1px 2px rgba(16, 35, 29, .05), 0 18px 45px -32px rgba(16, 35, 29, .35);
+  --serif: "Iowan Old Style", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1411;
+    --bg-deep: #0d1a15;
+    --surface: #101e18;
+    --surface-2: #15261f;
+    --ink: #e9f1eb;
+    --muted: #9db0a6;
+    --faint: #70857a;
+    --line: #20362d;
+    --line-strong: #2d493d;
+    --accent: #6ee7d7;
+    --accent-soft: #12312b;
+    --signal: #fdba74;
+    --signal-soft: #352518;
+    --blue: #8fc4ff;
+    --blue-soft: #14263a;
+    --good: #6ee7a2;
+    --good-soft: #143022;
+    --bad: #ff9e96;
+    --bad-soft: #351a19;
+    --side-bg: #07110e;
+    --side-ink: #e7efe9;
+    --side-muted: #8fa89b;
+    --side-line: #1d332a;
+    --side-accent: #5eead4;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 45px -30px rgba(0, 0, 0, .8);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a1411;
+  --bg-deep: #0d1a15;
+  --surface: #101e18;
+  --surface-2: #15261f;
+  --ink: #e9f1eb;
+  --muted: #9db0a6;
+  --faint: #70857a;
+  --line: #20362d;
+  --line-strong: #2d493d;
+  --accent: #6ee7d7;
+  --accent-soft: #12312b;
+  --signal: #fdba74;
+  --signal-soft: #352518;
+  --blue: #8fc4ff;
+  --blue-soft: #14263a;
+  --good: #6ee7a2;
+  --good-soft: #143022;
+  --bad: #ff9e96;
+  --bad-soft: #351a19;
+  --side-bg: #07110e;
+  --side-ink: #e7efe9;
+  --side-muted: #8fa89b;
+  --side-line: #1d332a;
+  --side-accent: #5eead4;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 45px -30px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .72; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+.shell {
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  min-height: 100vh;
+  min-width: 0;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--side-bg);
+  color: var(--side-ink);
+  padding: 28px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid var(--side-line);
+}
+.brand { display: flex; align-items: center; gap: 11px; font-family: var(--mono); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: var(--side-muted); }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--side-accent); color: var(--side-accent); font-family: var(--serif); font-size: 15px; letter-spacing: .02em; border-radius: 2px; }
+.brand strong { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .08em; color: var(--side-ink); font-weight: 600; }
+.side-title { padding-top: 4px; border-top: 1px solid var(--side-line); }
+.side-title h2 { margin: 0 0 7px; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.25; color: var(--side-ink); letter-spacing: -.01em; }
+.side-title p { margin: 0; color: var(--side-muted); font-size: 12px; line-height: 1.6; }
+.side-progress { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--side-line); border-bottom: 1px solid var(--side-line); }
+.progress-ring { --p: 0; position: relative; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; background: conic-gradient(var(--side-accent) calc(var(--p) * 1%), var(--side-line) 0); display: grid; place-items: center; }
+.progress-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--side-bg); }
+.progress-ring span { position: relative; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--side-ink); font-variant-numeric: tabular-nums; }
+.side-progress strong { display: block; font-size: 13px; font-weight: 600; color: var(--side-ink); }
+.side-progress small { display: block; margin-top: 2px; color: var(--side-muted); font-size: 11px; line-height: 1.5; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-left: 2px solid transparent; border-radius: 0; background: transparent; text-align: left; color: var(--side-muted); font-size: 13px; transition: color .15s ease, background .15s ease, border-color .15s ease; }
+.nav-btn:hover { color: var(--side-ink); background: rgba(255, 255, 255, .04); }
+.nav-btn.active { color: var(--side-ink); background: rgba(94, 234, 212, .08); border-left-color: var(--side-accent); }
+.nav-label { display: inline-flex; align-items: baseline; gap: 9px; }
+.nav-idx { font-family: var(--mono); font-size: 10px; color: var(--side-muted); letter-spacing: .04em; }
+.nav-btn.active .nav-idx { color: var(--side-accent); }
+.nav-count { font-family: var(--mono); font-size: 10px; color: var(--side-muted); font-variant-numeric: tabular-nums; }
+.nav-btn.active .nav-count { color: var(--side-ink); }
+.side-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--side-line); }
+.side-btn { padding: 8px 10px; border: 1px solid var(--side-line); border-radius: 2px; background: transparent; color: var(--side-muted); font-size: 12px; text-align: left; transition: border-color .15s ease, color .15s ease; }
+.side-btn:hover { color: var(--side-ink); border-color: var(--side-accent); }
+.side-note { display: flex; align-items: center; gap: 7px; color: var(--side-muted); font-family: var(--mono); font-size: 10px; line-height: 1.5; }
+.side-note::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--side-accent); }
+
+.main { min-width: 0; padding: 26px clamp(22px, 4.5vw, 68px) 44px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 1180px; margin: 0 auto 22px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; line-height: 1.5; }
+.pattern-chip { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.pattern-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
+.view { max-width: 1180px; margin: 0 auto; }
+.page-foot { max-width: 1180px; margin: 40px auto 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; color: var(--faint); font-family: var(--mono); font-size: 10px; }
+.view-head { margin-bottom: 26px; max-width: 820px; }
+.view-head h1 { margin: 7px 0 10px; font-family: var(--serif); font-weight: 600; font-size: clamp(31px, 4vw, 48px); line-height: 1.12; letter-spacing: -.025em; }
+.lede { max-width: 66ch; margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.section-title { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+.section-kicker { display: block; margin-bottom: 6px; color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .8fr); gap: clamp(24px, 4vw, 54px); align-items: end; padding: 10px 0 30px; border-bottom: 1px solid var(--line); }
+.hero-title { margin: 8px 0 14px; font-family: var(--serif); font-weight: 600; font-size: clamp(35px, 5.3vw, 62px); line-height: 1.07; letter-spacing: -.035em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-ghost { background: var(--surface); }
+.btn-small { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+.btn-link { appearance: none; padding: 0; border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.btn-link:hover { color: var(--signal); }
+.hero-outcome { position: relative; padding: 18px 0 2px 19px; border-left: 1px solid var(--line-strong); }
+.hero-outcome span { display: block; margin-bottom: 8px; color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.hero-outcome p { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 20px; line-height: 1.5; }
+
+.metric-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); }
+.metric { padding: 18px 18px 18px 0; border-right: 1px solid var(--line); }
+.metric + .metric { padding-left: 18px; }
+.metric:last-child { border-right: 0; }
+.metric span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; }
+.metric strong { display: block; font-family: var(--serif); font-size: 29px; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.metric small { color: var(--faint); font-size: 11px; }
+
+.grid-two { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 0; margin-top: 2px; border-bottom: 1px solid var(--line); }
+.grid-two > .panel { padding: 28px 28px 28px 0; }
+.grid-two > .panel + .panel { padding-left: 28px; padding-right: 0; border-left: 1px solid var(--line); }
+.panel { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.panel:last-child { border-bottom: 0; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.panel h2 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+.panel h3 { margin: 0 0 6px; font-size: 15px; font-weight: 650; }
+.panel p:last-child { margin-bottom: 0; }
+.muted { color: var(--muted); }
+.small { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.rule-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+
+.node-list { display: flex; flex-direction: column; }
+.node-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.node-row:first-child { border-top: 0; padding-top: 0; }
+.node-index { font-family: var(--mono); font-size: 11px; color: var(--faint); padding-top: 3px; }
+.node-title { margin: 0 0 3px; font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.3; }
+.node-meta { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.node-action { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.status-badge { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .02em; }
+.status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.status-badge.mastered { color: var(--good); }
+.status-badge.mastered::before { background: var(--good); }
+.status-badge.learning { color: var(--signal); }
+.status-badge.learning::before { background: var(--signal); }
+.status-badge.active { color: var(--accent); }
+.status-badge.active::before { background: var(--accent); }
+.mastery-line { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.bar-track { flex: 1; height: 4px; background: var(--surface-2); overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+.bar-fill.pre { background: var(--faint); }
+.bar-fill.post { background: var(--signal); }
+.bar-fill.good { background: var(--good); }
+.mastery-value { min-width: 34px; color: var(--muted); font-family: var(--mono); font-size: 10px; text-align: right; font-variant-numeric: tabular-nums; }
+.prereq { margin-top: 7px; color: var(--faint); font-size: 11px; }
+
+.path-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 18px; margin-bottom: 26px; border: 1px solid var(--line); background: var(--surface); }
+.path-banner strong { display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.path-banner p { margin: 0; color: var(--muted); font-size: 12px; }
+.path-step { display: flex; gap: 13px; align-items: flex-start; padding: 13px 0; border-top: 1px solid var(--line); }
+.path-step:first-child { border-top: 0; padding-top: 0; }
+.step-num { display: grid; place-items: center; width: 25px; height: 25px; flex: 0 0 25px; border: 1px solid var(--line-strong); color: var(--accent); font-family: var(--mono); font-size: 10px; }
+.step-title { margin: 0 0 2px; font-size: 14px; font-weight: 650; }
+.step-reason { margin: 0; color: var(--muted); font-size: 12px; }
+
+.back-link { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.back-link:hover { color: var(--accent); }
+.module-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .65fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
+.module-aside { border-left: 1px solid var(--line); padding-left: 24px; }
+.aside-block + .aside-block { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.aside-block h3 { margin: 0 0 9px; font-family: var(--mono); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.evidence-list, .misconception-list, .source-list, .side-list { margin: 0; padding: 0; list-style: none; }
+.evidence-list li, .misconception-list li, .side-list li { position: relative; padding: 7px 0 7px 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
+.evidence-list li:first-child, .misconception-list li:first-child, .side-list li:first-child { border-top: 0; }
+.evidence-list li::before { content: ""; position: absolute; left: 0; top: 15px; width: 6px; height: 6px; background: var(--accent); }
+.misconception-list li::before { content: "×"; position: absolute; left: 0; top: 6px; color: var(--signal); font-family: var(--mono); font-size: 12px; }
+.side-list li { padding-left: 0; }
+.activity-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.activity-card { padding: 16px 17px; border: 1px solid var(--line); background: var(--surface); }
+.activity-check { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; }
+.activity-check input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+.activity-title { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.35; }
+.activity-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0 9px; padding-left: 28px; }
+.tag { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 7px; border: 1px solid var(--line); color: var(--muted); background: var(--surface-2); font-family: var(--mono); font-size: 10px; line-height: 1.3; }
+.tag-teal { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.tag-amber { color: var(--signal); background: var(--signal-soft); border-color: transparent; }
+.tag-blue { color: var(--blue); background: var(--blue-soft); border-color: transparent; }
+.activity-body { margin: 0 0 0 28px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.activity-feedback { margin: 10px 0 0 28px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.item-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.item-status .btn-link { font-size: 11px; }
+
+.question-list { display: flex; flex-direction: column; gap: 18px; }
+.question { padding: 20px 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.question.answered { box-shadow: none; }
+.q-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.q-id { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); }
+.q-node { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.phase-tag { display: inline-flex; align-items: center; min-height: 21px; padding: 1px 6px; border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.q-prompt { margin: 0 0 15px; font-size: 17px; font-weight: 600; line-height: 1.55; }
+.q-form { margin: 0; }
+.choice-list { display: flex; flex-direction: column; gap: 7px; }
+.choice { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: transparent; text-align: left; color: var(--ink); font-size: 13px; line-height: 1.55; transition: border-color .15s ease, background .15s ease; }
+.choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.choice .choice-key { flex: 0 0 19px; color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 600; }
+.choice.selected { border-color: var(--accent); background: var(--accent-soft); }
+.choice.correct { border-color: var(--good); background: var(--good-soft); }
+.choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.check-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; cursor: pointer; font-size: 13px; }
+.check-row input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--accent); }
+.input-row { display: flex; align-items: stretch; gap: 9px; max-width: 650px; }
+.text-input, .textarea, .rubric-select { width: 100%; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg); color: var(--ink); padding: 9px 11px; font-size: 13px; line-height: 1.5; }
+.text-input { max-width: 340px; }
+.textarea { min-height: 92px; resize: vertical; font-family: var(--mono); font-size: 12px; }
+.rubric-select { max-width: 100%; }
+.rubric-row { display: grid; grid-template-columns: minmax(120px, .8fr) minmax(0, 1.2fr); gap: 14px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line); }
+.rubric-row:first-child { border-top: 0; }
+.rubric-row label { font-size: 13px; font-weight: 600; }
+.rubric-criterion { display: block; }
+.rubric-weight { display: block; margin-top: 3px; color: var(--faint); font-family: var(--mono); font-size: 10px; font-weight: 400; }
+.feedback { margin-top: 15px; padding: 11px 13px; border-left: 2px solid var(--line-strong); background: var(--surface-2); color: var(--muted); font-size: 12px; line-height: 1.7; }
+.feedback.ok { border-left-color: var(--good); background: var(--good-soft); color: var(--ink); }
+.feedback.bad { border-left-color: var(--bad); background: var(--bad-soft); color: var(--ink); }
+.feedback.neutral { border-left-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.q-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.q-score { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.complete-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); background: var(--accent-soft); }
+.complete-banner strong { font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.complete-banner p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+.compare-list { display: flex; flex-direction: column; }
+.compare-row { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); }
+.compare-row:first-child { border-top: 0; }
+.compare-title { font-size: 13px; font-weight: 600; line-height: 1.45; }
+.compare-bars { display: flex; flex-direction: column; gap: 7px; }
+.compare-bar { display: flex; align-items: center; gap: 9px; }
+.compare-bar .bar-label { flex: 0 0 32px; color: var(--faint); font-family: var(--mono); font-size: 10px; }
+.compare-bar .bar-track { flex: 1; }
+.compare-val { min-width: 44px; color: var(--muted); font-family: var(--mono); font-size: 10px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.review-list { display: flex; flex-direction: column; gap: 10px; }
+.review-card { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 15px 17px; border: 1px solid var(--line); background: var(--surface); }
+.review-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.review-meta { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.6; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty { padding: 28px 0; color: var(--muted); font-size: 13px; }
+.empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-family: var(--serif); font-size: 21px; font-weight: 600; }
+.source-list { border-top: 1px solid var(--line); }
+.source-item { padding: 17px 0; border-bottom: 1px solid var(--line); }
+.source-item-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; }
+.source-kind { color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.source-title { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.35; }
+.source-note { margin: 4px 0; color: var(--muted); font-size: 13px; }
+.source-url { display: inline-block; margin-top: 3px; font-family: var(--mono); font-size: 11px; word-break: break-word; }
+.source-locator { color: var(--faint); font-family: var(--mono); font-size: 10px; }
+.step-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.inline-link { color: var(--accent); font-weight: 600; }
+.callout { padding: 15px 17px; border: 1px solid var(--line); background: var(--surface); }
+.callout strong { display: block; margin-bottom: 3px; font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.callout p { margin: 0; color: var(--muted); font-size: 12px; }
+.appendix-list { display: flex; flex-direction: column; }
+.appendix { padding: 22px 0; border-top: 1px solid var(--line); }
+.appendix:first-child { border-top: 0; padding-top: 0; }
+.appendix .section-title { margin: 3px 0 0; }
+.appendix-body { margin-top: 11px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); font-size: 13px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.appendix-body:empty { display: none; }
+
+@media (max-width: 980px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; width: 100%; max-width: 100vw; padding: 18px 20px 14px; gap: 15px; border-right: 0; border-bottom: 1px solid var(--side-line); }
+  .brand { display: none; }
+  .side-title { border-top: 0; padding-top: 0; }
+  .side-title h2 { font-size: 21px; margin-bottom: 3px; }
+  .side-title p { display: none; }
+  .side-progress { border-top: 1px solid var(--side-line); border-bottom: 1px solid var(--side-line); padding: 10px 0; }
+  .progress-ring { width: 48px; height: 48px; flex-basis: 48px; }
+  .progress-ring::before { inset: 5px; }
+  .progress-ring span { font-size: 11px; }
+  .nav { flex-direction: row; overflow-x: auto; width: 100%; max-width: 100%; padding-bottom: 3px; gap: 0; }
+  .nav-btn { flex: 0 0 auto; width: auto; border-left: 0; border-bottom: 2px solid transparent; padding: 8px 11px; white-space: nowrap; }
+  .nav-btn.active { border-left-color: transparent; border-bottom-color: var(--side-accent); }
+  .nav-count { display: none; }
+  .side-actions { margin-top: 0; flex-direction: row; flex-wrap: wrap; padding-top: 11px; }
+  .side-note { margin-left: auto; }
+  .main { padding-top: 20px; }
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .hero-outcome { padding-top: 0; }
+  .module-layout { grid-template-columns: 1fr; }
+  .module-aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
+  .grid-two { grid-template-columns: 1fr; }
+  .grid-two > .panel { padding-right: 0; }
+  .grid-two > .panel + .panel { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 620px) {
+  .main { padding-left: 16px; padding-right: 16px; }
+  .topbar { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { border-bottom: 1px solid var(--line); }
+  .metric:nth-child(2n) { border-right: 0; }
+  .metric:nth-child(3), .metric:nth-child(4) { border-bottom: 0; }
+  .metric:nth-child(3) { padding-left: 0; }
+  .question { padding: 16px; }
+  .q-prompt { font-size: 15px; }
+  .input-row { flex-direction: column; align-items: stretch; }
+  .text-input { max-width: none; }
+  .rubric-row { grid-template-columns: 1fr; gap: 6px; }
+  .compare-row { grid-template-columns: 1fr; gap: 7px; }
+  .node-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .node-action { grid-column: 2; align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  .page-foot { flex-direction: column; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>这个学习主页需要启用 JavaScript 才能判分与保存进度。</noscript>
+  <script>window.BLUEPRINT = {"schema_version": "0.1", "id": "git-branch-merge", "title": "Git 分支合并：从提交到安全撤销", "language": "zh-CN", "primary_pattern": "procedure", "summary": "用四个能力节点走通 Git 核心操作：理解三个区域，创建与切换分支，合并并解决冲突，以及在共享历史中安全撤销。", "outcome": "学习者能在本地仓库完成分支创建、提交、合并冲突解决，并在不破坏共享历史的前提下撤销错误提交。", "version": "0.1", "updated": "2026-12-25", "tags": ["Git", "版本控制", "程序性技能"], "goals": ["能区分工作区、暂存区和提交，并完成一次规范提交", "能创建、切换分支并完成一次合并", "能识别并解决合并冲突", "能根据是否已推送选择安全的撤销方式"], "review_policy": {"intervals_days": [1, 3, 7, 14], "mastery_threshold": 0.8}, "nodes": [{"id": "N1", "title": "提交与三个区域", "type": "procedure", "objective": "能区分工作区、暂存区和本地仓库，并用 status / add / commit / log 完成和检查一次提交。", "prerequisites": [], "misconceptions": ["git add 就已经生成提交", "工作区改动会自动进入下一次提交"], "evidence": ["能根据 git status 判断改动所处区域", "能写出暂存、提交、查看历史的命令序列"], "source_ids": ["S1", "S2", "S6"]}, {"id": "N2", "title": "分支创建与切换", "type": "procedure", "objective": "能创建并切换分支，理解分支只是指向提交的可移动指针。", "prerequisites": ["N1"], "misconceptions": ["创建分支会自动复制整个仓库目录", "切换分支会丢失已提交历史"], "evidence": ["能写出创建并切换分支的命令", "能解释分支指针随提交前移"], "source_ids": ["S1", "S2"]}, {"id": "N3", "title": "合并与冲突解决", "type": "procedure", "objective": "能把分支合入当前分支，识别冲突标记，解决冲突并完成合并提交。", "prerequisites": ["N1", "N2"], "misconceptions": ["冲突只能整段删除其中一方", "解决冲突后不需要 git add 或提交"], "evidence": ["能复述冲突解决流程并在合并后验证", "能解释冲突标记与双方改动"], "source_ids": ["S1", "S3"]}, {"id": "N4", "title": "安全撤销：restore / revert / reset", "type": "procedure", "objective": "能根据改动所处区域与提交是否已推送，选择 restore、revert 或 reset，并说明风险。", "prerequisites": ["N1", "N2"], "misconceptions": ["reset --hard 可以随意用于共享分支", "revert 会删除原有提交历史"], "evidence": ["能为三个撤销场景选择合适命令", "能说明 reset --hard 会丢弃哪些改动"], "source_ids": ["S1", "S4", "S5"]}], "items": [{"id": "Q1", "node": "N1", "kind": "single_choice", "phase": "diagnostic", "difficulty": 1, "points": 1, "prompt": "哪个命令把工作区的改动放入暂存区？", "options": {"A": "git add", "B": "git commit", "C": "git push", "D": "git clone"}, "answer": "A", "explain": "git add 把改动放入暂存区；git commit 才生成提交。", "source_ids": ["S1"]}, {"id": "Q2", "node": "N1", "kind": "short_answer", "phase": "practice", "difficulty": 1, "points": 1, "prompt": "写出一条查看简洁提交历史的命令。", "answer": "git log --oneline", "keywords": ["git log", "oneline"], "explain": "--oneline 把每笔提交压缩成一行。", "source_ids": ["S6"]}, {"id": "Q3", "node": "N2", "kind": "single_choice", "phase": "diagnostic", "difficulty": 1, "points": 1, "prompt": "创建并立即切换到新分支 feature/quiz，应使用哪个命令？", "options": {"A": "git switch -c feature/quiz", "B": "git merge feature/quiz", "C": "git branch feature/quiz", "D": "git remote add feature/quiz"}, "answer": "A", "explain": "git switch -c 创建分支并切换；git branch 只创建不切换。", "source_ids": ["S2"]}, {"id": "Q4", "node": "N2", "kind": "short_answer", "phase": "practice", "difficulty": 2, "points": 1, "prompt": "写出一条从当前分支切到已存在分支 feature/quiz，再查看状态的命令序列。", "answer": "git switch feature/quiz && git status", "keywords": ["git switch", "git status"], "explain": "git switch 切分支，git status 确认当前分支与工作区状态；用 git checkout 切换也可接受。", "source_ids": ["S1", "S2"]}, {"id": "Q5", "node": "N3", "kind": "rubric_task", "phase": "practice", "difficulty": 3, "points": 4, "prompt": "场景：feature/a 与 main 都修改了 README 同一行。请给出解决冲突并完成合并的步骤，并说明如何验证合并结果。", "rubric": [{"criterion": "冲突处理步骤", "weight": 0.5, "levels": [{"label": "0", "descriptor": "步骤缺失或直接强制覆盖", "score": 0}, {"label": "1", "descriptor": "能打开冲突文件但未说明编辑与暂存", "score": 1}, {"label": "2", "descriptor": "能打开冲突文件、保留/合并所需内容、git add 并提交", "score": 2}]}, {"criterion": "验证与风险意识", "weight": 0.5, "levels": [{"label": "0", "descriptor": "没有验证步骤", "score": 0}, {"label": "1", "descriptor": "只检查状态或只跑一次命令", "score": 1}, {"label": "2", "descriptor": "检查 status/log/文件内容，并说明必要时如何回退", "score": 2}]}], "explain": "参考流程：git switch main → git merge feature/a → 打开冲突文件并保留需要的内容 → git add README.md → git commit → git log --oneline 与 git status 验证。", "source_ids": ["S1", "S3"]}, {"id": "Q6", "node": "N4", "kind": "short_answer", "phase": "transfer", "difficulty": 2, "points": 1, "prompt": "要撤销一笔已经推送到共享分支的提交，同时不改写历史，应使用什么命令？", "answer": "git revert <commit>", "keywords": ["git revert"], "explain": "git revert 会生成一笔反向提交，不改写已共享历史；git reset --hard 不适合已推送提交。", "source_ids": ["S4"]}, {"id": "Q7", "node": "N3", "kind": "single_choice", "phase": "diagnostic", "difficulty": 2, "points": 1, "prompt": "合并冲突解决后，为什么还需要 git add 冲突文件？", "options": {"A": "标记冲突已解决并暂存，之后才能完成合并提交", "B": "删除整个仓库", "C": "自动推送到远程", "D": "撤销所有历史提交"}, "answer": "A", "explain": "解决冲突后要 git add 标记已解决，再 git commit 完成合并提交。", "source_ids": ["S3"]}, {"id": "Q8", "node": "N4", "kind": "single_choice", "phase": "diagnostic", "difficulty": 2, "points": 1, "prompt": "想撤销一笔已经推送到共享分支的提交，又不想改写历史，应优先使用？", "options": {"A": "git revert", "B": "git reset --hard", "C": "git clean -fd", "D": "rm -rf .git"}, "answer": "A", "explain": "git revert 生成反向提交，不改写已共享历史；reset --hard 会重写历史且风险高。", "source_ids": ["S4"]}, {"id": "Q9", "node": "N1", "kind": "single_choice", "phase": "posttest", "difficulty": 1, "points": 1, "prompt": "执行 git add 后，改动位于哪个区域？", "options": {"A": "暂存区", "B": "远程仓库", "C": "回收站", "D": "标签"}, "answer": "A", "explain": "git add 把改动放入暂存区；git commit 才生成提交。", "source_ids": ["S1"]}, {"id": "Q10", "node": "N2", "kind": "short_answer", "phase": "posttest", "difficulty": 2, "points": 1, "prompt": "写出创建并切换到新分支 bugfix 的命令。", "answer": "git switch -c bugfix", "keywords": ["git switch", "-c", "bugfix"], "explain": "git switch -c 创建并切换分支；旧写法 git checkout -b 也可接受。", "source_ids": ["S2"]}, {"id": "Q11", "node": "N3", "kind": "single_choice", "phase": "posttest", "difficulty": 2, "points": 1, "prompt": "文件中出现 <<<<<<< ======= >>>>>>> 冲突标记时，正确做法是？", "options": {"A": "编辑文件保留需要的内容，然后 git add 并提交", "B": "直接删除整个文件", "C": "忽略冲突并 force push", "D": "重新安装 Git"}, "answer": "A", "explain": "冲突标记提示双方改动；手动合并后 git add 标记解决并提交。", "source_ids": ["S3"]}], "activities": [{"id": "A1", "nodes": ["N1", "N2"], "pattern": "guided_practice", "title": "从一次提交到 feature 分支", "instructions": "在练习仓库中完成：git status → 修改文件 → git add → git commit → git switch -c feature/demo → 再提交一次 → git log --oneline --graph。", "duration_min": 12, "feedback": "对照每步后的 git status 与 log，检查提交是否在正确分支上。", "source_ids": ["S1", "S2", "S6"]}, {"id": "A2", "nodes": ["N3"], "pattern": "performance_task", "title": "制造并解决一次合并冲突", "instructions": "让 main 与 feature 分支修改同一行，执行合并，手动解决冲突并完成合并提交；在 README 记录每一步命令与结果。", "duration_min": 15, "feedback": "用冲突标记、暂存记录和最终文件内容检查是否真正解决冲突。", "source_ids": ["S3"]}, {"id": "A3", "nodes": ["N4"], "pattern": "error_analysis", "title": "给三条撤销命令选场景", "instructions": "分别给 git restore work.txt、git restore --staged work.txt、git revert HEAD 与 git reset --hard 写适用场景和风险；挑错一条常见误用并改写。", "duration_min": 8, "feedback": "重点核对「是否改写历史」「影响工作区/暂存区/远程」两类风险。", "source_ids": ["S4", "S5"]}], "sources": [{"id": "S1", "title": "Pro Git（中文版）", "kind": "book", "url": "https://git-scm.com/book/zh/v2", "accessed": "2026-12-25", "notes": "Git 基础、分支、合并与撤销的系统教程。"}, {"id": "S2", "title": "git-switch 文档", "kind": "doc", "url": "https://git-scm.com/docs/git-switch", "accessed": "2026-12-25", "notes": "git switch -c 与切换分支的官方说明。"}, {"id": "S3", "title": "git-merge 文档", "kind": "doc", "url": "https://git-scm.com/docs/git-merge", "accessed": "2026-12-25", "notes": "合并、冲突与合并提交的官方说明。"}, {"id": "S4", "title": "git-revert 文档", "kind": "doc", "url": "https://git-scm.com/docs/git-revert", "accessed": "2026-12-25", "notes": "通过新提交撤销既有提交。"}, {"id": "S5", "title": "git-restore 文档", "kind": "doc", "url": "https://git-scm.com/docs/git-restore", "accessed": "2026-12-25", "notes": "恢复工作区或暂存区文件。"}, {"id": "S6", "title": "git-log 文档", "kind": "doc", "url": "https://git-scm.com/docs/git-log", "accessed": "2026-12-25", "notes": "历史查看与 --oneline / --graph。"}]};</script>
+  <script>/* learn-kit-blueprint core engine (pure JS, no DOM) — mirrors engine/learning_engine.py */
+(function (global) {
+  "use strict";
+
+  const MISSING = Symbol("missing");
+
+  function normText(value) {
+    return String(value == null ? "" : value)
+      .trim().toLowerCase()
+      .replace(/[^\w\u4e00-\u9fff\s]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function choiceSet(value) {
+    if (Array.isArray(value)) return new Set(value.map(v => String(v).trim().toUpperCase()).filter(Boolean));
+    return new Set(String(value == null ? "" : value).trim().toUpperCase().split(/[,;\s，；]+/).filter(Boolean));
+  }
+
+  function getPath(data, path) {
+    if (!path) return data;
+    let cur = data;
+    const tokens = [];
+    const re = /([^.\[\]]+)|\[(\d+)\]/g;
+    let m;
+    while ((m = re.exec(String(path)))) tokens.push(m[1] !== undefined ? m[1] : { index: Number(m[2]) });
+    for (const token of tokens) {
+      try {
+        if (typeof token === "object") {
+          if (!Array.isArray(cur)) return MISSING;
+          cur = cur[token.index];
+        } else if (Array.isArray(cur)) {
+          cur = cur[Number(token)];
+        } else {
+          cur = cur[token];
+        }
+      } catch (e) { return MISSING; }
+      if (cur === undefined) return MISSING;
+    }
+    return cur;
+  }
+
+  function scoreRubric(item, criterionScores) {
+    const rubrics = item.rubric || [];
+    const totalWeight = rubrics.reduce((a, r) => a + (Number(r.weight ?? 1) || 1), 0) || 1;
+    let weighted = 0;
+    const details = [];
+    for (const r of rubrics) {
+      const levels = r.levels || [];
+      const maxScore = Math.max(1, ...levels.map(l => Number(l.score ?? 0)));
+      let raw = Number((criterionScores || {})[r.criterion] ?? 0);
+      raw = Math.max(0, Math.min(raw, maxScore));
+      const weight = Number(r.weight ?? 1) || 1;
+      weighted += (raw / maxScore) * weight;
+      details.push({ criterion: r.criterion, raw, max: maxScore, weight });
+    }
+    return { score: weighted / totalWeight, details };
+  }
+
+  function gradeItem(item, response, opts) {
+    opts = opts || {};
+    const base = { item_id: item.id, node: item.node, kind: item.kind, phase: item.phase,
+                   points: Number(item.points ?? 1) || 1 };
+    const explain = String(item.explain || "").trim();
+    const errors = [];
+
+    if (item.kind === "rubric_task") {
+      if (opts.rubricScores) {
+        const r = scoreRubric(item, opts.rubricScores);
+        return { ...base, score: r.score, correct: null, feedback: `Rubric 评分：${Math.round(r.score * 100)}%`, rubric: r };
+      }
+      if (typeof opts.rubricScore === "number") {
+        const score = Math.max(0, Math.min(1, opts.rubricScore));
+        return { ...base, score, correct: null, feedback: `Rubric 评分：${Math.round(score * 100)}%`, rubric: { given: score } };
+      }
+      return { ...base, score: 0, correct: null, feedback: "需要 rubric 评分", errors: ["rubric_score_required"] };
+    }
+
+    const empty = response === undefined || response === null ||
+      (typeof response === "string" && !response.trim());
+    if (empty) {
+      return { ...base, score: 0, correct: false, feedback: "未作答。" + (item.answer != null ? `参考：${item.answer}` : ""), errors: ["empty_response"] };
+    }
+
+    if (item.kind === "single_choice") {
+      const expected = String(item.answer || "").trim().toUpperCase();
+      let given = String(response).trim().toUpperCase();
+      if (given && item.options && given[0] in item.options) given = given[0];
+      const correct = given === expected;
+      return { ...base, score: correct ? 1 : 0, correct,
+               feedback: `${correct ? "回答正确" : "回答错误"}；正确答案：${expected}。${explain}`.trim() };
+    }
+
+    if (item.kind === "multi_choice") {
+      const expected = new Set((item.answer || []).map(x => String(x).trim().toUpperCase()));
+      const given = choiceSet(response);
+      const correct = given.size > 0 && given.size === expected.size && [...expected].every(x => given.has(x));
+      return { ...base, score: correct ? 1 : 0, correct,
+               feedback: `${correct ? "回答正确" : "回答错误"}；正确答案：${[...expected].sort().join("、")}。${explain}`.trim() };
+    }
+
+    if (item.kind === "numeric") {
+      const expected = Number(item.answer);
+      const tolerance = Number(item.tolerance ?? 0) || 0;
+      let given = Number(String(response).replace(/,/g, "").trim());
+      if (!Number.isFinite(given)) {
+        return { ...base, score: 0, correct: false,
+                 feedback: `无法解析为数字；预期 ${expected} ± ${tolerance}。${explain}`.trim(), errors: ["invalid_number"] };
+      }
+      const correct = Math.abs(given - expected) <= tolerance;
+      return { ...base, score: correct ? 1 : 0, correct,
+               feedback: `${correct ? "回答正确" : "回答错误"}；预期 ${expected} ± ${tolerance}，你的答案 ${given}。${explain}`.trim() };
+    }
+
+    if (item.kind === "short_answer") {
+      const expected = normText(item.answer);
+      const given = normText(response);
+      const keywords = (item.keywords || []).map(normText).filter(Boolean);
+      let score = 0;
+      if (expected && given && (expected === given || given.includes(expected))) score = 1;
+      else if (keywords.length) score = keywords.filter(k => given.includes(k)).length / keywords.length;
+      const correct = score >= 0.8;
+      return { ...base, score, correct,
+               feedback: `${correct ? "回答正确" : "部分正确/待改进"}；参考：${item.answer}。${explain}`.trim() };
+    }
+
+    if (item.kind === "structured") {
+      const checks = item.checks || [];
+      if (!checks.length) return { ...base, score: 0, correct: false, feedback: "结构化题缺少 checks。", errors: ["checks_required"] };
+      let data = response;
+      if (typeof response === "string") {
+        try { data = JSON.parse(response); }
+        catch (e) { return { ...base, score: 0, correct: false, feedback: `结构化输出不是合法 JSON：${e.message}`, errors: ["invalid_json"] }; }
+      }
+      let passedW = 0, totalW = 0;
+      const failed = [];
+      for (const chk of checks) {
+        const weight = Number(chk.weight ?? 1) || 1;
+        totalW += weight;
+        const actual = getPath(data, chk.path || "");
+        const expected = chk.value;
+        const type = chk.type || "equals";
+        let ok = false;
+        if (type === "equals") ok = actual !== MISSING && JSON.stringify(actual) === JSON.stringify(expected);
+        else if (type === "contains") {
+          if (actual !== MISSING && actual !== null) {
+            if (Array.isArray(actual)) ok = actual.some(x => JSON.stringify(x) === JSON.stringify(expected));
+            else ok = String(actual).includes(String(expected));
+          }
+        } else if (type === "regex") {
+          ok = actual !== MISSING && new RegExp(String(expected)).test(String(actual));
+        }
+        if (ok) passedW += weight; else failed.push(`${chk.path || "response"}: ${type} ${JSON.stringify(expected)}`);
+      }
+      const score = totalW ? passedW / totalW : 0;
+      const correct = score >= 0.999;
+      return { ...base, score, correct,
+               feedback: correct ? "结构化输出通过全部检查。" : "结构化输出未通过：" + failed.join("；"), errors: failed };
+    }
+
+    if (item.kind === "code") {
+      const tests = item.tests || [];
+      if (!tests.length) return { ...base, score: 0, correct: false, feedback: "代码题缺少 tests。", errors: ["tests_required"] };
+      if (typeof opts.codeRunner !== "function") {
+        return { ...base, score: 0, correct: false, feedback: "代码题需要 codeRunner 执行测试。", errors: ["code_runner_required"] };
+      }
+      let out;
+      try { out = opts.codeRunner(item, response); }
+      catch (e) { return { ...base, score: 0, correct: false, feedback: `代码测试执行失败：${e.message}`, errors: ["code_runner_error"] }; }
+      if (!out || typeof out !== "object") return { ...base, score: 0, correct: false, feedback: "codeRunner 返回格式无效", errors: ["code_runner_invalid"] };
+      const passed = Number(out.passed || 0), total = Number(out.total || tests.length) || tests.length;
+      const score = total ? Math.max(0, Math.min(1, passed / total)) : 0;
+      const correct = total > 0 && passed >= total;
+      return { ...base, score, correct,
+               feedback: `${correct ? "全部测试通过" : "测试未全部通过"}：${passed}/${total}。${explain}`.trim(),
+               errors: (out.errors || []).map(String) };
+    }
+
+    throw new Error(`unsupported item kind: ${item.kind}`);
+  }
+
+  function dateISO(d) {
+    if (d == null) {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+    if (typeof d === "string") return d;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function addDays(iso, days) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    return dateISO(dt);
+  }
+
+  class LearningEngine {
+    constructor(blueprint, state) {
+      this.blueprint = blueprint;
+      this.nodes = Object.fromEntries((blueprint.nodes || []).map(n => [n.id, n]));
+      this.nodeOrder = (blueprint.nodes || []).map(n => n.id);
+      this.items = Object.fromEntries((blueprint.items || []).map(i => [i.id, i]));
+      this.policy = blueprint.review_policy || {};
+      this.threshold = Number(this.policy.mastery_threshold ?? 0.8);
+      this.intervals = (this.policy.intervals_days || [1, 3, 7, 14]).map(Number);
+      this.state = state || {};
+      this.state.responses = this.state.responses || {};
+      this.state.reviews = this.state.reviews || {};
+      this.state.activities = this.state.activities || {};
+    }
+
+    itemsForPhases(phases) {
+      const set = new Set(phases);
+      return Object.values(this.items).filter(it => set.has(it.phase));
+    }
+
+    mastery(phases) {
+      const phaseSet = phases ? new Set(phases) : null;
+      const report = {};
+      for (const nid of this.nodeOrder) {
+        const node = this.nodes[nid];
+        const evidence = [];
+        for (const [qid, rec] of Object.entries(this.state.responses)) {
+          const item = this.items[qid];
+          if (!item || rec.node !== nid || rec.score == null) continue;
+          if (phaseSet && !phaseSet.has(item.phase)) continue;
+          evidence.push({ score: Number(rec.score) || 0, weight: Number(item.points ?? 1) || 1, qid });
+        }
+        let value = null, status = "unassessed";
+        if (evidence.length) {
+          const tw = evidence.reduce((a, e) => a + e.weight, 0) || 1;
+          value = evidence.reduce((a, e) => a + e.score * e.weight, 0) / tw;
+          status = value >= this.threshold ? "mastered" : "learning";
+        }
+        report[nid] = {
+          node_id: nid, title: node?.title || "", mastery: value == null ? null : Number(value.toFixed(4)),
+          mastered: status === "mastered", status, evidence_count: evidence.length,
+          item_ids: evidence.map(e => e.qid), threshold: this.threshold,
+        };
+      }
+      return report;
+    }
+
+    diagnose() {
+      const nodes = this.mastery(["diagnostic"]);
+      return {
+        blueprint_id: this.blueprint.id, primary_pattern: this.blueprint.primary_pattern,
+        threshold: this.threshold, nodes,
+        blind_spots: Object.keys(nodes).filter(nid => !nodes[nid].mastered),
+        unassessed: Object.keys(nodes).filter(nid => nodes[nid].status === "unassessed"),
+      };
+    }
+
+    path(limit) {
+      const mastery = this.mastery();
+      const unmastered = this.nodeOrder.filter(nid => !mastery[nid].mastered);
+      const indeg = Object.fromEntries(unmastered.map(nid => [nid, 0]));
+      const children = Object.fromEntries(unmastered.map(nid => [nid, []]));
+      for (const nid of unmastered) {
+        for (const pre of this.nodes[nid].prerequisites || []) {
+          if (pre in indeg) { indeg[nid] += 1; children[pre].push(nid); }
+        }
+      }
+      const ready = unmastered.filter(nid => indeg[nid] === 0);
+      const key = nid => [mastery[nid].mastery == null ? 0 : mastery[nid].mastery, this.nodeOrder.indexOf(nid)];
+      const order = [];
+      while (ready.length) {
+        ready.sort((a, b) => {
+          const ka = key(a), kb = key(b);
+          return ka[0] - kb[0] || ka[1] - kb[1];
+        });
+        const nid = ready.shift();
+        order.push(nid);
+        for (const child of children[nid]) { indeg[child] -= 1; if (indeg[child] === 0) ready.push(child); }
+      }
+      for (const nid of unmastered) if (!order.includes(nid)) order.push(nid);
+      const out = [];
+      for (const [idx, nid] of order.entries()) {
+        if (limit != null && idx >= limit) break;
+        const node = this.nodes[nid], info = mastery[nid];
+        const blocked = (node.prerequisites || []).filter(p => !mastery[p].mastered);
+        let reason = info.status === "unassessed" ? "尚未评估，先诊断或学习" :
+          (info.mastery != null ? `掌握度 ${Math.round(info.mastery * 100)}% 低于 ${Math.round(this.threshold * 100)}%` : "");
+        if (blocked.length) reason = (reason ? reason + "；" : "") + "先完成前置：" + blocked.join("、");
+        const recItems = Object.keys(this.items).filter(qid => this.items[qid].node === nid && !(qid in this.state.responses)).slice(0, 3);
+        out.push({ node_id: nid, title: node.title || "", mastery: info.mastery, status: info.status,
+                   blocked_by: blocked, reason, recommended_item_ids: recItems });
+      }
+      return out;
+    }
+
+    reviewQueue(today, includeFuture) {
+      const todayS = dateISO(today || undefined);
+      const queue = [];
+      for (const [nid, rev] of Object.entries(this.state.reviews)) {
+        const stage = Number(rev.stage || 0);
+        if (stage >= this.intervals.length) continue;
+        const base = stage === 0 ? rev.learned_on : rev.last_on;
+        if (!base) continue;
+        const due = addDays(base, this.intervals[stage]);
+        const days = Math.round((new Date(due) - new Date(todayS)) / 86400000);
+        if (includeFuture || due <= todayS) {
+          queue.push({ node_id: nid, title: this.nodes[nid]?.title || "", stage,
+                       due_on: due, days_until: days, mastery: this.mastery()[nid]?.mastery });
+        }
+      }
+      queue.sort((a, b) => a.due_on.localeCompare(b.due_on) || this.nodeOrder.indexOf(a.node_id) - this.nodeOrder.indexOf(b.node_id));
+      return queue;
+    }
+
+    recordResponse(itemId, response, opts) {
+      opts = opts || {};
+      const item = this.items[itemId];
+      if (!item) throw new Error(`unknown item ${itemId}`);
+      const result = gradeItem(item, response, opts);
+      const when = dateISO(opts.when || undefined);
+      this.state.responses[itemId] = {
+        response, score: result.score, correct: result.correct, when, kind: result.kind,
+        phase: result.phase, node: result.node, feedback: result.feedback, rubric: result.rubric || null,
+      };
+      const mastery = this.mastery();
+      if (mastery[result.node]?.mastered && !this.state.reviews[result.node]) {
+        this.state.reviews[result.node] = { stage: 0, learned_on: when, last_on: when, history: [] };
+      }
+      return result;
+    }
+
+    recordReview(nodeId, passed, when) {
+      if (!this.state.reviews[nodeId]) throw new Error(`node ${nodeId} not in review queue`);
+      const whenS = dateISO(when || undefined);
+      const rev = this.state.reviews[nodeId];
+      const stage = Number(rev.stage || 0);
+      (rev.history = rev.history || []).push({ on: whenS, passed: !!passed, stage_before: stage });
+      const next = passed ? stage + 1 : 0;
+      rev.stage = next;
+      rev.last_on = whenS;
+      return { node_id: nodeId, stage: next, last_on: whenS, passed: !!passed, completed: next >= this.intervals.length };
+    }
+
+    toggleActivity(aid) {
+      this.state.activities[aid] = !this.state.activities[aid];
+      return !!this.state.activities[aid];
+    }
+
+    stateJSON() { return JSON.parse(JSON.stringify(this.state)); }
+  }
+
+  const api = { gradeItem, scoreRubric, normText, LearningEngine, dateISO, addDays };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.LK = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+  <script>(function () {
+  "use strict";
+  const BP = window.BLUEPRINT;
+  const LK = window.LK;
+  const STORAGE_KEY = "learnkit-blueprint:" + BP.id;
+  const THEME_KEY = "learnkit-blueprint-theme";
+  const VIEWS = ["overview", "roadmap", "module", "diagnose", "practice", "posttest", "review", "sources", "appendices"];
+  const PHASE = { diagnostic: "诊断", practice: "练习", posttest: "后测", transfer: "迁移" };
+  const PATTERNS = {
+    concept: "概念理解", procedure: "程序操作", language: "语言表达",
+    problem_solving: "问题解决", project: "项目实践", mixed: "混合策略",
+  };
+  const ACT_PATTERNS = {
+    worked_example: "示例建模", guided_practice: "引导练习", independent_practice: "独立练习",
+    retrieval_practice: "提取练习", explain_back: "讲给别人", error_analysis: "错误分析",
+    performance_task: "表现任务", reflection: "自省复盘", project: "项目实践",
+  };
+  const KIND_LABEL = {
+    single_choice: "单选", multi_choice: "多选", numeric: "数值", short_answer: "简答",
+    structured: "结构化", code: "代码", rubric_task: "Rubric 任务",
+  };
+  const SIDE_NAV = [
+    ["overview", "总览"], ["roadmap", "学习路线"], ["diagnose", "诊断"], ["practice", "练习"],
+    ["posttest", "后测 / 迁移"], ["review", "复习"], ["sources", "来源"],
+  ];
+  const app = document.getElementById("app");
+  let engine;
+  let savedOK = true;
+  let notice = "";
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[ch]));
+  }
+  function pct(v) { return v == null ? "—" : Math.round(Number(v) * 100) + "%"; }
+  function fmtNum(v) { return v == null ? "—" : Number(v).toFixed(2).replace(/\.00$/, ""); }
+  function today() { return LK.dateISO(); }
+  function statusLabel(s) { return s === "mastered" ? "已掌握" : s === "learning" ? "学习中" : "未评估"; }
+  function phaseLabel(p) { return PHASE[p] || p; }
+  function patternLabel(p) { return PATTERNS[p] || p; }
+  function kindLabel(k) { return KIND_LABEL[k] || k; }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) { return {}; }
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(engine.stateJSON()));
+      savedOK = true;
+    } catch (e) { savedOK = false; }
+  }
+  function exportState() {
+    const payload = {
+      blueprint_id: BP.id, exported_at: new Date().toISOString(),
+      state: engine.stateJSON(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `learnkit-blueprint-${BP.id}-progress.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notice = "进度已导出为 JSON";
+    render();
+  }
+  function importStateFile(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        const raw = parsed && typeof parsed === "object" && parsed.state && typeof parsed.state === "object"
+          ? parsed.state : parsed;
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("JSON 顶层必须是对象");
+        for (const key of ["responses", "reviews", "activities"]) {
+          if (raw[key] != null && (typeof raw[key] !== "object" || Array.isArray(raw[key]))) {
+            throw new Error(`字段 ${key} 必须是对象`);
+          }
+        }
+        engine = new LK.LearningEngine(BP, {
+          responses: raw.responses || {}, reviews: raw.reviews || {}, activities: raw.activities || {},
+        });
+        notice = "进度已导入并保存到本机";
+        saveState();
+        render();
+      } catch (err) {
+        notice = "导入失败：" + err.message;
+        render();
+      }
+    };
+    reader.onerror = () => { notice = "导入失败：无法读取文件"; render(); };
+    reader.readAsText(file);
+  }
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  function effectiveTheme() {
+    const attr = document.documentElement.dataset.theme;
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function toggleTheme() {
+    const next = effectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    render();
+  }
+  function resetProgress() {
+    if (!window.confirm("清空本机保存的诊断、练习与复习进度？此操作不能撤销。")) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    engine = new LK.LearningEngine(BP, {});
+    go("overview");
+    render();
+  }
+
+  function route() {
+    const raw = (location.hash || "").replace(/^#/, "");
+    if (!raw) return { view: "overview", node: null };
+    const [view, node] = raw.split("/");
+    return { view: VIEWS.includes(view) ? view : "overview", node: node || null };
+  }
+  function go(view, node) {
+    const hash = "#" + view + (node ? "/" + node : "");
+    if (location.hash === hash) { render(); window.scrollTo(0, 0); }
+    else location.hash = hash;
+  }
+  function rerenderKeepScroll() {
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
+
+  function itemStatuses(phases) {
+    const items = engine.itemsForPhases(phases);
+    const answered = items.filter(it => engine.state.responses[it.id]).length;
+    return { total: items.length, answered };
+  }
+  function masteredStats() {
+    const all = engine.mastery();
+    const values = Object.values(all);
+    return {
+      all,
+      mastered: values.filter(v => v.mastered).length,
+      total: values.length,
+      percent: values.length ? Math.round(values.filter(v => v.mastered).length / values.length * 100) : 0,
+    };
+  }
+
+  function renderShell(routeState, selectedNode) {
+    const stats = masteredStats();
+    const diag = itemStatuses(["diagnostic"]);
+    const due = engine.reviewQueue(today()).length;
+    const navCounts = {
+      roadmap: `${stats.mastered}/${stats.total}`,
+      diagnose: `${diag.answered}/${diag.total}`,
+      practice: (() => { const x = itemStatuses(["practice"]); return `${x.answered}/${x.total}`; })(),
+      posttest: (() => { const x = itemStatuses(["posttest", "transfer"]); return `${x.answered}/${x.total}`; })(),
+      review: due > 0 ? `${due} 到期` : "",
+    };
+    const activeView = routeState.view === "module" ? "roadmap" : routeState.view;
+    const navItems = SIDE_NAV.concat((BP.appendices && BP.appendices.length) ? [["appendices", "附录"]] : []);
+    const nav = navItems.map(([view, label], i) => {
+      const active = view === activeView;
+      const count = navCounts[view] || "";
+      return `<button type="button" class="nav-btn${active ? " active" : ""}" data-view="${view}" ${active ? 'aria-current="page"' : ""}>
+        <span class="nav-label"><span class="nav-idx">${String(i + 1).padStart(2, "0")}</span>${esc(label)}</span>
+        ${count ? `<span class="nav-count">${esc(count)}</span>` : ""}
+      </button>`;
+    }).join("");
+    const viewHtml = renderView(routeState, selectedNode);
+    const themeLabel = effectiveTheme() === "dark" ? "切到浅色" : "切到深色";
+    return `<div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">LK</span>
+          <span><strong>LEARN KIT</strong><small>学习蓝图 · learning blueprint</small></span>
+        </div>
+        <div class="side-title">
+          <h2>${esc(BP.title)}</h2>
+          <p>${esc(BP.summary || "")}</p>
+        </div>
+        <div class="side-progress">
+          <div class="progress-ring" style="--p:${stats.percent}" role="img" aria-label="已掌握 ${stats.percent}%"><span>${stats.percent}%</span></div>
+          <div>
+            <strong>${stats.mastered} / ${stats.total} 节点掌握</strong>
+            <small>凭当前证据加权，阈值 ${Math.round((engine.threshold || 0.8) * 100)}%</small>
+          </div>
+        </div>
+        <nav class="nav" aria-label="学习导航">${nav}</nav>
+        <div class="side-actions">
+          <button type="button" class="side-btn" data-action="theme-toggle">${themeLabel}</button>
+          <button type="button" class="side-btn" data-action="export-state">导出进度</button>
+          <button type="button" class="side-btn" data-action="import-state">导入进度</button>
+          <input type="file" id="import-state-file" accept=".json,application/json" hidden>
+          <button type="button" class="side-btn" data-action="reset">重置进度</button>
+          <div class="side-note">${savedOK ? esc(notice || "进度已保存到本机") : "本机保存不可用，仅本次会话生效"}</div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <p class="eyebrow">LEARN KIT · 学习蓝图 / ${esc(BP.id)}</p>
+          <span class="pattern-chip">${esc(patternLabel(BP.primary_pattern))} · ${esc(BP.language)}${BP.target_language ? " → " + esc(BP.target_language) : ""}</span>
+        </header>
+        <div class="view" id="view">${viewHtml}</div>
+        <footer class="page-foot">
+          <span>${esc(BP.title)} · 学习蓝图 ${esc(BP.version || "0.1")}</span>
+          <span>单文件离线 · 进度保存在 localStorage</span>
+        </footer>
+      </main>
+    </div>`;
+  }
+
+  function renderView(r, selectedNode) {
+    if (r.view === "roadmap") return viewRoadmap();
+    if (r.view === "module") return viewModule(selectedNode);
+    if (r.view === "diagnose") return viewQuestionSet("diagnose");
+    if (r.view === "practice") return viewQuestionSet("practice");
+    if (r.view === "posttest") return viewQuestionSet("posttest");
+    if (r.view === "review") return viewReview();
+    if (r.view === "sources") return viewSources();
+    if (r.view === "appendices") return viewAppendices();
+    return viewOverview();
+  }
+
+  function nextStep() {
+    const d = itemStatuses(["diagnostic"]);
+    if (d.total && d.answered < d.total) {
+      return { kicker: "下一步", title: "先做诊断，找到盲区", text: "诊断会按能力节点给出证据；不会的题直接提交也可进入下一题。", button: "开始诊断", view: "diagnose" };
+    }
+    const path = engine.path(1);
+    if (path.length) {
+      return { kicker: "下一步", title: "学习：" + path[0].title, text: path[0].reason || "按学习路线补齐当前短板。", button: "进入模块", view: "module", node: path[0].node_id };
+    }
+    const p = itemStatuses(["posttest", "transfer"]);
+    if (p.total && p.answered < p.total) {
+      return { kicker: "下一步", title: "完成后测 / 迁移", text: "用后测与迁移任务检验学习是否真正发生。", button: "去做后测", view: "posttest" };
+    }
+    const due = engine.reviewQueue(today()).length;
+    if (due) return { kicker: "下一步", title: `${due} 个节点到期复习`, text: "用主动回忆回访；记住的推进下一轮，忘记的重置复习节奏。", button: "去复习", view: "review" };
+    return { kicker: "下一步", title: "保持节奏", text: "当前没有待完成的主线任务；可以回看学习路线或等待复习到期。", button: "查看学习路线", view: "roadmap" };
+  }
+
+  function viewOverview() {
+    const stats = masteredStats();
+    const diag = engine.mastery(["diagnostic"]);
+    const post = engine.mastery(["practice", "posttest", "transfer"]);
+    const diagItems = itemStatuses(["diagnostic"]);
+    const postItems = itemStatuses(["practice", "posttest", "transfer"]);
+    const blind = Object.keys(diag).filter(nid => !diag[nid].mastered);
+    const assessedDiag = Object.values(diag).filter(x => x.mastery != null);
+    const diagAvg = assessedDiag.length ? assessedDiag.reduce((a, x) => a + x.mastery, 0) / assessedDiag.length : null;
+    const assessedPost = Object.values(post).filter(x => x.mastery != null);
+    const postAvg = assessedPost.length ? assessedPost.reduce((a, x) => a + x.mastery, 0) / assessedPost.length : null;
+    const activities = BP.activities || [];
+    const doneActs = activities.filter(a => engine.state.activities[a.id]).length;
+    const next = nextStep();
+    const nextBtn = `<button type="button" class="btn btn-primary" data-view="${next.view}" ${next.node ? `data-node="${esc(next.node)}"` : ""}>${esc(next.button)}</button>`;
+    const blindHtml = blind.length ? `<ul class="evidence-list">${blind.map(nid => {
+      const m = diag[nid], node = engine.nodes[nid];
+      const status = m.status === "unassessed" ? "待诊断" : `诊断 ${pct(m.mastery)}`;
+      return `<li class="item-status"><span><strong>${esc(node.title)}</strong> <span class="small">· ${esc(status)}</span></span><button type="button" class="btn-link" data-view="module" data-node="${esc(nid)}">去学习</button></li>`;
+    }).join("")}</ul>` : `<div class="empty"><strong>${diagItems.answered ? "诊断过关" : "尚未诊断"}</strong>${diagItems.answered ? "所有诊断节点达到掌握阈值。" : "完成『诊断』后，这里会列出需要优先补齐的能力节点。"}</div>`;
+    const compareRows = BP.nodes.map(node => {
+      const pre = diag[node.id].mastery, after = post[node.id].mastery;
+      const preW = pre == null ? 0 : Math.round(pre * 100);
+      const postW = after == null ? 0 : Math.round(after * 100);
+      return `<div class="compare-row">
+        <div class="compare-title">${esc(node.title)}</div>
+        <div class="compare-bars">
+          <div class="compare-bar"><span class="bar-label">前测</span><span class="bar-track"><span class="bar-fill pre" style="width:${preW}%"></span></span><span class="compare-val">${pct(pre)}</span></div>
+          <div class="compare-bar"><span class="bar-label">学后</span><span class="bar-track"><span class="bar-fill post" style="width:${postW}%"></span></span><span class="compare-val">${pct(after)}</span></div>        </div>
+      </div>`;
+    }).join("");
+    const compareNote = postItems.answered === 0 ? "完成『练习 / 后测 / 迁移』后，这里会显示每个节点的前测 → 学后对比与提升。" : "对比前测（诊断）与学后证据（练习 + 后测 + 迁移）；重点看盲区是否缩小、哪些节点仍需要复习。";
+    return `<section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">${esc(patternLabel(BP.primary_pattern))} · 学习蓝图</p>
+          <h1 class="hero-title">${esc(BP.title)}</h1>
+          <p class="lede">${esc(BP.summary || "")}</p>
+          <div class="hero-actions">${nextBtn}<button type="button" class="btn btn-ghost" data-view="roadmap">查看学习路线</button></div>
+        </div>
+        <div class="hero-outcome"><span>学完能做到</span><p>${esc(BP.outcome || "")}</p></div>
+      </section>
+      <div class="metric-strip">
+        <div class="metric"><span>已掌握节点</span><strong>${stats.mastered} / ${stats.total}</strong><small>按证据加权</small></div>
+        <div class="metric"><span>诊断盲区</span><strong>${blind.length}</strong><small>${diagItems.answered}/${diagItems.total} 题已答</small></div>
+        <div class="metric"><span>学习活动完成</span><strong>${doneActs} / ${activities.length}</strong><small>动手与解释</small></div>
+        <div class="metric"><span>学后证据平均</span><strong>${postAvg == null ? "—" : pct(postAvg)}</strong><small>前测 ${diagAvg == null ? "—" : pct(diagAvg)} · 练习/后测/迁移</small></div>
+      </div>
+      <div class="grid-two">
+        <section class="panel">
+          <div class="panel-head"><div><span class="section-kicker">${esc(next.kicker)}</span><h2>${esc(next.title)}</h2></div></div>
+          <p class="muted">${esc(next.text)}</p>
+          <div class="hero-actions" style="margin-top:14px">${nextBtn}</div>
+          <p class="rule-note">${diagItems.answered === diagItems.total && diagItems.total ? "诊断已完成。盲区会随着练习与后测更新。" : "规则：诊断 → 学习路线 → 练习 → 后测 / 迁移 → 复习。"}</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><span class="section-kicker">Blind spots</span><h2>诊断盲区</h2></div></div>
+          ${blindHtml}
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><div><span class="section-kicker">Pre → Post</span><h2>看见提升</h2></div></div>
+        <p class="small" style="margin-bottom:14px">${compareNote}</p>
+        <div class="compare-list">${compareRows}</div>
+      </section>`;
+  }
+
+  function viewRoadmap() {
+    const path = engine.path();
+    const mastery = engine.mastery();
+    const nextId = path.length ? path[0].node_id : null;
+    const banner = path.length
+      ? `<div class="path-banner"><div><strong>下一站：${esc(path[0].title)}</strong><p>${esc(path[0].reason || "")}</p></div><button type="button" class="btn btn-primary btn-small" data-view="module" data-node="${esc(path[0].node_id)}">进入模块</button></div>`
+      : `<div class="path-banner"><div><strong>主线已清空</strong><p>所有节点达到掌握阈值；接下来用后测与间隔复习保持。</p></div><button type="button" class="btn btn-small" data-view="posttest">去做后测</button></div>`;
+    const pathSteps = path.slice(0, 4).map((step, i) => `<div class="path-step">
+        <span class="step-num">${String(i + 1).padStart(2, "0")}</span>
+        <div><p class="step-title">${esc(step.title)}</p><p class="step-reason">${esc(step.reason || "可以开始学习")}</p></div>
+      </div>`).join("");
+    const pathHtml = path.length ? `<section class="panel" style="padding-top:0;border-bottom:0"><div class="panel-head"><div><span class="section-kicker">Next steps</span><h2>优先顺序</h2></div></div><div>${pathSteps}</div></section>` : "";
+    const allNodes = BP.nodes.map((node, i) => {
+      const info = mastery[node.id];
+      const isNext = node.id === nextId;
+      const prereqTitles = (node.prerequisites || []).map(pid => engine.nodes[pid]?.title || pid);
+      const linkedItems = engine.itemsForPhases(["diagnostic", "practice", "posttest", "transfer"]).filter(it => it.node === node.id);
+      const answered = linkedItems.filter(it => engine.state.responses[it.id]).length;
+      const bar = info.mastery == null ? 0 : Math.round(info.mastery * 100);
+      return `<div class="node-row">
+        <div class="node-index">${String(i + 1).padStart(2, "0")}</div>
+        <div>
+          <h3 class="node-title">${esc(node.title)} ${isNext ? '<span class="tag tag-teal">下一步</span>' : ""}</h3>
+          <p class="node-meta">${esc(node.objective || "")}</p>
+          <div class="mastery-line"><span class="bar-track"><span class="bar-fill ${info.mastered ? "good" : ""}" style="width:${bar}%"></span></span><span class="mastery-value">${info.mastery == null ? "—" : pct(info.mastery)}</span></div>
+          ${prereqTitles.length ? `<p class="prereq">前置：${esc(prereqTitles.join("、"))} · ${answered}/${linkedItems.length} 题已作答</p>` : `<p class="prereq">${answered}/${linkedItems.length} 题已作答</p>`}
+        </div>
+        <div class="node-action">
+          <span class="status-badge ${info.status}">${statusLabel(info.status)}</span>
+          <button type="button" class="btn btn-small" data-view="module" data-node="${esc(node.id)}">学习模块</button>
+        </div>
+      </div>`;
+    }).join("");
+    return `<div class="view-head"><p class="eyebrow">ROADMAP / 学习路线</p><h1>按前置关系，补齐真正缺的节点</h1><p class="lede">节点不是固定章节目录：先做诊断，再按依赖与掌握度动态排序。每个节点都要有可观察的掌握证据。</p></div>
+      ${banner}${pathHtml}
+      <section class="panel" style="${path.length ? "" : "padding-top:0"}"><div class="panel-head"><div><span class="section-kicker">All nodes</span><h2>${BP.nodes.length} 个能力节点</h2></div></div><div class="node-list">${allNodes}</div></section>`;
+  }
+
+  function viewModule(nodeId) {
+    const node = engine.nodes[nodeId];
+    if (!node) return `<div class="empty"><strong>找不到这个模块</strong>请回到学习路线重新选择。</div>`;
+    const index = BP.nodes.findIndex(n => n.id === nodeId);
+    const info = engine.mastery()[nodeId];
+    const activities = (BP.activities || []).filter(a => (a.nodes || []).includes(nodeId));
+    const items = (BP.items || []).filter(it => it.node === nodeId);
+    const sourceMap = Object.fromEntries((BP.sources || []).map(s => [s.id, s]));
+    const sources = (node.source_ids || []).map(sid => sourceMap[sid]).filter(Boolean);
+    const actHtml = activities.length ? activities.map(a => `<article class="activity-card">
+        <label class="activity-check">
+          <input type="checkbox" data-action="activity-toggle" data-aid="${esc(a.id)}" ${engine.state.activities[a.id] ? "checked" : ""}>
+          <span class="activity-title">${esc(a.title)}</span>
+        </label>
+        <div class="activity-meta"><span class="tag tag-teal">${esc(ACT_PATTERNS[a.pattern] || a.pattern)}</span><span class="tag">${esc(a.duration_min)} 分钟</span><span class="tag">${esc(a.id)}</span></div>
+        <p class="activity-body">${esc(a.instructions)}</p>
+        ${a.feedback ? `<p class="activity-feedback">反馈检查：${esc(a.feedback)}</p>` : ""}
+      </article>`).join("") : `<div class="empty"><strong>这个节点暂无活动</strong>可以先用练习与来源自学。</div>`;
+    const itemRows = items.length ? items.map(it => {
+      const rec = engine.state.responses[it.id];
+      const target = it.phase === "diagnostic" ? "diagnose" : it.phase === "practice" ? "practice" : "posttest";
+      return `<li class="item-status"><span><span class="tag">${esc(phaseLabel(it.phase))}</span> ${esc(it.id)} · ${esc(kindLabel(it.kind))} ${rec ? `· ${pct(rec.score)}` : ""}</span><button type="button" class="btn-link" data-view="${target}">去${it.phase === "diagnostic" ? "诊断" : it.phase === "practice" ? "练习" : "后测"}</button></li>`;
+    }).join("") : `<li class="small">暂无关联题目</li>`;
+    const srcHtml = sources.length ? sources.map(s => {
+      const title = s.url
+        ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`
+        : `<span>${esc(s.title)}</span>`;
+      return `<li>${title}<br><span class="source-locator">${esc(s.kind)}${s.locator ? " · " + esc(s.locator) : ""}</span></li>`;
+    }).join("") : `<li class="small">未引用外部来源</li>`;
+    const nextNode = BP.nodes[index + 1];
+    return `<button type="button" class="back-link" data-view="roadmap">← 返回学习路线</button>
+      <div class="view-head"><p class="eyebrow">MODULE ${String(index + 1).padStart(2, "0")} / ${esc(node.type)}</p><h1>${esc(node.title)}</h1><p class="lede">${esc(node.objective || "")}</p></div>
+      <div class="module-layout">
+        <div>
+          <section class="panel" style="padding-top:0"><div class="panel-head"><div><span class="section-kicker">Learning activities</span><h2>动手学</h2></div></div><div class="activity-list">${actHtml}</div></section>
+          ${nextNode ? `<div class="callout" style="margin-top:20px"><strong>下一节点：${esc(nextNode.title)}</strong><p>${esc(nextNode.objective || "")}</p><div class="hero-actions" style="margin-top:12px"><button type="button" class="btn btn-small" data-view="module" data-node="${esc(nextNode.id)}">前往下一节点</button></div></div>` : ""}
+        </div>
+        <aside class="module-aside">
+          <div class="aside-block"><h3>掌握状态</h3><span class="status-badge ${info.status}">${statusLabel(info.status)} ${info.mastery == null ? "" : "· " + pct(info.mastery)}</span><div class="mastery-line"><span class="bar-track"><span class="bar-fill ${info.mastered ? "good" : ""}" style="width:${info.mastery == null ? 0 : Math.round(info.mastery * 100)}%"></span></span></div></div>
+          <div class="aside-block"><h3>学完的证据</h3><ul class="evidence-list">${(node.evidence || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="aside-block"><h3>常见误解</h3><ul class="misconception-list">${(node.misconceptions || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="aside-block"><h3>关联题目</h3><ul class="side-list">${itemRows}</ul></div>
+          <div class="aside-block"><h3>来源</h3><ul class="side-list">${srcHtml}</ul></div>
+        </aside>
+      </div>`;
+  }
+
+  function renderQuestion(item) {
+    const rec = engine.state.responses[item.id];
+    const answered = Boolean(rec);
+    const disabled = answered ? "disabled" : "";
+    let body = "";
+    if (item.kind === "single_choice") {
+      const opts = Object.entries(item.options || {}).sort(([a], [b]) => a.localeCompare(b));
+      body = `<div class="choice-list">${opts.map(([k, v]) => {
+        let cls = "choice";
+        if (answered) {
+          if (k === item.answer) cls += " correct";
+          else if (rec.response === k) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" data-action="choice" data-qid="${esc(item.id)}" data-choice="${esc(k)}" ${disabled}><span class="choice-key">${esc(k)}</span><span>${esc(v)}</span></button>`;
+      }).join("")}</div>`;
+    } else if (item.kind === "multi_choice") {
+      const chosen = new Set(Array.isArray(rec && rec.response) ? rec.response : []);
+      const opts = Object.entries(item.options || {}).sort(([a], [b]) => a.localeCompare(b));
+      body = `<form class="q-form" data-qid="${esc(item.id)}" data-kind="multi_choice"><div class="choice-list">${opts.map(([k, v]) => `<label class="check-row"><input type="checkbox" name="choice" value="${esc(k)}" ${chosen.has(k) ? "checked" : ""} ${disabled}><span><strong>${esc(k)}.</strong> ${esc(v)}</span></label>`).join("")}</div>${answered ? "" : '<button type="submit" class="btn btn-primary btn-small">提交答案</button>'}</form>`;
+    } else if (item.kind === "numeric" || item.kind === "short_answer") {
+      const val = rec ? rec.response : "";
+      body = `<form class="q-form" data-qid="${esc(item.id)}" data-kind="${item.kind}"><div class="input-row"><input class="text-input" name="answer" type="${item.kind === "numeric" ? "text" : "text"}" inputmode="${item.kind === "numeric" ? "decimal" : "text"}" value="${esc(val)}" placeholder="${item.kind === "numeric" ? "输入数字" : "输入你的答案"}" ${answered ? "readonly" : "required"} ${disabled}>${answered ? "" : '<button type="submit" class="btn btn-primary btn-small">检查</button>'}</div></form>`;
+    } else if (item.kind === "rubric_task") {
+      const saved = rec && rec.response && rec.response.scores ? rec.response.scores : {};
+      const rows = (item.rubric || []).map((r, idx) => {
+        const levels = r.levels || [];
+        const options = levels.map((lv, li) => {
+          const value = lv.score != null ? lv.score : li;
+          return `<option value="${esc(value)}" ${String(saved[r.criterion]) === String(value) ? "selected" : ""}>${esc(lv.label)} — ${esc(lv.descriptor)}</option>`;
+        }).join("");
+        return `<div class="rubric-row"><label class="rubric-criterion" for="rub-${esc(item.id)}-${idx}">${esc(r.criterion)}<span class="rubric-weight">权重 ${Math.round((r.weight ?? 1) * 100)}%</span></label><select class="rubric-select" id="rub-${esc(item.id)}-${idx}" name="rubric" data-criterion="${esc(r.criterion)}" ${disabled} ${answered ? "" : "required"}><option value="">选择水平…</option>${options}</select></div>`;
+      }).join("");
+      body = `<form class="q-form" data-qid="${esc(item.id)}" data-kind="rubric_task">${rows}${answered ? "" : '<button type="submit" class="btn btn-primary btn-small">提交自评</button>'}</form>`;
+    } else if (item.kind === "structured") {
+      const val = rec && typeof rec.response === "string" ? rec.response : (rec ? JSON.stringify(rec.response) : "");
+      body = `<form class="q-form" data-qid="${esc(item.id)}" data-kind="structured"><textarea class="textarea" name="answer" placeholder='{"field":"value"}' ${answered ? "readonly" : "required"} ${disabled}>${esc(val)}</textarea>${answered ? "" : '<button type="submit" class="btn btn-primary btn-small" style="margin-top:9px">提交检查</button>'}</form>`;
+    } else if (item.kind === "code") {
+      body = `<div class="feedback neutral">代码题需要本地测试执行器；当前单文件学习主页不执行代码，请在本地运行测试后再记录。</div>`;
+    }
+    const feedback = answered && rec.feedback ? `<div class="feedback ${rec.correct === true ? "ok" : rec.correct === false ? "bad" : "neutral"}">${esc(rec.feedback)}</div>` : "";
+    const actions = answered ? `<div class="q-actions"><span class="q-score">${esc(kindLabel(item.kind))} · 得分 ${pct(rec.score)}</span><button type="button" class="btn-link" data-action="retry" data-qid="${esc(item.id)}">再试一次</button></div>` : "";
+    return `<article class="question${answered ? " answered" : ""}" id="q-${esc(item.id)}" data-qid="${esc(item.id)}">
+      <div class="q-head"><span class="q-id">${esc(item.id)}</span><span class="phase-tag">${esc(phaseLabel(item.phase))}</span><span class="q-node">${esc(item.node)} · ${esc(kindLabel(item.kind))}</span></div>
+      <h3 class="q-prompt">${esc(item.prompt)}</h3>
+      ${body}${feedback}${actions}
+    </article>`;
+  }
+
+  function viewQuestionSet(kind) {
+    const map = {
+      diagnose: { phases: ["diagnostic"], eyebrow: "DIAGNOSE / 诊断", title: "先测，再学", lede: "凭直觉作答，不会就留空提交；提交后会立即看到结果与解析。诊断结果会生成每个节点的盲区图。", next: "practice" },
+      practice: { phases: ["practice"], eyebrow: "PRACTICE / 练习", title: "在练习里试错", lede: "这里按能力节点练习；提交后立即反馈，答错可以看解析再试一次。", next: "posttest" },
+      posttest: { phases: ["posttest", "transfer"], eyebrow: "POSTTEST / 后测与迁移", title: "检验能否迁移", lede: "后测与迁移任务用来检验学习是否真正发生；完成后回总览看前测到后测的变化。", next: "overview" },
+    }[kind];
+    const items = engine.itemsForPhases(map.phases);
+    const done = items.filter(it => engine.state.responses[it.id]).length;
+    const allDone = items.length && done === items.length;
+    const list = items.length ? items.map(renderQuestion).join("") : `<div class="empty"><strong>这一类还没有题目</strong>继续学习路线或查看其他视图。</div>`;
+    let banner = "";
+    if (allDone) {
+      const diag = engine.diagnose();
+      if (kind === "diagnose") {
+        const blind = diag.blind_spots.map(nid => engine.nodes[nid]?.title || nid);
+        banner = `<div class="complete-banner"><div><strong>诊断完成</strong><p>${blind.length ? "当前盲区：" + esc(blind.slice(0, 4).join("、")) + (blind.length > 4 ? " 等" : "") : "所有节点达到诊断掌握阈值。"}</p></div><div class="step-actions"><button type="button" class="btn btn-primary btn-small" data-view="roadmap">看学习路线</button><button type="button" class="btn btn-small" data-view="overview">回总览</button></div></div>`;
+      } else if (kind === "practice") {
+        banner = `<div class="complete-banner"><div><strong>练习完成</strong><p>下一步可以进入后测 / 迁移，或回学习路线继续未掌握节点。</p></div><div class="step-actions"><button type="button" class="btn btn-primary btn-small" data-view="posttest">去做后测</button><button type="button" class="btn btn-small" data-view="overview">回总览</button></div></div>`;
+      } else {
+        banner = `<div class="complete-banner"><div><strong>后测完成</strong><p>去总览看每个节点的前测 → 后测变化，再把到期节点交给复习队列。</p></div><div class="step-actions"><button type="button" class="btn btn-primary btn-small" data-view="overview">看提升</button><button type="button" class="btn btn-small" data-view="review">看复习队列</button></div></div>`;
+      }
+    }
+    return `<div class="view-head"><p class="eyebrow">${map.eyebrow}</p><h1>${map.title}</h1><p class="lede">${map.lede}</p><p class="small" style="margin-top:10px">${done} / ${items.length} 题已作答</p></div>
+      <div class="question-list">${list}</div>${banner}`;
+  }
+
+  function viewReview() {
+    const due = engine.reviewQueue(today());
+    const upcoming = engine.reviewQueue(today(), true).filter(x => x.days_until > 0);
+    const reviews = engine.state.reviews || {};
+    const dueHtml = due.length ? `<div class="review-list">${due.map(x => `<article class="review-card">
+        <div><h3>${esc(x.title)}</h3><p class="review-meta">第 ${x.stage + 1} / ${engine.intervals.length} 轮 · 到期 ${esc(x.due_on)} · 掌握度 ${pct(x.mastery)}</p></div>
+        <div class="review-actions"><button type="button" class="btn btn-primary btn-small" data-action="review-pass" data-node="${esc(x.node_id)}">记住了</button><button type="button" class="btn btn-small" data-action="review-fail" data-node="${esc(x.node_id)}">又忘了</button></div>
+      </article>`).join("")}</div>` : `<div class="empty"><strong>今天没有到期复习</strong>${upcoming.length ? "下一轮会在下方日期到期；先继续学习或完成诊断。" : "节点达到掌握阈值后，会进入 1 / 3 / 7 / 14 天复习队列。"}</div>`;
+    const upcomingHtml = upcoming.length ? `<section class="panel"><div class="panel-head"><div><span class="section-kicker">Scheduled</span><h2>接下来</h2></div></div><div class="review-list">${upcoming.map(x => `<article class="review-card"><div><h3>${esc(x.title)}</h3><p class="review-meta">第 ${x.stage + 1} 轮 · ${esc(x.due_on)} 到期 · 还有 ${x.days_until} 天</p></div><span class="status-badge">待到期</span></article>`).join("")}</div></section>` : "";
+    const allCount = Object.keys(reviews).length;
+    return `<div class="view-head"><p class="eyebrow">REVIEW / 间隔复习</p><h1>把看懂变成记住</h1><p class="lede">节点掌握后进入 1 / 3 / 7 / 14 天队列。到期时先主动回忆，再回来点「记住了」或「又忘了」。</p><p class="small" style="margin-top:10px">${allCount} 个节点已进入复习队列 · 今天 ${due.length} 个到期</p></div>
+      ${dueHtml}${upcomingHtml}
+      <section class="panel"><div class="panel-head"><div><span class="section-kicker">Intervals</span><h2>复习节奏</h2></div></div><p class="muted">${engine.intervals.join(" / ")} 天；每次通过推进一轮，忘记则回到第 1 轮。所有记录只保存在本机浏览器。</p></section>`;
+  }
+
+  function viewSources() {
+    const sources = BP.sources || [];
+    const list = sources.length ? sources.map(s => `<article class="source-item">
+        <div class="source-item-head"><span class="source-kind">${esc(s.kind)}</span><span class="source-locator">${esc(s.id)}${s.accessed ? " · 查阅 " + esc(s.accessed) : ""}</span></div>
+        <h3 class="source-title">${esc(s.title)}</h3>
+        ${s.url ? `<a class="source-url" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ""}
+        ${s.locator ? `<p class="source-locator">位置：${esc(s.locator)}</p>` : ""}
+        ${s.notes ? `<p class="source-note">${esc(s.notes)}</p>` : ""}
+      </article>`).join("") : `<div class="empty"><strong>暂无来源</strong>这份蓝图还没有引用外部资料。</div>`;
+    return `<div class="view-head"><p class="eyebrow">SOURCES / 来源</p><h1>每个判断，都能回到材料</h1><p class="lede">来源是蓝图的一部分：能力节点与题目通过 source_ids 引用它们；链接在离线文件中只作为原始出处地址。</p></div><div class="source-list">${list}</div>`;
+  }
+
+  function viewAppendices() {
+    const items = BP.appendices || [];
+    const list = items.length ? items.map(a => `<article class="appendix">
+        <div class="source-item-head"><span class="source-kind">${esc(a.kind || "appendix")}</span><span class="source-locator">${esc(a.id)}</span></div>
+        <h2 class="section-title">${esc(a.title)}</h2>
+        <div class="appendix-body">${esc(a.body)}</div>
+      </article>`).join("") : `<div class="empty"><strong>暂无附录</strong>这份蓝图没有额外附录。</div>`;
+    return `<div class="view-head"><p class="eyebrow">APPENDICES / 附录</p><h1>迁移保留的补充内容</h1><p class="lede">来自旧学习包或蓝图作者的速查、数据集、图表说明、概念图解与附件目录；便于在单个页面内完整查阅。</p></div><div class="appendix-list">${list}</div>`;
+  }
+
+  function render() {
+    const r = route();
+    let selectedNode = r.node;
+    if (r.view === "module") {
+      if (!selectedNode || !engine.nodes[selectedNode]) {
+        const p = engine.path(1);
+        selectedNode = p.length ? p[0].node_id : (BP.nodes[0] && BP.nodes[0].id);
+      }
+    }
+    app.innerHTML = renderShell(r, selectedNode);
+    document.title = `${BP.title} · Learn Kit`;
+  }
+
+  function answer(qid, response, opts) {
+    try {
+      engine.recordResponse(qid, response, opts || {});
+      saveState();
+      rerenderKeepScroll();
+    } catch (err) {
+      console.error(err);
+      window.alert("记录答案失败：" + err.message);
+    }
+  }
+
+  document.addEventListener("click", ev => {
+    const nav = ev.target.closest("[data-view]");
+    if (nav) {
+      ev.preventDefault();
+      go(nav.dataset.view, nav.dataset.node || null);
+      return;
+    }
+    const target = ev.target.closest("[data-action]");
+    if (!target) return;
+    const action = target.dataset.action;
+    if (action === "theme-toggle") { toggleTheme(); return; }
+    if (action === "export-state") { exportState(); return; }
+    if (action === "import-state") {
+      const input = document.getElementById("import-state-file");
+      if (input) input.click();
+      return;
+    }
+    if (action === "reset") {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      engine = new LK.LearningEngine(BP, {});
+      notice = "进度已重置";
+      saveState();
+      go("overview");
+      render();
+      return;
+    }
+    if (action === "choice") {
+      if (target.disabled) return;
+      answer(target.dataset.qid, target.dataset.choice);
+      return;
+    }
+    if (action === "retry") {
+      const qid = target.dataset.qid;
+      delete engine.state.responses[qid];
+      saveState();
+      rerenderKeepScroll();
+      return;
+    }
+    if (action === "activity-toggle") {
+      engine.toggleActivity(target.dataset.aid);
+      saveState();
+      rerenderKeepScroll();
+      return;
+    }
+    if (action === "review-pass" || action === "review-fail") {
+      engine.recordReview(target.dataset.node, action === "review-pass");
+      saveState();
+      rerenderKeepScroll();
+    }
+  });
+
+  document.addEventListener("change", ev => {
+    if (ev.target && ev.target.id === "import-state-file" && ev.target.files && ev.target.files[0]) {
+      importStateFile(ev.target.files[0]);
+      ev.target.value = "";
+    }
+  });
+
+  document.addEventListener("submit", ev => {
+    const form = ev.target.closest("form.q-form");
+    if (!form) return;
+    ev.preventDefault();
+    const qid = form.dataset.qid;
+    const kind = form.dataset.kind;
+    const item = engine.items[qid];
+    if (!item) return;
+    if (kind === "multi_choice") {
+      const vals = [...form.querySelectorAll('input[name="choice"]:checked')].map(x => x.value);
+      answer(qid, vals);
+    } else if (kind === "numeric" || kind === "short_answer") {
+      const input = form.querySelector('[name="answer"]');
+      answer(qid, input ? input.value : "");
+    } else if (kind === "structured") {
+      const input = form.querySelector('[name="answer"]');
+      answer(qid, input ? input.value : "");
+    } else if (kind === "rubric_task") {
+      const scores = {};
+      for (const sel of form.querySelectorAll("select[data-criterion]")) {
+        if (sel.value === "") { sel.reportValidity(); return; }
+        scores[sel.dataset.criterion] = Number(sel.value);
+      }
+      answer(qid, { scores }, { rubricScores: scores });
+    }
+  });
+
+  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+  initTheme();
+  engine = new LK.LearningEngine(BP, loadState());
+  render();
+})();
+</script>
+</body>
+</html>
