@@ -112,7 +112,7 @@ python "$BLUEPRINT\build_html.py" "$BLUEPRINT\adapted\legacy-xxx.json" --out "$B
    python "$BLUEPRINT\pilot\pilot.py" --blueprint "$BLUEPRINT\blueprints\01-gpu-memory.json" --state .\learner01.json --label learner01
    ```
 3. 看报告中的诊断节点覆盖、前测/学后/正式后测掌握度、盲区闭合、完成度、复习队列；按 `pilot/PILOT-PLAN.md` 的规则迭代内容/复习节奏/rubric。
-4. 自动演练（非真人数据）：`python "$BLUEPRINT\pilot\run_dry_pilot.py"`；报告在 `pilot/reports/pilot-dry-run-*.md`，迭代记录见 `pilot/ITERATION-01.md`、`ITERATION-02.md`。
+4. 自动演练（非真人数据）：`python "$BLUEPRINT\pilot\run_dry_pilot.py"`；报告在 `pilot/reports/pilot-dry-run-*.md`。
 
 ## 验证清单
 
@@ -140,6 +140,6 @@ python "$BLUEPRINT\adapters\test_legacy.py"                        # 旧包适�
 ## 当前状态与边界
 
 - 已有 3 份来源落地并通过 QA 的试点蓝图（GPU 概念 / Git 程序 / 英语语言）与单文件 HTML、Word、PPT、Excel 示例；2 份旧学习包已迁移并可打开 HTML。
-- 真实 5–10 人学习者试点尚未进行（需要人）；试点工具、导出/导入、分析脚本已就绪。
-- Word 的 `view issues` 可能仍有首行缩进/中英文标点等风格提示；`validate` 通过。
+- 真实学习者试点必须由人按 `pilot/PILOT-PLAN.md` 执行；自动演练不能替代真人数据。
+- Word 导出后先跑 `officecli validate`；`view issues` 的风格提示按需处理。
 - `dist/`、`adapted/`、`sources/` 是随 skill 的示例/离线资料；自定义主题时请在副本或自己的目录中工作，避免覆盖示例。

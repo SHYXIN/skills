@@ -197,7 +197,7 @@ python "$KIT\scripts\regression.py"
 
 ## 回滚 / 卸载
 
-- 学习包产物独立目录（如 `C:\code_proj\learn-kit\excel\`）：删目录即删产物。
+- 学习包产物独立目录（如 `<产物目录>`）：删目录即删产物。
 - `附件/` 可单独删除；删除后 `附件目录` 状态会变「文件缺失」，重跑 verify 会报告。
 - 删除 skill：删各 agent 技能目录下的 `learn-kit`；仓库登记走 `/skill-curator` 同步三处。
 

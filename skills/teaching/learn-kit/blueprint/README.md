@@ -42,7 +42,7 @@ Expected: `BLUEPRINTS_PASS`.
   per-node mastery, diagnostic blind spots, prerequisite-aware `path()`,
   1/3/7/14-day `review_queue()` and review pass/fail rescheduling; state is
   plain JSON.
-- `engine/test_engine.py` — 8 tests across all three pilot blueprints.
+- `engine/test_engine.py` — 11 tests across all three pilot blueprints.
 
 ```powershell
 python $BLUEPRINT\engine\test_engine.py
@@ -64,8 +64,8 @@ Expected: `Ran 11 tests ... OK`.
   - concept: diagnose → model → explain → transfer → review
   - procedure: diagnose → guided → independent → error → performance → review
   - language: diagnose → model → guided → performance → reflect → review
-- Tests now cover 11 cases (including structured checks, code runner protocol
-  and distinct strategy-pack flows over all three pilot blueprints).
+- Tests also cover structured checks, code runner protocol and distinct
+  strategy-pack flows over all three pilot blueprints.
 
 ## Single-file interactive HTML homepage (step 4)
 
@@ -153,8 +153,9 @@ Expected: `Ran 1 test ... OK`; Word renderer outputs `Validation passed`.
 - `pilot/pilot.py`: analyzes an exported state JSON against a blueprint:
   diagnostic completion/coverage, pre vs post-all and formal post mastery,
   blind-spot closure, item/activity completion, review queue and per-node table.
-- `pilot/run_dry_pilot.py`: automated simulated dry-run for GPU + Git with
-  reports in `pilot/reports/pilot-dry-run-*.md` (clearly **not human data**).
+- `pilot/run_dry_pilot.py`: automated simulated dry-run for all three pilot
+  domains (GPU + Git + English) with reports in
+  `pilot/reports/pilot-dry-run-*.md` (clearly **not human data**).
 - `pilot/ITERATION-01.md`: findings from the dry-run and the first UI change
   (post evidence now includes practice + posttest + transfer; formal-post
   coverage remains reported separately).

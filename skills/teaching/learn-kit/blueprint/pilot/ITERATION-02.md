@@ -1,7 +1,5 @@
 # Gap audit + iteration 02 (coverage)
 
-Date: 2026-12-25 · Trigger: user asked to continue and check for gaps.
-
 ## Gaps found
 
 1. **Diagnostic coverage**: GPU and Git only had diagnostic items for 2/4 nodes;
@@ -27,12 +25,3 @@ Date: 2026-12-25 · Trigger: user asked to continue and check for gaps.
   `诊断节点覆盖` and `正式后测/迁移节点覆盖`.
 - Added English to `pilot/run_dry_pilot.py`; dry-run reports now cover all 3 domains.
 - Rebuilt all HTML and adapted HTML; E2E updated for the new question counts.
-
-## Remaining / not doable here
-
-- 5–10 real learner sessions (needs people; follow `pilot/PILOT-PLAN.md`).
-- ~~Excel/PPT renderers for blueprint blueprints~~ → done 2026-12-25:
-  `renderers/render_ppt.py` (10 slides, validate + 0 issues) and
-  `renderers/render_xlsx.py` (6 sheets, validate + 0 issues).
-- Uncommitted changes in the old `skills` repo (Word/PPT generator work from
-  earlier) are separate from this blueprint prototype.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Automated dry-run pilot (simulated responses) for GPU concept + Git procedure.
+"""Automated dry-run pilot (simulated responses) for all three pilot blueprints
+(GPU concept + Git procedure + English writing).
 
 NOT human learner data. Produces state JSON under pilot/runs and reports under
 pilot/reports using pilot/pilot.py. Real learner sessions follow PILOT-PLAN.md.
