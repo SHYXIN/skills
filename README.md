@@ -64,7 +64,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 ```
 
 > 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（dsh-doc/dsh-tui-guide 走稀疏拉取）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
-> 低频/按需推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Orca 三件套 / Impeccable / UI craft / Design taste frontend）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
+> 低频/按需推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Orca 三件套 / Impeccable / UI craft / Design taste frontend / UI UX Pro Max）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；下文各小节保留介绍与单独装法。
 > 列表里的 `dsh` = **DeepexiWorks 桌面端**；装到哪个目录、各版本怎么读，见「方式二」下的说明。
 
 **方式二 · 一键脚本（macOS / Linux / Git Bash）**
@@ -413,6 +413,39 @@ npx skills@latest add Leonxlnx/taste-skill --skill design-taste-frontend -y --co
 # 国内（cn-skills，直连 GitHub，可能慢）
 cn-skills add Leonxlnx/taste-skill --skill design-taste-frontend --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
+
+### UI UX Pro Max（设计智能库，按需）
+
+[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（MIT，v2.15）是面向跨平台 UI/UX 的设计智能 skill：内置 80 种风格、194 套配色、74 组字体搭配、25 个图表与 23 种技术栈指南，以及本地设计系统生成器（搜索脚本只用 Python 3 标准库，不联网、不需要 API Key；支持 React / Next.js / Vue / Svelte / Flutter / SwiftUI / Tailwind / shadcn/ui 等）。它覆盖设计系统与样式检索、图表选型、技术栈规范，和我们已有的 frontend-design / antislop / visual-verdict / Impeccable / UI craft 有重叠但视角不同，定位为**按需设计搭配**，不进基线。官方 `ui-ux-pro-max-cli` 安装：
+
+```bash
+# 安装 CLI（npm 包名是 ui-ux-pro-max-cli，命令是 uipro）
+npm install -g ui-ux-pro-max-cli
+
+# 全局安装到已支持的 agent（常用：claude / codebuddy / codex / opencode；也可 --ai all）
+uipro init --ai claude --global
+uipro init --ai codebuddy --global
+uipro init --ai codex --global
+uipro init --ai opencode --global
+# 通用 .agents 技能目录
+uipro init --ai universal --global
+
+# 验证（搜索脚本不需要联网）
+uipro --version
+python3 ~/.agents/skills/ui-ux-pro-max/scripts/search.py "dashboard" --domain style
+
+# 仅给当前项目安装（不加 --global）
+uipro init --ai claude
+```
+
+上游支持 Claude Code / Cursor / Codex / CodeBuddy / OpenCode 等 25+ agent；本仓库的 WorkBuddy / DSH / `.config/opencode` 若未被 `--ai all` 覆盖，可用新版 `cn-skills sync` 从 `~/.agents/skills` 补齐（不联网、不改 lock，冲突默认跳过）：
+
+```bash
+cn-skills sync ui-ux-pro-max design-system brand design slides ui-styling banner-design --agent workbuddy,opencode --dry-run
+cn-skills sync ui-ux-pro-max design-system brand design slides ui-styling banner-design --agent workbuddy,opencode --yes
+```
+
+装前确认 `python3 --version` 可用；`uipro uninstall --global` 可卸载。本项目已登记在 `set-skill-stack` 的按需目录表中，**默认不装**；需要专业设计系统、样式检索或跨平台 UI 规范时再装。
 
 ### DSH 官方技能（dsh-doc / dsh-tui-guide）
 
