@@ -1,6 +1,6 @@
 # learn-kit 学习蓝图 · 蓝图模式开发说明
 
-本文件是 learn-kit skill 内部 **学习蓝图（blueprint）模式**的开发/验证说明；统一运行规则见上一级 ../../SKILL.md，blueprint 详细用法见 GUIDE.md。
+本文件是 learn-kit skill 内部 **学习蓝图（blueprint）模式**的开发/验证说明；统一运行规则见上一级 ../SKILL.md，blueprint 详细用法见 GUIDE.md。
 
 ```powershell
 $BLUEPRINT = "$env:USERPROFILE\.agents\skills\learn-kit\blueprint"
