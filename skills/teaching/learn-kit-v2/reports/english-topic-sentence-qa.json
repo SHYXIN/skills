@@ -1,0 +1,176 @@
+{
+  "blueprint": "english-topic-sentence",
+  "title": "英语写作：写出清晰的主题句与支撑段落",
+  "pack_id": "english-topic-sentence",
+  "checked_on": "2026-12-25",
+  "status": "PASS",
+  "errors": [],
+  "warnings": [],
+  "gates": [
+    {
+      "gate": "结构 / 引用 / 前置 DAG / 覆盖",
+      "result": "PASS",
+      "detail": "schema + refs + coverage"
+    },
+    {
+      "gate": "来源快照 / URL / hash / 许可说明",
+      "result": "PASS",
+      "detail": "3 sources verified"
+    },
+    {
+      "gate": "诊断节点覆盖",
+      "result": "PASS",
+      "detail": "every node has a diagnostic item"
+    },
+    {
+      "gate": "正式后测/迁移节点覆盖",
+      "result": "PASS",
+      "detail": "every node has a formal posttest/transfer item"
+    },
+    {
+      "gate": "引用覆盖 / 可追溯",
+      "result": "PASS",
+      "detail": "all nodes/items/activities cite sources"
+    },
+    {
+      "gate": "选择题干扰项质量",
+      "result": "PASS",
+      "detail": "options unique/non-empty, key valid"
+    },
+    {
+      "gate": "数值 / 简答题答案质量",
+      "result": "PASS",
+      "detail": "numeric tolerance + short-answer keywords"
+    },
+    {
+      "gate": "Rubric 完整性",
+      "result": "PASS",
+      "detail": "criteria/weights/levels/descriptors valid"
+    },
+    {
+      "gate": "活动设计质量",
+      "result": "PASS",
+      "detail": "duration/feedback/nodes present"
+    },
+    {
+      "gate": "总质检",
+      "result": "PASS",
+      "detail": "all gates passed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Purdue OWL · Paragraphs and Paragraphing",
+      "origin": "url",
+      "status": 200,
+      "chars": 6077,
+      "sha": "01c88ce3f801",
+      "license": "Purdue OWL 使用条款（仅学习摘录）",
+      "snapshot": "sources/english-topic-sentence/S1.md"
+    },
+    {
+      "id": "S2",
+      "title": "UNC Writing Center · Paragraph Development",
+      "origin": "url",
+      "status": 200,
+      "chars": 4119,
+      "sha": "d852f19bc4a1",
+      "license": "UNC Writing Center 使用条款（仅学习摘录）",
+      "snapshot": "sources/english-topic-sentence/S2.md"
+    },
+    {
+      "id": "S3",
+      "title": "Wikipedia · Topic sentence",
+      "origin": "url",
+      "status": 200,
+      "chars": 7640,
+      "sha": "f78d230fee94",
+      "license": "CC BY-SA 4.0",
+      "snapshot": "sources/english-topic-sentence/S3.md"
+    }
+  ],
+  "coverage": [
+    {
+      "node": "N1",
+      "title": "主题句的作用与位置",
+      "items": [
+        "Q1",
+        "Q2",
+        "Q9"
+      ],
+      "activities": [
+        "A1"
+      ],
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "node": "N2",
+      "title": "写出清晰的主题句",
+      "items": [
+        "Q3",
+        "Q4",
+        "Q10"
+      ],
+      "activities": [
+        "A1",
+        "A2"
+      ],
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "node": "N3",
+      "title": "支撑细节与段落连贯",
+      "items": [
+        "Q5",
+        "Q6"
+      ],
+      "activities": [
+        "A3"
+      ],
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "node": "N4",
+      "title": "修改与自评",
+      "items": [
+        "Q7",
+        "Q8"
+      ],
+      "activities": [
+        "A3"
+      ],
+      "sources": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "counts": {
+    "nodes": 4,
+    "items": 10,
+    "activities": 3,
+    "sources": 3,
+    "item_kinds": {
+      "single_choice": 5,
+      "short_answer": 1,
+      "rubric_task": 4
+    },
+    "activity_patterns": {
+      "worked_example": 1,
+      "guided_practice": 1,
+      "performance_task": 1
+    }
+  }
+}

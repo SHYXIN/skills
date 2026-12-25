@@ -1,0 +1,79 @@
+{
+  "blueprint": "english-topic-sentence",
+  "label": "dry-run",
+  "checked_on": "2026-12-25",
+  "nodes": 4,
+  "items": 10,
+  "activities": 3,
+  "diagnostic_answered": 4,
+  "diagnostic_items": 4,
+  "diagnostic_node_coverage": "4/4",
+  "post_items_answered": 6,
+  "post_items": 6,
+  "post_node_coverage": "4/4",
+  "formal_post_answered": 4,
+  "formal_post_items": 4,
+  "formal_post_node_coverage": "4/4",
+  "pre_avg": 0.75,
+  "post_avg": 0.625,
+  "formal_post_avg": 0.625,
+  "assessed_blind_spots": [
+    "N2"
+  ],
+  "unassessed_nodes": [],
+  "blind_spots_closed": [],
+  "blind_closure_rate": 0.0,
+  "completion_items": "10/10",
+  "completion_activities": "3/3",
+  "reviews_in_queue": 3,
+  "reviews_due_today": 0,
+  "review_stages": {
+    "0": 3
+  },
+  "rows": [
+    {
+      "node": "N1",
+      "title": "主题句的作用与位置",
+      "pre": 1.0,
+      "post_all": 1.0,
+      "post_formal": 1.0,
+      "diag_n": 1,
+      "post_n": 2,
+      "status": "mastered"
+    },
+    {
+      "node": "N2",
+      "title": "写出清晰的主题句",
+      "pre": 0.0,
+      "post_all": 0.5,
+      "post_formal": 0.5,
+      "diag_n": 1,
+      "post_n": 2,
+      "status": "learning"
+    },
+    {
+      "node": "N3",
+      "title": "支撑细节与段落连贯",
+      "pre": 1.0,
+      "post_all": 0.5,
+      "post_formal": 0.5,
+      "diag_n": 1,
+      "post_n": 1,
+      "status": "learning"
+    },
+    {
+      "node": "N4",
+      "title": "修改与自评",
+      "pre": 1.0,
+      "post_all": 0.5,
+      "post_formal": 0.5,
+      "diag_n": 1,
+      "post_n": 1,
+      "status": "learning"
+    }
+  ],
+  "notes": [
+    "系统性后测/迁移题量少；学后证据（练习+后测+迁移）用于前测—学后闭环分析。",
+    "自动化干跑 / 模拟回答，不是真实学习者数据；真实试点需按 PILOT-PLAN.md 执行。"
+  ]
+}

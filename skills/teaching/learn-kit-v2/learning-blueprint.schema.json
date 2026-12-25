@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-kit.local/schemas/learning-blueprint.schema.json",
+  "title": "Learn-Kit Learning Blueprint v0.1",
+  "description": "Domain-agnostic learning blueprint: outcomes, capability nodes, evidence, assessment items, activities, sources and review policy. Output formats (HTML, Word, PPT, Excel) are renderers, not part of this model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "language",
+    "primary_pattern",
+    "summary",
+    "goals",
+    "nodes",
+    "items",
+    "activities",
+    "sources",
+    "review_policy"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,}$" },
+    "title": { "type": "string", "minLength": 2 },
+    "language": { "type": "string", "minLength": 2 },
+    "target_language": { "type": "string", "minLength": 2 },
+    "primary_pattern": {
+      "enum": ["concept", "procedure", "problem_solving", "language", "project", "mixed"]
+    },
+    "summary": { "type": "string", "minLength": 10 },
+    "outcome": { "type": "string", "minLength": 10 },
+    "version": { "type": "string" },
+    "updated": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 4 }
+    },
+    "review_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intervals_days"],
+      "properties": {
+        "intervals_days": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "mastery_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/activity" }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "appendices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "body"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^X[0-9]+$" },
+          "title": { "type": "string", "minLength": 2 },
+          "kind": { "enum": ["practice", "chart", "concept", "formula", "attachments", "links", "note"] },
+          "body": { "type": "string", "minLength": 1 },
+          "source_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^S[0-9]+$" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "type", "objective", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^N[0-9]+$" },
+        "title": { "type": "string", "minLength": 2 },
+        "type": {
+          "enum": ["fact", "concept", "principle", "procedure", "skill", "judgment", "language"]
+        },
+        "objective": { "type": "string", "minLength": 6 },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^N[0-9]+$" }
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^S[0-9]+$" }
+        }
+      }
+    },
+    "rubric_criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion", "levels"],
+      "properties": {
+        "criterion": { "type": "string", "minLength": 2 },
+        "weight": { "type": "number", "minimum": 0 },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "descriptor"],
+            "properties": {
+              "label": { "type": "string" },
+              "descriptor": { "type": "string", "minLength": 2 },
+              "score": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "node", "kind", "phase", "prompt", "difficulty"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^Q[0-9]+$" },
+        "node": { "type": "string", "pattern": "^N[0-9]+$" },
+        "kind": {
+          "enum": ["single_choice", "multi_choice", "numeric", "short_answer", "code", "structured", "rubric_task"]
+        },
+        "phase": { "enum": ["diagnostic", "practice", "posttest", "transfer"] },
+        "prompt": { "type": "string", "minLength": 4 },
+        "options": {
+          "type": "object",
+          "minProperties": 2,
+          "propertyNames": { "pattern": "^[A-Z]$" },
+          "additionalProperties": { "type": "string" }
+        },
+        "answer": {
+          "anyOf": [
+            { "type": "string" },
+            { "type": "number" },
+            { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          ]
+        },
+        "tolerance": { "type": "number", "minimum": 0 },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "explain": { "type": "string" },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "points": { "type": "number", "minimum": 0 },
+        "rubric": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rubric_criterion" } },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "value"],
+            "properties": {
+              "type": { "enum": ["equals", "contains", "regex"] },
+              "path": { "type": "string" },
+              "value": {},
+              "weight": { "type": "number", "minimum": 0 },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["input", "expected"],
+            "properties": {
+              "name": { "type": "string" },
+              "input": { "type": "string" },
+              "expected": { "type": "string" },
+              "hidden": { "type": "boolean" }
+            }
+          }
+        },
+        "language": { "type": "string" },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^S[0-9]+$" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "single_choice" } } },
+          "then": {
+            "required": ["options", "answer"],
+            "properties": { "answer": { "type": "string" } }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "multi_choice" } } },
+          "then": {
+            "required": ["options", "answer"],
+            "properties": { "answer": { "type": "array", "minItems": 1, "items": { "type": "string" } } }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "numeric" } } },
+          "then": {
+            "required": ["answer"],
+            "properties": { "answer": { "type": "number" }, "tolerance": { "type": "number", "minimum": 0 } }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "short_answer" } } },
+          "then": {
+            "required": ["answer"],
+            "properties": { "answer": { "type": "string" }, "keywords": { "type": "array", "items": { "type": "string" } } }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "code" } } },
+          "then": {
+            "required": ["tests"],
+            "properties": { "tests": { "type": "array", "minItems": 1 } }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "structured" } } },
+          "then": {
+            "required": ["checks"],
+            "properties": { "checks": { "type": "array", "minItems": 1 } }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "rubric_task" } } },
+          "then": {
+            "required": ["rubric"],
+            "properties": { "rubric": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/rubric_criterion" } } }
+          }
+        }
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nodes", "pattern", "title", "instructions", "duration_min"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^A[0-9]+$" },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^N[0-9]+$" }
+        },
+        "pattern": {
+          "enum": [
+            "worked_example",
+            "guided_practice",
+            "independent_practice",
+            "retrieval_practice",
+            "explain_back",
+            "error_analysis",
+            "performance_task",
+            "reflection",
+            "project"
+          ]
+        },
+        "title": { "type": "string", "minLength": 2 },
+        "instructions": { "type": "string", "minLength": 6 },
+        "duration_min": { "type": "integer", "minimum": 1 },
+        "feedback": { "type": "string" },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^S[0-9]+$" }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^S[0-9]+$" },
+        "title": { "type": "string", "minLength": 2 },
+        "kind": { "enum": ["web", "book", "video", "doc", "course", "other"] },
+        "url": { "type": "string", "format": "uri" },
+        "locator": { "type": "string" },
+        "accessed": { "type": "string" },
+        "license": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

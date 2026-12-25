@@ -1,0 +1,58 @@
+{
+  "pack_id": "english-topic-sentence",
+  "topic": "英语写作主题句",
+  "blueprint": "blueprints/03-english-topic-sentence.json",
+  "retrieved": "2026-12-25",
+  "source_pack": "authoring/source_packs/english-topic-sentence.json",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Purdue OWL · Paragraphs and Paragraphing",
+      "kind": "web",
+      "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+      "origin": "url",
+      "local_path": "",
+      "snapshot": "sources/english-topic-sentence/S1.md",
+      "sha256": "01c88ce3f8011788d69635ca6faf2be14e4e77166e97feb13309971e92c93dd1",
+      "bytes": 6162,
+      "chars": 6077,
+      "retrieved": "2026-12-25",
+      "http_status": 200,
+      "license": "Purdue OWL 使用条款（仅学习摘录）",
+      "usage_note": "仅保存正文摘要用于学习与引用核对；完整内容与署名见原页面。"
+    },
+    {
+      "id": "S2",
+      "title": "UNC Writing Center · Paragraph Development",
+      "kind": "web",
+      "url": "https://writingcenter.unc.edu/tips-and-tools/paragraph-development/",
+      "origin": "url",
+      "local_path": "",
+      "snapshot": "sources/english-topic-sentence/S2.md",
+      "sha256": "d852f19bc4a1ad83f8daeb1c1c6b92c68940a2230584f80c1b2b2ef7242aa809",
+      "bytes": 4211,
+      "chars": 4119,
+      "retrieved": "2026-12-25",
+      "http_status": 200,
+      "license": "UNC Writing Center 使用条款（仅学习摘录）",
+      "usage_note": "仅保存正文摘要用于学习与引用核对；完整内容见原页面。"
+    },
+    {
+      "id": "S3",
+      "title": "Wikipedia · Topic sentence",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/Topic_sentence",
+      "origin": "url",
+      "local_path": "",
+      "snapshot": "sources/english-topic-sentence/S3.md",
+      "sha256": "f78d230fee94f07bdabd13043a416fe6be2130b9cfe3780a3e136aba3c8a8040",
+      "bytes": 7722,
+      "chars": 7640,
+      "retrieved": "2026-12-25",
+      "http_status": 200,
+      "license": "CC BY-SA 4.0",
+      "usage_note": "仅保存正文摘要用于学习；署名与完整内容见原页面。"
+    }
+  ],
+  "errors": []
+}

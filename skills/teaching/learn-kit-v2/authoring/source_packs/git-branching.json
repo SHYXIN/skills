@@ -1,0 +1,55 @@
+{
+  "pack_id": "git-branching",
+  "blueprint": "blueprints/02-git-branching.json",
+  "topic": "Git 分支合并",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Pro Git（中文版）",
+      "kind": "book",
+      "url": "https://git-scm.com/book/zh/v2",
+      "license": "CC BY-NC-SA 3.0（Pro Git）",
+      "usage_note": "仅保存页面正文摘要用于学习；完整书稿与署名见 git-scm.com。"
+    },
+    {
+      "id": "S2",
+      "title": "git-switch 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-switch",
+      "license": "GPL-2.0（Git 项目）",
+      "usage_note": "官方命令文档摘要；完整内容见原页面。"
+    },
+    {
+      "id": "S3",
+      "title": "git-merge 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-merge",
+      "license": "GPL-2.0（Git 项目）",
+      "usage_note": "官方命令文档摘要；完整内容见原页面。"
+    },
+    {
+      "id": "S4",
+      "title": "git-revert 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-revert",
+      "license": "GPL-2.0（Git 项目）",
+      "usage_note": "官方命令文档摘要；完整内容见原页面。"
+    },
+    {
+      "id": "S5",
+      "title": "git-restore 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-restore",
+      "license": "GPL-2.0（Git 项目）",
+      "usage_note": "官方命令文档摘要；完整内容见原页面。"
+    },
+    {
+      "id": "S6",
+      "title": "git-log 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-log",
+      "license": "GPL-2.0（Git 项目）",
+      "usage_note": "官方命令文档摘要；完整内容见原页面。"
+    }
+  ]
+}

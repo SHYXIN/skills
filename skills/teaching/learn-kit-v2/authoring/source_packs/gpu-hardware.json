@@ -1,0 +1,47 @@
+{
+  "pack_id": "gpu-hardware",
+  "blueprint": "blueprints/01-gpu-memory.json",
+  "topic": "显卡显存与带宽",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Wikipedia · Graphics processing unit",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+      "license": "CC BY-SA 4.0",
+      "usage_note": "仅保存正文摘要用于学习与引用核对；完整内容与署名见原页面。"
+    },
+    {
+      "id": "S2",
+      "title": "Hugging Face · Quantization overview",
+      "kind": "doc",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+      "license": "来源网站条款（仅学习摘录）",
+      "usage_note": "仅保存正文摘要用于学习与引用核对；完整内容与署名见原页面。"
+    },
+    {
+      "id": "S3",
+      "title": "Hugging Face · KV cache",
+      "kind": "doc",
+      "url": "https://huggingface.co/docs/transformers/main/en/kv_cache",
+      "license": "来源网站条款（仅学习摘录）",
+      "usage_note": "仅保存正文摘要用于学习与引用核对；完整内容与署名见原页面。"
+    },
+    {
+      "id": "S4",
+      "title": "Wikipedia · High Bandwidth Memory (HBM)",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+      "license": "CC BY-SA 4.0",
+      "usage_note": "仅保存正文摘要用于学习与引用核对；完整内容与署名见原页面。"
+    },
+    {
+      "id": "S5",
+      "title": "llama.cpp",
+      "kind": "other",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "license": "MIT",
+      "usage_note": "仅保存项目首页摘要用于工程背景；代码与文档以原仓库为准。"
+    }
+  ]
+}

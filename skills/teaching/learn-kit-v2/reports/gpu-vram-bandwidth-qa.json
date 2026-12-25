@@ -1,0 +1,200 @@
+{
+  "blueprint": "gpu-vram-bandwidth",
+  "title": "显卡显存与带宽：装得下吗，吐得快吗",
+  "pack_id": "gpu-hardware",
+  "checked_on": "2026-12-25",
+  "status": "PASS",
+  "errors": [],
+  "warnings": [],
+  "gates": [
+    {
+      "gate": "结构 / 引用 / 前置 DAG / 覆盖",
+      "result": "PASS",
+      "detail": "schema + refs + coverage"
+    },
+    {
+      "gate": "来源快照 / URL / hash / 许可说明",
+      "result": "PASS",
+      "detail": "5 sources verified"
+    },
+    {
+      "gate": "诊断节点覆盖",
+      "result": "PASS",
+      "detail": "every node has a diagnostic item"
+    },
+    {
+      "gate": "正式后测/迁移节点覆盖",
+      "result": "PASS",
+      "detail": "every node has a formal posttest/transfer item"
+    },
+    {
+      "gate": "引用覆盖 / 可追溯",
+      "result": "PASS",
+      "detail": "all nodes/items/activities cite sources"
+    },
+    {
+      "gate": "选择题干扰项质量",
+      "result": "PASS",
+      "detail": "options unique/non-empty, key valid"
+    },
+    {
+      "gate": "数值 / 简答题答案质量",
+      "result": "PASS",
+      "detail": "numeric tolerance + short-answer keywords"
+    },
+    {
+      "gate": "Rubric 完整性",
+      "result": "PASS",
+      "detail": "criteria/weights/levels/descriptors valid"
+    },
+    {
+      "gate": "活动设计质量",
+      "result": "PASS",
+      "detail": "duration/feedback/nodes present"
+    },
+    {
+      "gate": "总质检",
+      "result": "PASS",
+      "detail": "all gates passed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Wikipedia · Graphics processing unit",
+      "origin": "url",
+      "status": 200,
+      "chars": 129170,
+      "sha": "d80eeb626e96",
+      "license": "CC BY-SA 4.0",
+      "snapshot": "sources/gpu-hardware/S1.md"
+    },
+    {
+      "id": "S2",
+      "title": "Hugging Face · Quantization overview",
+      "origin": "url",
+      "status": 200,
+      "chars": 6095,
+      "sha": "09ed00b1885a",
+      "license": "来源网站条款（仅学习摘录）",
+      "snapshot": "sources/gpu-hardware/S2.md"
+    },
+    {
+      "id": "S3",
+      "title": "Hugging Face · KV cache",
+      "origin": "url",
+      "status": 200,
+      "chars": 28057,
+      "sha": "8de1326ce80e",
+      "license": "来源网站条款（仅学习摘录）",
+      "snapshot": "sources/gpu-hardware/S3.md"
+    },
+    {
+      "id": "S4",
+      "title": "Wikipedia · High Bandwidth Memory (HBM)",
+      "origin": "url",
+      "status": 200,
+      "chars": 86477,
+      "sha": "cf15097ff920",
+      "license": "CC BY-SA 4.0",
+      "snapshot": "sources/gpu-hardware/S4.md"
+    },
+    {
+      "id": "S5",
+      "title": "llama.cpp",
+      "origin": "url",
+      "status": 200,
+      "chars": 10338,
+      "sha": "5b0d8b865769",
+      "license": "MIT",
+      "snapshot": "sources/gpu-hardware/S5.md"
+    }
+  ],
+  "coverage": [
+    {
+      "node": "N1",
+      "title": "显存容量：模型装得下吗",
+      "items": [
+        "Q1",
+        "Q2",
+        "Q9"
+      ],
+      "activities": [
+        "A1",
+        "A3"
+      ],
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "node": "N2",
+      "title": "显存带宽：生成有多快",
+      "items": [
+        "Q3",
+        "Q4",
+        "Q10"
+      ],
+      "activities": [
+        "A2",
+        "A3"
+      ],
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "node": "N3",
+      "title": "量化：用精度换容量",
+      "items": [
+        "Q5",
+        "Q7",
+        "Q11"
+      ],
+      "activities": [
+        "A1",
+        "A3"
+      ],
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "node": "N4",
+      "title": "Prefill 与 Decode：两种瓶颈",
+      "items": [
+        "Q6",
+        "Q8"
+      ],
+      "activities": [
+        "A2",
+        "A3"
+      ],
+      "sources": [
+        "S1",
+        "S3",
+        "S4"
+      ]
+    }
+  ],
+  "counts": {
+    "nodes": 4,
+    "items": 11,
+    "activities": 3,
+    "sources": 5,
+    "item_kinds": {
+      "single_choice": 6,
+      "numeric": 3,
+      "short_answer": 1,
+      "rubric_task": 1
+    },
+    "activity_patterns": {
+      "worked_example": 1,
+      "explain_back": 1,
+      "performance_task": 1
+    }
+  }
+}

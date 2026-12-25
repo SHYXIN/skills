@@ -1,0 +1,1424 @@
+{
+  "schema_version": "0.1",
+  "id": "legacy-gpu-hardware",
+  "title": "显卡与电脑硬件",
+  "language": "zh-CN",
+  "primary_pattern": "mixed",
+  "summary": "用「诊断 → 盲区地图 → 学习路线 → 实战 → 图表 → 后测 → 复盘」走一遍显卡与电脑硬件：从 CPU / 内存 / SSD 到 GPU 核心、显存、带宽、算力卡市场与整机搭配；用 18 款真实显卡规格练手，配合 llmfit 实测与本地拆机 / 市面对照资料，知道哪里不会、按顺序补。",
+  "outcome": "用「诊断 → 盲区地图 → 学习路线 → 实战 → 图表 → 后测 → 复盘」走一遍显卡与电脑硬件：从 CPU / 内存 / SSD 到 GPU 核心、显存、带宽、算力卡市场与整机搭配；用 18 款真实显卡规格练手，配合 llmfit 实测与本地拆机 / 市面对照资料，知道哪里不会、按顺序补。",
+  "version": "1.0",
+  "updated": "2026-12-23",
+  "tags": [
+    "legacy",
+    "migrated"
+  ],
+  "goals": [
+    "能说出 CPU / 内存 / SSD / 主板 / 电源 / 散热 / 显示器各管什么，分清“算”和“存”",
+    "说清 GPU 为什么适合并行计算，分清 GPU 核心 / 显存 / 带宽 / 算力四个指标",
+    "会用公式估算“模型要占多少显存”，知道容量、量化和 KV cache 的关系",
+    "建立从核显、消费卡、统一内存、工作站卡到数据中心卡的选型地图",
+    "能判断一个模型在你的硬件上“能不能跑、为什么慢、瓶颈在哪”",
+    "从“看懂参数”走到“能搭 / 能选 / 能避坑”，并知道下一步学什么"
+  ],
+  "review_policy": {
+    "intervals_days": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "mastery_threshold": 0.8
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "title": "电脑硬件全景",
+      "type": "skill",
+      "objective": "能说出 CPU / 内存 / SSD / 主板 / 电源 / 散热 / 显示器各管什么，分清“算”和“存”",
+      "prerequisites": [],
+      "misconceptions": [],
+      "evidence": [
+        "能说出 CPU / 内存 / SSD / 主板 / 电源 / 散热 / 显示器各管什么，分清“算”和“存”",
+        "打开 teardown.html，按拆机顺序说出 7 个零件的一句话作用；完成「05 实战练习」T1/T2"
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "显卡与 GPU 基础",
+      "type": "skill",
+      "objective": "说清 GPU 为什么适合并行计算，分清 GPU 核心 / 显存 / 带宽 / 算力四个指标",
+      "prerequisites": [
+        "N1"
+      ],
+      "misconceptions": [],
+      "evidence": [
+        "说清 GPU 为什么适合并行计算，分清 GPU 核心 / 显存 / 带宽 / 算力四个指标",
+        "在「05 实战练习」按显存筛选 ≥24GB 的卡；完成 T3/T4"
+      ],
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "显存与模型加载",
+      "type": "skill",
+      "objective": "会用公式估算“模型要占多少显存”，知道容量、量化和 KV cache 的关系",
+      "prerequisites": [
+        "N2"
+      ],
+      "misconceptions": [],
+      "evidence": [
+        "会用公式估算“模型要占多少显存”，知道容量、量化和 KV cache 的关系",
+        "用笔记里的 2.5GB Q4 模型例子算所需显存；在实战练习算 RTX 5090 每 GB 显存价格"
+      ],
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "算力卡市场与选型",
+      "type": "skill",
+      "objective": "建立从核显、消费卡、统一内存、工作站卡到数据中心卡的选型地图",
+      "prerequisites": [
+        "N3"
+      ],
+      "misconceptions": [],
+      "evidence": [
+        "建立从核显、消费卡、统一内存、工作站卡到数据中心卡的选型地图",
+        "在 market.html 找 3 张卡对比显存 / 带宽 / 功耗；完成 T5/T6"
+      ],
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "N5",
+      "title": "性能与瓶颈",
+      "type": "skill",
+      "objective": "能判断一个模型在你的硬件上“能不能跑、为什么慢、瓶颈在哪”",
+      "prerequisites": [
+        "N4"
+      ],
+      "misconceptions": [],
+      "evidence": [
+        "能判断一个模型在你的硬件上“能不能跑、为什么慢、瓶颈在哪”",
+        "用本机 38 GB/s 带宽估算 2.5GB Q4 模型的 tok/s；完成 T3 的均值复核"
+      ],
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "N6",
+      "title": "整机搭配与下一步",
+      "type": "skill",
+      "objective": "从“看懂参数”走到“能搭 / 能选 / 能避坑”，并知道下一步学什么",
+      "prerequisites": [
+        "N5"
+      ],
+      "misconceptions": [],
+      "evidence": [
+        "从“看懂参数”走到“能搭 / 能选 / 能避坑”，并知道下一步学什么",
+        "给一张 575W 的 RTX 5090 选电源，并说明为什么；完成「10 复盘」"
+      ],
+      "source_ids": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "N7",
+      "title": "实战练习：显卡规格实战：18 款卡",
+      "type": "skill",
+      "objective": "独立完成 6 个实战任务，并把结果与预期值核对。",
+      "prerequisites": [
+        "N6"
+      ],
+      "misconceptions": [],
+      "evidence": [
+        "完成 6 个任务并核对预期值",
+        "能解释每个任务的思路与常见错误"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q1",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "电脑里负责长期存放模型文件、断电后数据不丢的部件是？",
+      "options": {
+        "A": "CPU",
+        "B": "内存",
+        "C": "SSD",
+        "D": "显示器"
+      },
+      "answer": "C",
+      "explain": "SSD 是仓库，长期存放模型/文件；内存是工作台，显存是显卡的工作台。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "显卡的显存容量最直接决定什么？",
+      "options": {
+        "A": "模型能不能装下",
+        "B": "屏幕分辨率",
+        "C": "网络下载速度",
+        "D": "风扇转速"
+      },
+      "answer": "A",
+      "explain": "显存容量先决定权重和 KV cache 能不能装下；装不下就要量化、offload 或换卡。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "笔记本核显标注的 unified memory（共享显存）是什么意思？",
+      "options": {
+        "A": "它有独立的 8GB 显存",
+        "B": "显存从系统内存里划出来共享",
+        "C": "内存可以当 CPU 用",
+        "D": "只能在视频会议里用"
+      },
+      "answer": "B",
+      "explain": "核显没有独立显存，共享池和系统 RAM 是同一块物理内存；总 16GB 的机器不会因为共享 7.75GB 就变成 23.75GB。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "GPU 为什么适合跑大模型？",
+      "options": {
+        "A": "单核频率最高",
+        "B": "海量核心适合并行矩阵运算",
+        "C": "不需要内存",
+        "D": "只适合打游戏"
+      },
+      "answer": "B",
+      "explain": "GPU 有大量并行计算单元，适合矩阵乘法/卷积等规则并行任务；CPU 强在通用控制和低延迟。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q5",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "显存带宽的常用单位是？",
+      "options": {
+        "A": "GB/s",
+        "B": "GHz",
+        "C": "W",
+        "D": "TFLOPS"
+      },
+      "answer": "A",
+      "explain": "带宽是 GB/s（每秒读/写多少 GB）；GHz 是频率，W 是功耗，TFLOPS 是算力。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q6",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "HBM 相对 GDDR 的主要优势是？",
+      "options": {
+        "A": "更便宜",
+        "B": "带宽更高，但成本也更高",
+        "C": "容量永远做不大",
+        "D": "只用于手机"
+      },
+      "answer": "B",
+      "explain": "HBM 通过 3D 堆叠/硅中介层拿到极高带宽，价格高，主要用于数据中心/高端加速器；GDDR 更常见于消费显卡。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q7",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "下面哪个不是 GPU 计算生态？",
+      "options": {
+        "A": "CUDA",
+        "B": "ROCm",
+        "C": "SYCL",
+        "D": "HTTP"
+      },
+      "answer": "D",
+      "explain": "CUDA 是 NVIDIA 生态，ROCm 是 AMD，SYCL 是跨平台并行编程模型；HTTP 是网络协议。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q8",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "一个 7B 参数的模型用 Q4 量化，权重显存大约占多少？",
+      "options": {
+        "A": "0.5 GB 左右",
+        "B": "3.5–4 GB 左右",
+        "C": "14 GB 左右",
+        "D": "28 GB 左右"
+      },
+      "answer": "B",
+      "explain": "Q4 大约 0.5 字节/参数，7 × 0.5 = 3.5 GB，再加 KV cache 与运行时开销；实际以文件大小为准。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "Q9",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "KV cache 的显存占用主要随什么增长？",
+      "options": {
+        "A": "上下文长度 / 序列长度",
+        "B": "显卡品牌",
+        "C": "电源功率",
+        "D": "风扇数量"
+      },
+      "answer": "A",
+      "explain": "上下文越长，保存的 K/V 越多；长上下文推理时 KV cache 甚至能和权重同量级。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "Q10",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "模型显存不够时，offload 指的是？",
+      "options": {
+        "A": "把部分层/计算放到内存或其它设备",
+        "B": "给显卡超频",
+        "C": "降低显示器分辨率",
+        "D": "换一个鼠标"
+      },
+      "answer": "A",
+      "explain": "offload 把部分权重/计算从显存挪到系统内存或 SSD，能“跑起来”但通常更慢。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "Q11",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "数据中心卡（如 H100/H200）与消费卡（如 RTX 5090）的主要区别之一是？",
+      "options": {
+        "A": "数据中心卡更便宜",
+        "B": "数据中心卡靠 HBM 带宽和高速互联",
+        "C": "消费卡不能跑模型",
+        "D": "数据中心卡不能联网"
+      },
+      "answer": "B",
+      "explain": "数据中心卡通常有大容量 HBM、更高带宽、NVLink/InfiniBand 等互联，以及服务器级散热/供电设计。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "Q12",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "128GB 统一内存主机（如 DGX Spark / Mac Studio）的主要卖点是？",
+      "options": {
+        "A": "用系统内存共享池装下大模型",
+        "B": "算力一定超过 H100",
+        "C": "不需要电源",
+        "D": "不能跑本地模型"
+      },
+      "answer": "A",
+      "explain": "统一内存容量大、能装下更大的量化模型，适合本地探索；带宽/算力/软件生态与数据中心卡不同。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "Q13",
+      "node": "N5",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "大模型逐 token 生成（decode）阶段主要受什么限制？",
+      "options": {
+        "A": "显存/内存带宽",
+        "B": "屏幕刷新率",
+        "C": "网络带宽",
+        "D": "硬盘容量"
+      },
+      "answer": "A",
+      "explain": "每生成一个 token 都要把权重读一遍，decode 通常是 memory-bandwidth-bound。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "Q14",
+      "node": "N5",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "同样模型下，显存带宽翻倍，decode 速度通常？",
+      "options": {
+        "A": "约翻倍（理想情况）",
+        "B": "完全不变",
+        "C": "变成一半",
+        "D": "变成 0"
+      },
+      "answer": "A",
+      "explain": "decode 速度约等于 带宽 ÷ 模型占用 × 效率；实际还受调度、散热、并发等影响，但带宽是很强的正相关项。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "Q15",
+      "node": "N5",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "prompt": "给 RTX 5090（575W）配电源，哪种做法最合理？",
+      "options": {
+        "A": "500W 电源够用",
+        "B": "只看显卡长度，不看电源",
+        "C": "选 850W 左右，核对 +12V/接口并留余量",
+        "D": "电源越便宜越好"
+      },
+      "answer": "C",
+      "explain": "显卡 575W，加上 CPU/主板/硬盘等整机峰值约 700–800W；选 850W 左右并留 20–30% 余量更稳，同时核对 +12V 输出和供电接口。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "Q16",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "模型从硬盘到屏幕输出，数据经过的正确顺序是？",
+      "options": {
+        "A": "SSD → 内存 → 显存 → 计算 → 输出",
+        "B": "显存 → SSD → 内存 → 输出",
+        "C": "显示器 → CPU → SSD → 输出",
+        "D": "网卡 → 显示器 → 内存 → 输出"
+      },
+      "answer": "A",
+      "explain": "模型文件先在 SSD；加载时读入系统内存，再放到显存（或共享显存）；GPU 计算后输出 token。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q17",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "跑本地大模型时，CPU 仍然重要，主要因为？",
+      "options": {
+        "A": "负责 prompt 预处理、调度、数据搬运等",
+        "B": "只负责显示画面",
+        "C": "替代显存",
+        "D": "负责给风扇供电"
+      },
+      "answer": "A",
+      "explain": "CPU 做通用控制、数据预处理和调度；GPU 做并行矩阵计算。CPU 模式/offload 时 CPU 也参与推理。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q18",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "一台总内存 8GB、共享显存 4GB 的核显本，想加载 7GB 的模型，最直接的问题？",
+      "options": {
+        "A": "显存/内存容量不够",
+        "B": "屏幕太小",
+        "C": "没有网络",
+        "D": "键盘太慢"
+      },
+      "answer": "A",
+      "explain": "共享显存和系统内存是同一个池子，8GB 总内存不可能装下 7GB 权重 + 运行时 + KV cache。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q19",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "显存容量、带宽、算力分别更直接决定？",
+      "options": {
+        "A": "能不能装下 / 数据吞吐 / 计算快慢",
+        "B": "屏幕 / 音频 / 网络",
+        "C": "价格 / 颜色 / 重量",
+        "D": "三者完全一样"
+      },
+      "answer": "A",
+      "explain": "容量决定装不装得下；带宽决定 decode 数据吞吐；算力对 prefill/并行计算更关键。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q20",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "GDDR7 与 HBM3e 的典型区别是？",
+      "options": {
+        "A": "GDDR 更常见于消费卡、成本低；HBM 更贵、带宽更高",
+        "B": "两者完全一样",
+        "C": "HBM 只用于手机",
+        "D": "GDDR 不能用于显卡"
+      },
+      "answer": "A",
+      "explain": "GDDR 通常贴近 GPU 布置、成本较低；HBM 3D 堆叠 + 中介层，带宽极高但昂贵。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q21",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "llmfit 输出里的 Backend: SYCL 主要影响什么？",
+      "options": {
+        "A": "使用哪套 GPU 计算后端和可用量化格式",
+        "B": "系统内存容量",
+        "C": "网络下载速度",
+        "D": "SSD 容量"
+      },
+      "answer": "A",
+      "explain": "Backend 决定 llmfit 用哪套加速后端（CUDA/ROCm/SYCL/Metal 等）以及速度常数和可用量化格式。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q22",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "一个 14B 模型用 Q4 量化，权重显存大约占多少？",
+      "options": {
+        "A": "7–8 GB 左右",
+        "B": "14 GB 左右",
+        "C": "1 GB 左右",
+        "D": "28 GB 左右"
+      },
+      "answer": "A",
+      "explain": "14 × 0.5 = 7 GB，加上 KV cache 和运行时开销通常 8GB 上下；以实际 GGUF/权重文件为准。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "Q23",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "上下文很长时，KV cache 可能带来什么问题？",
+      "options": {
+        "A": "显存占用显著增加",
+        "B": "完全不占显存",
+        "C": "只占硬盘",
+        "D": "一定为 0"
+      },
+      "answer": "A",
+      "explain": "KV cache 随层数、上下文长度增长；长上下文时可能把显存吃满，需要限制上下文、量化 KV 或换更大显存。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "Q24",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "显存显示 7.75GB shared（unified memory），正确理解是？",
+      "options": {
+        "A": "这是与系统内存共享的池子，不是额外 7.75GB",
+        "B": "它是独立专用显存",
+        "C": "它决定硬盘大小",
+        "D": "它是 CPU 缓存"
+      },
+      "answer": "A",
+      "explain": "unified memory 共享系统 RAM；总内存 16GB 时，显存池和系统占用要一起算。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "Q25",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "本地想跑 70B+ 大模型但预算有限，市面对照里哪类方案常被看作“平民路线”？",
+      "options": {
+        "A": "消费级 8GB 显卡",
+        "B": "128GB 统一内存主机",
+        "C": "服务器 CPU",
+        "D": "4GB 内存手机"
+      },
+      "answer": "B",
+      "explain": "128GB 统一内存主机（DGX Spark / Mac Studio / Ryzen AI Max+ 等）容量大，能装下大模型量化版；速度与生态另算。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "Q26",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "数据中心 GPU 的 NVLink / InfiniBand 主要解决什么？",
+      "options": {
+        "A": "多卡、多机之间的高速互联与通信",
+        "B": "显示画面",
+        "C": "给机箱供电",
+        "D": "降低屏幕亮度"
+      },
+      "answer": "A",
+      "explain": "训练/推理集群需要多卡高速交换数据；NVLink 负责卡间，InfiniBand/RoCE 负责机间网络。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "Q27",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "市面对照里，RTX 5090 D V2 相比 RTX 5090 的变化是？",
+      "options": {
+        "A": "显存少 8GB、价格大约一半",
+        "B": "显存多 8GB",
+        "C": "没有风扇",
+        "D": "算力为 0"
+      },
+      "answer": "A",
+      "explain": "RTX 5090 32GB；5090 D V2 24GB，参考价约为 RTX 5090 的一半，适合预算敏感但仍想要大显存的用户。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "Q28",
+      "node": "N5",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "Prefill 阶段通常更受什么限制？",
+      "options": {
+        "A": "算力（并行处理 prompt）",
+        "B": "纯显存带宽",
+        "C": "显示器刷新率",
+        "D": "键盘输入速度"
+      },
+      "answer": "A",
+      "explain": "Prefill 要并行处理整段 prompt，偏 compute-bound；decode 逐 token 生成，偏 bandwidth-bound。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "Q29",
+      "node": "N5",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "llmfit 的 available_ram_gb 为什么重要？",
+      "options": {
+        "A": "它是动态可用内存，CPU/offload 预算要看它",
+        "B": "它是 CPU 型号",
+        "C": "它是硬盘容量",
+        "D": "它是显示器尺寸"
+      },
+      "answer": "A",
+      "explain": "可用内存是当前空闲值，会随浏览器/IDE 占用变化；CPU-only/offload 的估算以它为基础，低时会很保守。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "Q30",
+      "node": "N6",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "prompt": "选显卡或整机时，为什么不能只看算力（TFLOPS）？",
+      "options": {
+        "A": "还要看显存容量、带宽、内存、功耗、散热和生态",
+        "B": "算力是唯一指标",
+        "C": "显存完全不重要",
+        "D": "所有任务都只吃算力"
+      },
+      "answer": "A",
+      "explain": "先看容量（装得下）→ 带宽（decode）→ 算力（prefill）→ 功耗/散热/生态/预算；只看算力会买到“跑不动/装不下”的卡。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "Q31",
+      "node": "N7",
+      "kind": "numeric",
+      "phase": "practice",
+      "prompt": "表里一共多少款 GPU / 显卡？",
+      "answer": 18.0,
+      "tolerance": 0.0,
+      "explain": "提示：数一下数据行，或用 COUNTA；预期值：18。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "Q32",
+      "node": "N7",
+      "kind": "numeric",
+      "phase": "practice",
+      "prompt": "NVIDIA 的显卡有多少款？",
+      "answer": 13.0,
+      "tolerance": 0.0,
+      "explain": "提示：用 COUNTIF 对「厂商」列计数；预期值：13。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "Q33",
+      "node": "N7",
+      "kind": "numeric",
+      "phase": "practice",
+      "prompt": "全部显卡的平均显存容量（GB，保留 2 位小数）",
+      "answer": 42.28,
+      "tolerance": 0.01,
+      "explain": "提示：用 AVERAGE 对「显存GB」列求平均；预期值：42.28。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "Q34",
+      "node": "N7",
+      "kind": "numeric",
+      "phase": "practice",
+      "prompt": "显存 ≥ 24GB 的显卡有多少款？",
+      "answer": 11.0,
+      "tolerance": 0.0,
+      "explain": "提示：用 COUNTIF 条件 \">=24\"；预期值：11。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "Q35",
+      "node": "N7",
+      "kind": "numeric",
+      "phase": "practice",
+      "prompt": "RTX 5090 32GB 的每 GB 显存价格（元/GB，保留 1 位小数）",
+      "answer": 1709.2,
+      "tolerance": 0.1,
+      "explain": "提示：看 J 列的公式或自己算：54694 ÷ 32；预期值：1709.2。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "Q36",
+      "node": "N7",
+      "kind": "short_answer",
+      "phase": "practice",
+      "prompt": "显存带宽最高的是哪款型号？（填「型号」列原文）",
+      "answer": "H200 141GB",
+      "keywords": [
+        "H200 141GB"
+      ],
+      "explain": "提示：看「带宽 GB/s」列最大值；预期值：H200 141GB。",
+      "difficulty": 2,
+      "points": 1,
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "A1",
+      "nodes": [
+        "N1"
+      ],
+      "pattern": "guided_practice",
+      "title": "电脑硬件全景 · 动手任务",
+      "instructions": "打开 teardown.html，按拆机顺序说出 7 个零件的一句话作用；完成「05 实战练习」T1/T2",
+      "duration_min": 20,
+      "feedback": "完成后对照模块目标与学完的证据，记录还不确定的地方。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "A2",
+      "nodes": [
+        "N2"
+      ],
+      "pattern": "guided_practice",
+      "title": "显卡与 GPU 基础 · 动手任务",
+      "instructions": "在「05 实战练习」按显存筛选 ≥24GB 的卡；完成 T3/T4",
+      "duration_min": 20,
+      "feedback": "完成后对照模块目标与学完的证据，记录还不确定的地方。",
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "A3",
+      "nodes": [
+        "N3"
+      ],
+      "pattern": "guided_practice",
+      "title": "显存与模型加载 · 动手任务",
+      "instructions": "用笔记里的 2.5GB Q4 模型例子算所需显存；在实战练习算 RTX 5090 每 GB 显存价格",
+      "duration_min": 25,
+      "feedback": "完成后对照模块目标与学完的证据，记录还不确定的地方。",
+      "source_ids": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "A4",
+      "nodes": [
+        "N4"
+      ],
+      "pattern": "guided_practice",
+      "title": "算力卡市场与选型 · 动手任务",
+      "instructions": "在 market.html 找 3 张卡对比显存 / 带宽 / 功耗；完成 T5/T6",
+      "duration_min": 20,
+      "feedback": "完成后对照模块目标与学完的证据，记录还不确定的地方。",
+      "source_ids": [
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "A5",
+      "nodes": [
+        "N5"
+      ],
+      "pattern": "guided_practice",
+      "title": "性能与瓶颈 · 动手任务",
+      "instructions": "用本机 38 GB/s 带宽估算 2.5GB Q4 模型的 tok/s；完成 T3 的均值复核",
+      "duration_min": 20,
+      "feedback": "完成后对照模块目标与学完的证据，记录还不确定的地方。",
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "A6",
+      "nodes": [
+        "N6"
+      ],
+      "pattern": "guided_practice",
+      "title": "整机搭配与下一步 · 动手任务",
+      "instructions": "给一张 575W 的 RTX 5090 选电源，并说明为什么；完成「10 复盘」",
+      "duration_min": 15,
+      "feedback": "完成后对照模块目标与学完的证据，记录还不确定的地方。",
+      "source_ids": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "A7",
+      "nodes": [
+        "N7"
+      ],
+      "pattern": "performance_task",
+      "title": "显卡规格实战：18 款卡",
+      "instructions": "使用数据集「显卡规格表」完成 6 个任务：\n- T1 表里一共多少款 GPU / 显卡？（提示：数一下数据行，或用 COUNTA；预期：18）\n- T2 NVIDIA 的显卡有多少款？（提示：用 COUNTIF 对「厂商」列计数；预期：13）\n- T3 全部显卡的平均显存容量（GB，保留 2 位小数）（提示：用 AVERAGE 对「显存GB」列求平均；预期：42.28）\n- T4 显存 ≥ 24GB 的显卡有多少款？（提示：用 COUNTIF 条件 \">=24\"；预期：11）\n- T5 RTX 5090 32GB 的每 GB 显存价格（元/GB，保留 1 位小数）（提示：看 J 列的公式或自己算：54694 ÷ 32；预期：1709.2）\n- T6 显存带宽最高的是哪款型号？（填「型号」列原文）（提示：看「带宽 GB/s」列最大值；预期：H200 141GB）",
+      "duration_min": 30,
+      "feedback": "对照预期值与解析，把错题和卡点记录到复盘/错题清单。",
+      "source_ids": [
+        "S1",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S2",
+        "S20",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Wikipedia · Graphics processing unit",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+      "locator": "电脑硬件全景",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "电脑硬件全景；百科；先建立 GPU 与 CPU 的基本区别；GPU 架构、并行计算、与 CPU 的分工"
+    },
+    {
+      "id": "S2",
+      "title": "80 PLUS 官方认证",
+      "kind": "web",
+      "url": "https://www.clearesult.com/80plus/",
+      "locator": "电脑硬件全景",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "电脑硬件全景；认证站点；配电源时查 80 PLUS 效率认证；80 PLUS 等级（白牌/铜牌/金牌/铂金/钛金）"
+    },
+    {
+      "id": "S3",
+      "title": "Wikipedia · High Bandwidth Memory (HBM)",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+      "locator": "显卡与 GPU 基础",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "显卡与 GPU 基础；百科；理解 HBM 与 GDDR 的差别；3D 堆叠、硅中介层、带宽量级"
+    },
+    {
+      "id": "S4",
+      "title": "Wikipedia · GDDR",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/GDDR",
+      "locator": "显卡与 GPU 基础",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "显卡与 GPU 基础；百科；查 GDDR 代际与带宽；GDDR 显存家族与代际"
+    },
+    {
+      "id": "S5",
+      "title": "llama.cpp（开源本地推理）",
+      "kind": "web",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "locator": "显卡与 GPU 基础",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "显卡与 GPU 基础；开源项目；看本地推理框架怎么跑模型；GGUF 量化、本地推理、硬件后端"
+    },
+    {
+      "id": "S6",
+      "title": "Hugging Face · Quantization 概览",
+      "kind": "doc",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+      "locator": "显存与模型加载",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "显存与模型加载；官方文档；系统理解量化（Q4 / Q8 / FP16）；量化基础与常见方案"
+    },
+    {
+      "id": "S7",
+      "title": "Hugging Face · KV cache 文档",
+      "kind": "doc",
+      "url": "https://huggingface.co/docs/transformers/main/en/kv_cache",
+      "locator": "显存与模型加载",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "显存与模型加载；官方文档；理解 KV cache 为什么吃显存；KV cache 机制与优化"
+    },
+    {
+      "id": "S8",
+      "title": "llmfit · How it works",
+      "kind": "doc",
+      "url": "https://github.com/AlexsJones/llmfit/blob/main/docs/how-it-works.md",
+      "locator": "显存与模型加载",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "显存与模型加载；项目文档；看 llmfit 如何估算显存与推荐模型；权重 / KV / 判定带 / 估算口径"
+    },
+    {
+      "id": "S9",
+      "title": "vramglass 中文 GPU 行情",
+      "kind": "web",
+      "url": "https://vramglass.com/zh/gpu",
+      "locator": "算力卡市场与选型",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "算力卡市场与选型；行情 / 规格；查显卡显存、带宽与参考价；2026-12 市面行情与规格"
+    },
+    {
+      "id": "S10",
+      "title": "NVIDIA H200（数据中心 GPU）",
+      "kind": "web",
+      "url": "https://www.nvidia.com/en-us/data-center/h200/",
+      "locator": "算力卡市场与选型",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "算力卡市场与选型；官方产品页；对照数据中心卡的显存 / 带宽；H200 141GB HBM3e"
+    },
+    {
+      "id": "S11",
+      "title": "Intel Gaudi AI 加速器",
+      "kind": "web",
+      "url": "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+      "locator": "算力卡市场与选型",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "算力卡市场与选型；官方产品页；认识非 NVIDIA 的数据中心加速器；Gaudi 系列定位与规格"
+    },
+    {
+      "id": "S12",
+      "title": "Apple Mac Studio 技术规格",
+      "kind": "web",
+      "url": "https://www.apple.com.cn/mac-studio/specs/",
+      "locator": "算力卡市场与选型",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "算力卡市场与选型；官方规格；理解统一内存主机的容量 / 带宽；M 系列统一内存与带宽规格"
+    },
+    {
+      "id": "S13",
+      "title": "华为昇腾处理器",
+      "kind": "web",
+      "url": "https://www.hiascend.com/hardware/processor",
+      "locator": "算力卡市场与选型",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "算力卡市场与选型；官方产品页；看国产算力卡（昇腾）；昇腾 910 / 950 系列"
+    },
+    {
+      "id": "S14",
+      "title": "llmfit · Benchmarking 指南",
+      "kind": "doc",
+      "url": "https://github.com/AlexsJones/llmfit/blob/main/docs/benchmarking.md",
+      "locator": "性能与瓶颈",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "性能与瓶颈；项目文档；跑 benchmark，对比估算与实测；基准测试流程与实测口径"
+    },
+    {
+      "id": "S15",
+      "title": "llmfit 仓库（README / CLI）",
+      "kind": "web",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "locator": "性能与瓶颈",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "性能与瓶颈；开源项目；了解 llmfit 的系统检测与推荐；安装、CLI、系统检测"
+    },
+    {
+      "id": "S16",
+      "title": "Wikipedia · GeForce RTX 50 series",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+      "locator": "性能与瓶颈",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "性能与瓶颈；百科；查 RTX 50 系列代际 / 型号；RTX 50 系列规格概览"
+    },
+    {
+      "id": "S17",
+      "title": "Wikipedia · 80 Plus",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/80_Plus",
+      "locator": "整机搭配与下一步",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "整机搭配与下一步；百科；核对电源效率认证；80 PLUS 等级与含义"
+    },
+    {
+      "id": "S18",
+      "title": "NVIDIA GeForce RTX 5090 官方页",
+      "kind": "web",
+      "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+      "locator": "整机搭配与下一步",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "整机搭配与下一步；官方产品页；看消费旗舰的定位与功耗；RTX 5090 官方规格"
+    },
+    {
+      "id": "S19",
+      "title": "思维导图（本地 HTML）",
+      "kind": "web",
+      "url": "显卡与电脑硬件-学习地图.html",
+      "locator": "总览",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "总览；本地文件；先看整体知识地图与学习闭环；单文件离线、可折叠、可搜索"
+    },
+    {
+      "id": "S20",
+      "title": "使用说明（本地）",
+      "kind": "web",
+      "url": "使用说明.md",
+      "locator": "总览",
+      "accessed": "2026-12-23",
+      "license": "来源网站条款（按原链接核对许可）",
+      "notes": "总览；本地文件；查看用法、工作表地图与重新生成命令；Markdown 说明"
+    }
+  ],
+  "appendices": [
+    {
+      "id": "X1",
+      "title": "公式与换算速查",
+      "kind": "formula",
+      "body": "### 权重大小 (GB)\n- 用途：估算模型权重占用\n- 写法：参数量B × 字节/参数\n- 示例：7B × Q4（0.5 B/参数）≈ 3.5 GB\n- 提示：不含 KV cache 与运行时开销；以实际文件大小为准\n\n### 量化档位\n- 用途：字节/参数换算\n- 写法：Q4≈0.5 / Q8≈1 / FP16≈2 字节/参数\n- 示例：14B Q4 ≈ 7 GB\n- 提示：Q4_K_M 是常见实操档，实际看文件大小\n\n### KV cache\n- 用途：估算上下文占用\n- 写法：2 × layers × kv_heads × head_dim × ctx × dtype_bytes\n- 示例：具体模型看 config.json\n- 提示：上下文越长越占显存；长上下文要单独算\n\n### 所需显存\n- 用途：判断能不能装下\n- 写法：权重 + KV cache + 0.5 GiB 运行时\n- 示例：3.5 + 0.5 + 0.5 ≈ 4.5 GB\n- 提示：llmfit 的 required 口径\n\n### 利用率\n- 用途：显存池用了多少\n- 写法：required ÷ pool\n- 示例：4.5 ÷ 8 = 56%\n- 提示：核显按共享池算，不是独立显存\n\n### llmfit 判定带\n- 用途：看懂 fit 输出\n- 写法：≤60% Perfect / ≤85% Good / ≤98% Marginal / >98% Too Tight\n- 示例：56% → Perfect\n- 提示：CPU / offload 路径在 llmfit 中封顶 Good\n\n### tok/s 估算\n- 用途：decode 速度心算\n- 写法：带宽 ÷ 模型占用 × 效率\n- 示例：38 ÷ 2.5 × 0.55 ≈ 8 tok/s\n- 提示：实际受带宽、调度、散热影响；不是 benchmark\n\n### 带宽差距倍数\n- 用途：比较硬件\n- 写法：A 带宽 ÷ B 带宽\n- 示例：1792 ÷ 38 ≈ 47×\n- 提示：显存带宽差异决定 decode 差距\n\n### 每 GB 显存价格\n- 用途：比较显存性价比\n- 写法：价格 ÷ 显存GB\n- 示例：54694 ÷ 32 ≈ 1709 元/GB\n- 提示：不代表整卡性价比；数据中心卡另算\n\n### 每瓦算力\n- 用途：比较能效\n- 写法：FP16 TFLOPS ÷ 功耗W\n- 示例：500 ÷ 600 ≈ 0.83 TFLOPS/W\n- 提示：数据中心还要看机房供电/散热\n\n### 电源余量\n- 用途：配电源\n- 写法：整机峰值 × 1.2–1.3\n- 示例：575W 显卡 + 其余 ≈ 750–850W\n- 提示：看 +12V 输出、接口与瞬态\n\n### 模型加载路径\n- 用途：复述数据流\n- 写法：SSD → 内存 → 显存 → 计算 → 输出\n- 示例：模型先读入内存再进显存\n- 提示：装不下就 offload / 量化\n\n### 显存容量与参数\n- 用途：判断能跑多大\n- 写法：可用显存 ÷ 每参数字节\n- 示例：8GB ÷ 0.5 ≈ 16B（理论上限）\n- 提示：留空间给 KV cache / 系统\n\n### Prefill vs Decode\n- 用途：判断瓶颈\n- 写法：Prefill=算力受限；Decode=带宽受限\n- 示例：prompt 很长 → 先看算力\n- 提示：生成慢先查带宽/显存\n\n### 统一内存\n- 用途：理解核显/统一内存主机\n- 写法：容量共享，不是额外显存\n- 示例：128GB 统一内存 ≠ 128GB 独显\n- 提示：实际可用受系统占用影响\n\n### 显存阶梯\n- 用途：快速定位档位\n- 写法：8 / 16 / 24 / 32 / 48 / 80–141 / 288 GB\n- 示例：24GB：本地 14B–32B 量化舒适区\n- 提示：结合上下文长度与量化\n\n### HBM 带宽\n- 用途：记住量级\n- 写法：3.2–19.2 TB/s\n- 示例：H100 3.35 TB/s ≈ 3350 GB/s\n- 提示：HBM 贵，但数据中心刚需\n\n### GDDR 带宽\n- 用途：消费卡主流\n- 写法：320–1792 GB/s\n- 示例：RTX 5090 1792 GB/s\n- 提示：看显存位宽 × 等效速率\n\n### 功耗/散热\n- 用途：选整机\n- 写法：TDP 不是实际平均功耗；看持续负载\n- 示例：575W 卡需核对供电接口\n- 提示：机箱风道/限高同样重要\n\n### 选卡四问\n- 用途：决策清单\n- 写法：① 模型多大 ② 多长上下文 ③ 速度要求 ④ 预算/功耗\n- 示例：先容量，再带宽，再看算力/生态\n- 提示：数据中心还要看互联与生态"
+    },
+    {
+      "id": "X2",
+      "title": "实战练习：任务与数据",
+      "kind": "practice",
+      "body": "标题：显卡规格实战：18 款卡\n数据集：显卡规格表\n18 款真实显卡规格（来源见附件与「08 资源链接」）；J/K 两列已写好公式，先在表里筛选、排序、对照，再完成任务。\n\n型号 | 厂商 | 类别 | 显存GB | 显存类型 | 带宽 GB/s | FP16 TFLOPS | 功耗 W | 参考价 元 | 每GB显存价格 元 | 每瓦算力 TFLOPS/W\n--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---\nRTX 5060 8GB | NVIDIA | 消费级 | 8 | GDDR7 | 448 | 76.8 | 145 | 3070 |  | \nRTX 5060 Ti 16GB | NVIDIA | 消费级 | 16 | GDDR7 | 448 | 94.9 | 180 | 4900 |  | \nRX 9060 XT 16GB | AMD | 消费级 | 16 | GDDR6 | 320 | 103 | 160 | 3450 |  | \nArc Pro B60 24GB | Intel | 工作站 | 24 | GDDR6 | 456 | 98.5 | 200 | 5500 |  | \nRTX 5070 12GB | NVIDIA | 消费级 | 12 | GDDR7 | 672 | 123.5 | 250 | 6350 |  | \nRTX 5070 Ti 16GB | NVIDIA | 消费级 | 16 | GDDR7 | 896 | 175.8 | 300 | 9860 |  | \nRTX 5080 16GB | NVIDIA | 消费级 | 16 | GDDR7 | 960 | 225.1 | 360 | 12000 |  | \nRTX 5090 32GB | NVIDIA | 消费级 | 32 | GDDR7 | 1792 | 419 | 575 | 54694 |  | \nRTX 5090 D V2 24GB | NVIDIA | 消费级 | 24 | GDDR7 | 1344 | 296.9 | 575 | 28750 |  | \nRTX 3090 24GB（二手） | NVIDIA | 消费级 | 24 | GDDR6X | 936 | 142.3 | 350 | 9000 |  | \nRX 9070 XT 16GB | AMD | 消费级 | 16 | GDDR6 | 640 | 195 | 304 | 6450 |  | \nArc Pro B70 32GB | Intel | 工作站 | 32 | GDDR6 | 608 | 183.5 | 230 | 11600 |  | \nRTX PRO 6000 96GB | NVIDIA | 工作站 | 96 | GDDR7 | 1792 | 500 | 600 | 140888 |  | \nRadeon AI PRO R9700 32GB | AMD | 工作站 | 32 | GDDR6 | 640 | 191 | 300 | 14650 |  | \nL40S 48GB | NVIDIA | 工作站 | 48 | GDDR6 | 864 | 362.1 | 350 | 42600 |  | \nDGX Spark 128GB | NVIDIA | 统一内存 | 128 | LPDDR5X | 273 | 125 | 240 | 41449 |  | \nH100 SXM 80GB | NVIDIA | 数据中心 | 80 | HBM3 | 3350 | 989 | 700 |  |  | \nH200 141GB | NVIDIA | 数据中心 | 141 | HBM3e | 4800 | 989 | 700 |  |  | \n\n数据口径：2026-12 llmfit-learn 市面对照；数据中心卡参考价未列，显存/带宽仍可比较。价格是学习用参考价，不是购买建议。\n\n任务：\n- T1 表里一共多少款 GPU / 显卡？（提示：数一下数据行，或用 COUNTA；预期：18；容差：0）\n- T2 NVIDIA 的显卡有多少款？（提示：用 COUNTIF 对「厂商」列计数；预期：13；容差：0）\n- T3 全部显卡的平均显存容量（GB，保留 2 位小数）（提示：用 AVERAGE 对「显存GB」列求平均；预期：42.28；容差：0.01）\n- T4 显存 ≥ 24GB 的显卡有多少款？（提示：用 COUNTIF 条件 \">=24\"；预期：11；容差：0）\n- T5 RTX 5090 32GB 的每 GB 显存价格（元/GB，保留 1 位小数）（提示：看 J 列的公式或自己算：54694 ÷ 32；预期：1709.2；容差：0.1）\n- T6 显存带宽最高的是哪款型号？（填「型号」列原文）（提示：看「带宽 GB/s」列最大值；预期：H200 141GB；容差：0）"
+    },
+    {
+      "id": "X3",
+      "title": "图表实验室",
+      "kind": "chart",
+      "body": "### 选图指南\n- 折线图｜适合：展示一个变量随另一个变量连续变化的趋势｜不适合：类别之间没有顺序关系时｜例子：参数量 vs Q4 权重显存\n- 柱形图｜适合：比较不同设备/类别的数值大小（类别 ≤ 12）｜不适合：展示时间趋势；类别太多｜例子：核显 / 5090 / H100 / H200 / MI355X 带宽对比\n- 饼图｜适合：展示类别少（≤ 5）的占比｜不适合：类别多、差异小、需要精确比较｜例子：18 款显卡的显存档位分布\n- 散点图｜适合：看两个连续变量之间有没有关系｜不适合：只有一个变量或类别数据｜例子：显存容量 vs 显存带宽\n- 雷达图｜适合：比较 2–3 个对象在多个维度上的取舍（维度 ≤ 6）｜不适合：维度太多或数值没有统一尺度｜例子：核显 vs RTX 5090 的能力/性价比示意评分\n\n### 参数越大，Q4 权重显存越高（line）\n参数量（B） | Q4 权重显存（GB）\n--- | ---\n1 | 0.5\n3 | 1.5\n7 | 3.5\n14 | 7\n32 | 16\n70 | 35\n读图提示：权重显存 ≈ 参数量 × 0.5（Q4）；实际还要给 KV cache 和运行时留空间。\n\n### 从核显到数据中心：显存带宽（GB/s）（column）\n设备 | 带宽（GB/s）\n--- | ---\n核显办公本 | 38\nRTX 5090 | 1792\nH100 SXM | 3350\nH200 | 4800\nMI355X | 8000\n读图提示：柱形图比较的是带宽，不是算力；数据中心卡用 HBM 把带宽拉到 TB/s 级。\n\n### 数据集里 18 款显卡的显存档位（pie）\n显存档位 | 数量（款）\n--- | ---\n≤8 GB | 1\n12–16 GB | 6\n24 GB | 3\n≥32 GB | 8\n读图提示：饼图适合类别少的占比；这里 4 类刚好，能看出 ≥32GB 已经占到 8 款。\n\n### 显存越大，带宽通常越高？（scatter）\n显存（GB） | 带宽（GB/s）\n--- | ---\n8 | 448\n16 | 448\n16 | 320\n24 | 456\n12 | 672\n16 | 896\n16 | 960\n32 | 1792\n24 | 1344\n24 | 936\n16 | 640\n32 | 608\n96 | 1792\n32 | 640\n48 | 864\n128 | 273\n80 | 3350\n141 | 4800\n读图提示：整体正相关，但数据中心卡（H100/H200）和统一内存主机是明显的 outlier；容量和带宽要分开看。\n\n### 核显 vs RTX 5090：能力和性价比的取舍（radar）\n维度 | 核显办公本 | RTX 5090\n--- | --- | ---\n显存容量 | 0.5 | 3.2\n显存带宽 | 0.2 | 1.9\nFP16算力 | 0.1 | 1.6\n本地性价比 | 5.0 | 2.0\n读图提示：0–5 示意评分，只用于理解维度取舍，不是精确跑分。"
+    },
+    {
+      "id": "X4",
+      "title": "概念图解",
+      "kind": "concept",
+      "body": "## 学习闭环：先测再学（flow）\n1. 前测 — 15 题定位盲区\n2. 盲区地图 — 已会 / 模糊 / 盲区 / 待测\n3. 学习路线 — 6 个模块按序补短板\n4. 实战练习 — 18 款显卡规格 6 个任务\n5. 图表 + 图解 — 5 种图 + 概念图解\n6. 后测与复盘 — 对比前测，仪表盘看变化\n\n## 芯片家族：CPU / GPU / NPU / ASIC / FPGA（compare）\n芯片 | 强项 | 弱项 | 典型场景\n--- | --- | --- | ---\nCPU | 通用控制、调度、低延迟 | 并行矩阵规模不如 GPU | 系统 / prompt 预处理\nGPU | 大规模并行矩阵运算 | 功耗高、依赖软件生态 | 训练 / 推理主力\nNPU | 低功耗端侧 AI | 通用性有限、生态较窄 | 语音 / 图像 / 小模型\nASIC / TPU | 定制流水线、能效高 | 不灵活、开发/部署贵 | 云端大模型推理\nFPGA | 可编程、低延迟 | 开发门槛高、单卡算力有限 | 网络 / 金融 / 原型验证\n\n## 选卡四象限：先容量，再带宽，再看算力（quadrants）\n- 装得下吗：显存容量：权重 + KV cache + 运行时开销 ≤ 显存池\n- 吐得快吗：显存带宽：decode 每 token 要过一遍权重；带宽决定生成速度\n- 算得动吗：算力：prefill 预处理与并行矩阵；注意 FP16/FP8/FP4 口径\n- 养得起吗：功耗 / 价格 / 生态 / 互联：整机电源、散热、软件栈与多卡通信\n\n## 模型加载与生成路径（flow）\n1. SSD — 模型文件：容量大、速度慢；加载一次\n2. 系统内存 — 权重 / KV cache 的工作台；可用内存会动态变化\n3. 显存 / 共享显存 — GPU 直接计算的地方；unified 时与内存共享池\n4. Prefill — 并行读 prompt：更吃算力\n5. Decode — 逐 token 生成：更吃显存带宽\n6. 输出 — token 变成屏幕上的字\n\n## 硬件常见误区速查（errors）\n- 只看算力｜原因：忽略显存容量、带宽、内存、功耗和软件生态｜修复：按四问：装得下 → 吐得快 → 算得动 → 养得起\n- 只看显存｜原因：显存够但带宽/算力/内存不足，速度仍慢｜修复：同时看带宽、算力、系统内存与可用空间\n- 核显显存当独显｜原因：unified 7.75GB 与系统内存共享，不是额外 7.75GB｜修复：先腾系统内存；按共享池估算\n- CPU 模式当全能｜原因：CPU 适合小模型/offload，decode 仍受内存带宽限制｜修复：大模型优先看显存/统一内存；CPU 作为兜底\n- 忽视可用内存｜原因：总内存 16GB，但可用只有 2.38GB｜修复：跑之前关程序，用 llmfit system 重新看 available_ram_gb\n- 电源只看总功率｜原因：忽略 +12V 输出、接口数量与瞬态｜修复：按显卡 TDP + 整机余量 20–30% 选，核对接口与 +12V"
+    },
+    {
+      "id": "X5",
+      "title": "附件目录",
+      "kind": "attachments",
+      "body": "- A1｜电脑硬件全景｜电脑硬件思维导图（本地源文件）｜本地整理资料｜文件：附件/A1_电脑硬件思维导图.html｜URL：｜用途：从整体结构快速回忆 CPU / GPU / 内存 / 显存 / 散热｜日期：2026-12-23｜状态：离线可用\n- A2｜电脑硬件全景｜动画拆机课（本地源文件）｜本地整理资料｜文件：附件/A2_动画拆机课.html｜URL：｜用途：看笔记本 / 显卡 / 台式机的爆炸拆解与零件图鉴｜日期：2026-12-23｜状态：离线可用\n- A3｜算力卡市场与选型｜2026 AI 算力卡全景（本地源文件）｜本地整理资料｜文件：附件/A3_算力卡全景.html｜URL：｜用途：对照六个梯队、34 款代表产品与 2026-12 行情｜日期：2026-12-23｜状态：离线可用\n- A4｜显存与模型加载｜第 1 章：认识电脑与 llmfit 输出（本地笔记）｜本地笔记｜文件：附件/A4_第1章-认识电脑与llmfit输出.md｜URL：｜用途：复习你自己的 llmfit system 实测与三个关键概念｜日期：2026-12-23｜状态：离线可用\n- A5｜算力卡市场与选型｜vramglass · 中文 GPU 行情与规格｜网页 Markdown 快照｜文件：附件/A5_vramglass显卡行情.md｜URL：https://vramglass.com/zh/gpu｜用途：查显存 / 带宽 / 参考价的行情来源｜日期：2026-12-23｜状态：离线可用\n- A6｜算力卡市场与选型｜NVIDIA H200（数据中心 GPU）｜网页 Markdown 快照｜文件：附件/A6_NVIDIA_H200.md｜URL：https://www.nvidia.com/en-us/data-center/h200/｜用途：对照数据中心卡的显存 / 带宽｜日期：2026-12-23｜状态：离线可用\n- A7｜显存与模型加载｜Hugging Face · Quantization 概览｜网页 Markdown 快照｜文件：附件/A7_HuggingFace量化概览.md｜URL：https://huggingface.co/docs/transformers/main/en/quantization/overview｜用途：系统理解量化档位与方案｜日期：2026-12-23｜状态：离线可用\n- A8｜显存与模型加载｜Hugging Face · KV cache 文档｜网页 Markdown 快照｜文件：附件/A8_HuggingFace_KVcache.md｜URL：https://huggingface.co/docs/transformers/main/en/kv_cache｜用途：理解 KV cache 为什么吃显存｜日期：2026-12-23｜状态：离线可用\n- A9｜性能与瓶颈｜llmfit · How it works｜Markdown｜文件：附件/A9_llmfit_HowItWorks.md｜URL：https://github.com/AlexsJones/llmfit/blob/main/docs/how-it-works.md｜用途：看 llmfit 的显存估算、判定带与推荐逻辑｜日期：2026-12-23｜状态：离线可用\n- A10｜性能与瓶颈｜llmfit · Benchmarking 指南｜Markdown｜文件：附件/A10_llmfit_Benchmarking.md｜URL：https://github.com/AlexsJones/llmfit/blob/main/docs/benchmarking.md｜用途：跑 benchmark，对比估算与实测｜日期：2026-12-23｜状态：离线可用\n- A11｜显卡与 GPU 基础｜Wikipedia · High Bandwidth Memory｜网页 Markdown 快照｜文件：附件/A11_Wikipedia_HBM.md｜URL：https://en.wikipedia.org/wiki/High_Bandwidth_Memory｜用途：理解 HBM 与 GDDR 的差别｜日期：2026-12-23｜状态：离线可用\n- A12｜整机搭配与下一步｜80 PLUS 官方认证｜网页 Markdown 快照｜文件：附件/A12_80PLUS官方认证.md｜URL：https://www.clearesult.com/80plus/｜用途：配电源时核对 80 PLUS 效率认证｜日期：2026-12-23｜状态：离线可用"
+    },
+    {
+      "id": "X6",
+      "title": "本地链接",
+      "kind": "links",
+      "body": "- 打开思维导图 HTML → 显卡与电脑硬件-学习地图.html（先看知识地图：6 个模块 + 学习闭环 + 速查要点（与工作簿同目录））\n- 打开使用说明 → 使用说明.md（文件清单、使用方法、重新生成命令）"
+    }
+  ]
+}

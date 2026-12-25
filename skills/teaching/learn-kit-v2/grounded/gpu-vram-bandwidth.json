@@ -1,0 +1,482 @@
+{
+  "schema_version": "0.1",
+  "id": "gpu-vram-bandwidth",
+  "title": "显卡显存与带宽：装得下吗，吐得快吗",
+  "language": "zh-CN",
+  "primary_pattern": "concept",
+  "summary": "用四个能力节点理解本地大模型推理的硬件约束：显存容量决定能否装下，显存带宽影响生成速度，量化用精度换空间，Prefill/Decode 对应不同瓶颈。",
+  "outcome": "学习者能估算一个模型的权重与缓存占用，判断给定显存能否运行，并解释生成阶段的带宽瓶颈。",
+  "version": "0.1",
+  "updated": "2026-12-25",
+  "tags": [
+    "AI 硬件",
+    "显存",
+    "模型推理"
+  ],
+  "goals": [
+    "区分显存容量与显存带宽分别限制什么",
+    "估算模型权重与 KV cache 的显存占用",
+    "解释 Prefill 与 Decode 的不同瓶颈，并判断给定硬件是否合适"
+  ],
+  "review_policy": {
+    "intervals_days": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "mastery_threshold": 0.8
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "title": "显存容量：模型装得下吗",
+      "type": "concept",
+      "objective": "能用权重、KV cache 与运行时开销估算模型所需显存，并区分数值来源。",
+      "prerequisites": [],
+      "misconceptions": [
+        "8GB 显存一定不能跑 7B 模型（忽略量化与上下文）",
+        "显存容量等于系统内存容量"
+      ],
+      "evidence": [
+        "能根据参数量与量化档位估算权重占用",
+        "能把权重、KV cache 与运行时开销分开说明"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "显存带宽：生成有多快",
+      "type": "principle",
+      "objective": "能解释 Decode 阶段为什么受显存带宽限制，并用带宽粗略估算生成速度上界。",
+      "prerequisites": [
+        "N1"
+      ],
+      "misconceptions": [
+        "算力越高，token 生成速度一定越快",
+        "显存带宽只影响模型加载速度"
+      ],
+      "evidence": [
+        "能说明 Decode 每步都要读取模型权重",
+        "能用带宽与模型占用估计 tok/s 的量级"
+      ],
+      "source_ids": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "量化：用精度换容量",
+      "type": "concept",
+      "objective": "能说出 Q4 / Q8 / FP16 的每参数大致字节数，并判断量化对权重占用的影响。",
+      "prerequisites": [
+        "N1"
+      ],
+      "misconceptions": [
+        "Q4 对所有模型都无损",
+        "量化只影响速度，不影响显存占用"
+      ],
+      "evidence": [
+        "能完成不同量化档位的权重大小换算",
+        "能说明量化误差与容量之间的取舍"
+      ],
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "Prefill 与 Decode：两种瓶颈",
+      "type": "principle",
+      "objective": "能分别判断 Prefill 与 Decode 受算力还是带宽限制，并结合上下文长度考虑 KV cache 增长。",
+      "prerequisites": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "misconceptions": [
+        "生成慢一定因为 GPU 算力不足",
+        "Prefill 和 Decode 都只吃显存带宽"
+      ],
+      "evidence": [
+        "能分别说明 Prefill 与 Decode 的资源倾向",
+        "能说明长上下文为何增加 KV cache 占用"
+      ],
+      "source_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q1",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "一个 7B 参数模型使用 Q4 量化（约 0.5 字节/参数），权重占用量级约为多少？",
+      "options": {
+        "A": "约 3.5 GB",
+        "B": "约 7 GB",
+        "C": "约 14 GB",
+        "D": "约 28 GB"
+      },
+      "answer": "A",
+      "explain": "7B × 0.5 字节 ≈ 3.5 GB；另有 KV cache 与运行时开销。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "node": "N1",
+      "kind": "numeric",
+      "phase": "practice",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "一个 13B 参数模型使用 FP16（2 字节/参数），仅权重约占多少 GB？",
+      "answer": 26,
+      "tolerance": 0.5,
+      "explain": "13B × 2 字节 = 26 GB；不含 KV cache 与运行时开销。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "大模型在 Decode（逐 token 生成）阶段通常更受哪项限制？",
+      "options": {
+        "A": "显存带宽",
+        "B": "显存容量",
+        "C": "硬盘容量",
+        "D": "显示器分辨率"
+      },
+      "answer": "A",
+      "explain": "每生成一个 token 通常都要读取一遍权重，因此 Decode 更受显存带宽限制。",
+      "source_ids": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "id": "Q4",
+      "node": "N2",
+      "kind": "short_answer",
+      "phase": "practice",
+      "difficulty": 3,
+      "points": 1,
+      "prompt": "用一句话解释：为什么 Decode 阶段受显存带宽限制？",
+      "answer": "Decode 每生成一个 token 都要读取模型权重，带宽决定权重读取速度。",
+      "keywords": [
+        "权重",
+        "带宽",
+        "token"
+      ],
+      "explain": "关注「逐 token 读取权重」与「带宽决定读取速度」两个关键点。",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "Q5",
+      "node": "N3",
+      "kind": "numeric",
+      "phase": "practice",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "7B 模型从 FP16（2 字节/参数）改为 Q8（1 字节/参数），权重从约 14 GB 降到约多少 GB？",
+      "answer": 7,
+      "tolerance": 0.25,
+      "explain": "7B × 1 字节 ≈ 7 GB，约为 FP16 的一半。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q6",
+      "node": "N4",
+      "kind": "rubric_task",
+      "phase": "transfer",
+      "difficulty": 4,
+      "points": 5,
+      "prompt": "给定 24GB 显存、约 1TB/s 显存带宽的显卡，运行 14B 参数、Q4 量化、8K 上下文的模型。请判断能否装下并说明生成速度瓶颈，写出估算与理由。",
+      "rubric": [
+        {
+          "criterion": "显存估算",
+          "weight": 0.4,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "没有估算，或公式明显错误",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "只估算了权重，遗漏 KV cache 或运行时开销",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "同时考虑权重、KV cache 与运行时开销，结论合理",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "瓶颈判断",
+          "weight": 0.4,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "把所有阶段都归因于算力或都归因于带宽",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "能指出 Decode 更受带宽限制，但未结合数据",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "能区分 Prefill 与 Decode，并用权重读取解释带宽瓶颈",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "表达清晰",
+          "weight": 0.2,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "结论混乱，缺少关键数字",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有结论但步骤跳跃",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "假设、计算与结论分步骤清楚表达",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "explain": "参考：14B×0.5 字节≈7GB 权重；8K KV cache 视结构约 1–3GB，加运行时开销通常仍低于 24GB，通常能装下；Decode 生成阶段主要受显存带宽限制，约 1TB/s 带宽下的 tok/s 上界受权重读取量约束。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "Q8 量化（1 字节/参数）相比 FP16（2 字节/参数），权重占用大约如何变化？",
+      "options": {
+        "A": "减半",
+        "B": "相同",
+        "C": "翻倍",
+        "D": "增至四倍"
+      },
+      "answer": "A",
+      "explain": "FP16 每参数 2 字节，Q8 每参数 1 字节，因此权重占用约减半。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q8",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "Prefill 和 Decode 两个阶段，哪一个通常更吃算力？",
+      "options": {
+        "A": "Prefill",
+        "B": "Decode",
+        "C": "两者都只吃硬盘",
+        "D": "两者都只吃网络"
+      },
+      "answer": "A",
+      "explain": "Prefill 并行处理 prompt，更偏算力受限；Decode 逐 token 生成，更偏显存带宽受限。",
+      "source_ids": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "id": "Q9",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "要判断一个模型在给定显卡上能不能装下，第一份估算清单应包含什么？",
+      "options": {
+        "A": "权重 + KV cache + 运行时开销",
+        "B": "显示器分辨率",
+        "C": "键盘布局",
+        "D": "网速"
+      },
+      "answer": "A",
+      "explain": "显存占用除了权重，还要算 KV cache 与运行时开销；只看参数量会低估。",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "Q10",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "显存带宽最直接影响下面哪个阶段的速度？",
+      "options": {
+        "A": "Decode 生成阶段",
+        "B": "Prefill 阶段",
+        "C": "模型下载",
+        "D": "训练数据清洗"
+      },
+      "answer": "A",
+      "explain": "Decode 每生成一个 token 通常都要读取权重，因此更受显存带宽限制。",
+      "source_ids": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "id": "Q11",
+      "node": "N3",
+      "kind": "numeric",
+      "phase": "posttest",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "7B 模型用 FP16 时权重约 14GB；改为 Q4（0.5 字节/参数）后权重约多少 GB？",
+      "answer": 3.5,
+      "tolerance": 0.25,
+      "explain": "7B × 0.5 字节 ≈ 3.5GB；还需另算 KV cache 与运行时开销。",
+      "source_ids": [
+        "S2"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "A1",
+      "nodes": [
+        "N1",
+        "N3"
+      ],
+      "pattern": "worked_example",
+      "title": "算一遍：7B 模型的权重与量化",
+      "instructions": "分别计算 7B 模型在 FP16、Q8、Q4 下的权重大小，并列出 KV cache 与运行时开销还需另算的原因。",
+      "duration_min": 8,
+      "feedback": "核对字节/参数换算、单位 GB 与是否遗漏额外开销。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "A2",
+      "nodes": [
+        "N2",
+        "N4"
+      ],
+      "pattern": "explain_back",
+      "title": "向同伴解释 Prefill 与 Decode",
+      "instructions": "画一条从 prompt 到输出 token 的流程，并分别标注 Prefill、Decode 的瓶颈；用 3 句话向同伴讲清楚。",
+      "duration_min": 10,
+      "feedback": "检查是否把 Decode 与「逐 token 读取权重」联系起来。",
+      "source_ids": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "id": "A3",
+      "nodes": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "pattern": "performance_task",
+      "title": "配置一台本地大模型主机",
+      "instructions": "给定预算、模型规模与目标上下文长度，选择一张显卡，写出显存占用估算、瓶颈判断与两条降低显存需求的策略。",
+      "duration_min": 15,
+      "feedback": "用权重/缓存/运行时清单与 Decode 带宽解释检查方案。",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Wikipedia · Graphics processing unit",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+      "accessed": "2026-12-25",
+      "notes": "GPU 并行架构与显存/带宽的一般背景。"
+    },
+    {
+      "id": "S2",
+      "title": "Hugging Face · Quantization overview",
+      "kind": "doc",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+      "accessed": "2026-12-25",
+      "notes": "量化档位与每参数字节数。"
+    },
+    {
+      "id": "S3",
+      "title": "Hugging Face · KV cache",
+      "kind": "doc",
+      "url": "https://huggingface.co/docs/transformers/main/en/kv_cache",
+      "accessed": "2026-12-25",
+      "notes": "KV cache 随上下文长度增长。"
+    },
+    {
+      "id": "S4",
+      "title": "Wikipedia · High Bandwidth Memory (HBM)",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+      "accessed": "2026-12-25",
+      "notes": "高带宽显存与带宽数量级。"
+    },
+    {
+      "id": "S5",
+      "title": "llama.cpp",
+      "kind": "other",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "accessed": "2026-12-25",
+      "notes": "本地推理与模型加载、量化的工程实践参考。"
+    }
+  ]
+}

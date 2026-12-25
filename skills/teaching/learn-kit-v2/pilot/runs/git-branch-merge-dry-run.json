@@ -1,0 +1,128 @@
+{
+  "responses": {
+    "Q1": {
+      "response": "A",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "node": "N1"
+    },
+    "Q3": {
+      "response": "B",
+      "score": 0.0,
+      "correct": false,
+      "when": "2026-12-25",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "node": "N2"
+    },
+    "Q7": {
+      "response": "A",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "node": "N3"
+    },
+    "Q8": {
+      "response": "A",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "node": "N4"
+    },
+    "Q2": {
+      "response": "git log --oneline",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "short_answer",
+      "phase": "practice",
+      "node": "N1"
+    },
+    "Q4": {
+      "response": "git switch feature/quiz && git status",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "short_answer",
+      "phase": "practice",
+      "node": "N2"
+    },
+    "Q5": {
+      "response": null,
+      "score": 0.5,
+      "correct": null,
+      "when": "2026-12-25",
+      "kind": "rubric_task",
+      "phase": "practice",
+      "node": "N3"
+    },
+    "Q6": {
+      "response": "git revert <commit>",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "short_answer",
+      "phase": "transfer",
+      "node": "N4"
+    },
+    "Q9": {
+      "response": "A",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "node": "N1"
+    },
+    "Q10": {
+      "response": "git switch -c bugfix",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "short_answer",
+      "phase": "posttest",
+      "node": "N2"
+    },
+    "Q11": {
+      "response": "A",
+      "score": 1.0,
+      "correct": true,
+      "when": "2026-12-25",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "node": "N3"
+    }
+  },
+  "reviews": {
+    "N1": {
+      "stage": 0,
+      "learned_on": "2026-12-25",
+      "last_on": "2026-12-25",
+      "history": []
+    },
+    "N3": {
+      "stage": 0,
+      "learned_on": "2026-12-25",
+      "last_on": "2026-12-25",
+      "history": []
+    },
+    "N4": {
+      "stage": 0,
+      "learned_on": "2026-12-25",
+      "last_on": "2026-12-25",
+      "history": []
+    }
+  },
+  "activities": {
+    "A1": true,
+    "A2": true,
+    "A3": true
+  }
+}

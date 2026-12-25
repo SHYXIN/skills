@@ -1,0 +1,636 @@
+{
+  "schema_version": "0.1",
+  "id": "english-topic-sentence",
+  "title": "英语写作：写出清晰的主题句与支撑段落",
+  "language": "zh-CN",
+  "target_language": "en",
+  "primary_pattern": "language",
+  "summary": "用四个能力节点练习英语段落写作：理解主题句的作用，写出清晰可支持的主题句，用相关细节支撑，并通过 rubric 自评修改。",
+  "outcome": "学习者能为一个主题写出清晰的主题句，并围绕它写出 5–7 句连贯、有支撑的英文段落，还能依据标准自评与修改。",
+  "version": "0.1",
+  "updated": "2026-12-25",
+  "tags": [
+    "英语写作",
+    "主题句",
+    "段落",
+    "rubric"
+  ],
+  "goals": [
+    "识别段落主题句，并说明 topic 与 controlling idea 的区别",
+    "为给定主题写出具体、可支持的主题句",
+    "用相关细节和连接手段支撑主题句",
+    "使用 rubric 自评并改写段落"
+  ],
+  "review_policy": {
+    "intervals_days": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "mastery_threshold": 0.8
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "title": "主题句的作用与位置",
+      "type": "concept",
+      "objective": "能指出段落中的主题句并说明理由，区分 topic 与 controlling idea。",
+      "prerequisites": [],
+      "misconceptions": [
+        "主题句必须永远放在段首",
+        "主题句越宽泛越好"
+      ],
+      "evidence": [
+        "能从段落中找出主题句并说明其作用",
+        "能用一句话区分 topic 与 controlling idea"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "写出清晰的主题句",
+      "type": "skill",
+      "objective": "能围绕一个主题写出包含话题和明确控制观点的主题句，避免过宽、过窄或包含多个中心意思。",
+      "prerequisites": [
+        "N1"
+      ],
+      "misconceptions": [
+        "主题句可以同时包含两个以上互不相关的中心意思",
+        "只写话题、不表达观点也算是主题句"
+      ],
+      "evidence": [
+        "能写出 topic + controlling idea 的英文主题句",
+        "能判断并改写 too broad / too narrow 的句子"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "支撑细节与段落连贯",
+      "type": "skill",
+      "objective": "能为主题句选择 2–3 个相关支撑细节，并用连接与回指保持段落连贯。",
+      "prerequisites": [
+        "N1",
+        "N2"
+      ],
+      "misconceptions": [
+        "例子越多越好",
+        "支撑细节不需要与主题句直接对应"
+      ],
+      "evidence": [
+        "能为主题句列出相关性排序的支撑点",
+        "能写出包含主题句、支持细节与回扣的 5–7 句段落"
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "修改与自评",
+      "type": "judgment",
+      "objective": "能用 rubric 评价自己的段落，区分内容/结构问题与语言错误，并给出具体修改。",
+      "prerequisites": [
+        "N2",
+        "N3"
+      ],
+      "misconceptions": [
+        "写完初稿就是最终稿",
+        "修改只是改正语法和拼写错误"
+      ],
+      "evidence": [
+        "能依据 rubric 给出一项优点与一项修改点",
+        "能给出改写后的主题句或段落开头"
+      ],
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q1",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "下面哪一句最适合作为段落的主题句？",
+      "options": {
+        "A": "Online learning is popular.",
+        "B": "Online learning has changed how working adults attend graduate school.",
+        "C": "I took an online class last year.",
+        "D": "Education is important."
+      },
+      "answer": "B",
+      "explain": "B 同时给出 topic（online learning）和可支持的控制观点（对在职成人读研方式的影响）；A/D 过宽，C 过窄。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "node": "N1",
+      "kind": "short_answer",
+      "phase": "practice",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "用一句话解释 topic（话题）与 controlling idea（控制观点）的区别。",
+      "answer": "Topic 是段落讨论的话题，controlling idea 是作者对话题的具体观点或限定。",
+      "keywords": [
+        "话题",
+        "观点"
+      ],
+      "explain": "主题句通常由 topic + controlling idea 构成；控制观点决定后文可以如何支撑。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "哪句主题句最具体、最容易用段落支撑？",
+      "options": {
+        "A": "Social media has effects.",
+        "B": "Using social media before bed can reduce sleep quality.",
+        "C": "Social media is bad.",
+        "D": "Many people use social media."
+      },
+      "answer": "B",
+      "explain": "B 给出了可限定的因果控制观点；A/D 过宽，C 过于笼统且难以客观支撑。",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "Q4",
+      "node": "N2",
+      "kind": "rubric_task",
+      "phase": "practice",
+      "difficulty": 3,
+      "points": 3,
+      "prompt": "为「远程办公（remote work）」写一句 8–20 词的英文主题句，必须同时包含 topic 和清晰的 controlling idea。",
+      "rubric": [
+        {
+          "criterion": "控制观点清晰",
+          "weight": 0.4,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "只陈述话题，没有明确观点",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有观点但含糊或包含两个中心意思",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "有一个明确、可论证的控制观点",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "范围具体",
+          "weight": 0.3,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "过宽或过窄，无法支撑一个段落",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "范围基本合适但缺少限定",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "范围具体，适合展开 2–3 个支撑细节",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "英文表达准确",
+          "weight": 0.3,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "语法或词义错误影响理解",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "小错误但不影响理解",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "语法、用词与标点基本准确",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "explain": "示例：Remote work can improve employees' concentration by reducing daily commuting and office interruptions. 该句 topic 是 remote work，controlling idea 是通过减少通勤与打断提高专注。",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "Q5",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "主题句是 “City bikes reduce traffic congestion.” 下面哪项是最相关的支撑细节？",
+      "options": {
+        "A": "Bike lanes can move more commuters per lane than car lanes in dense areas.",
+        "B": "Cities have many museums.",
+        "C": "Bikes come in different colors.",
+        "D": "Traffic lights can be red."
+      },
+      "answer": "A",
+      "explain": "A 直接关联「减少交通拥堵」；B/C/D 与主题句的控制观点无关。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q6",
+      "node": "N3",
+      "kind": "rubric_task",
+      "phase": "transfer",
+      "difficulty": 4,
+      "points": 5,
+      "prompt": "自选主题，写一个 5–7 句的英文支撑段落：1 句主题句 + 2–3 个相关细节 + 1 句回扣主题的结尾，并用连接词保持连贯。",
+      "rubric": [
+        {
+          "criterion": "主题句",
+          "weight": 0.2,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "没有明确主题句",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有主题句但过宽/含多个中心",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "主题句清晰且控制观点明确",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "支撑与统一性",
+          "weight": 0.35,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "细节与主题句无关或数量不足",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有 1–2 个相关细节但展开不足",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "有 2–3 个相关细节，全部服务于主题句",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "连贯与回扣",
+          "weight": 0.25,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "句子零散，没有收束",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有连接但结尾未回扣",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "连接自然，结尾回扣主题",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "语言准确",
+          "weight": 0.2,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "错误频繁且影响理解",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有错误但不妨碍理解",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "语法与用词基本准确",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "explain": "评分时先看主题句能否被后文支持，再看细节是否相关、结尾是否回扣；语言错误放在最后，不要用复杂词汇替代清晰表达。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q7",
+      "node": "N4",
+      "kind": "rubric_task",
+      "phase": "posttest",
+      "difficulty": 3,
+      "points": 3,
+      "prompt": "用自己的 Q6 段落做一次自评：写出一个优点、一个具体需修改点，并给出修改后的主题句或开头句。",
+      "rubric": [
+        {
+          "criterion": "优点具体",
+          "weight": 0.25,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "只说“很好/不错”",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "指出优点但没有引用具体内容",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "结合段落具体语句说明优点",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "修改点可操作",
+          "weight": 0.4,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "没有修改点或只要求重写",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "提出笼统问题（如“不够具体”）",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "指出具体问题并解释如何修改",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "改写结果",
+          "weight": 0.35,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "没有改写，或改写没有回应问题",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有改写但只改动表面用词",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "改写直接回应修改点且更清晰",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "explain": "好的自评能指出「哪里、为什么、怎么改」；如果只剩语法错误，说明内容/结构层面可能已经达标。",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "Q8",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "用 rubric 修改段落时，更合理的优先顺序是？",
+      "options": {
+        "A": "先看主题句与支撑是否统一，再处理语言细节",
+        "B": "先把所有词换成高级词",
+        "C": "先数句子是否达到 20 句",
+        "D": "只改标点，不看结构"
+      },
+      "answer": "A",
+      "explain": "修改先处理内容与结构（主题句、支撑、连贯），最后处理语言细节。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q9",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "difficulty": 1,
+      "points": 1,
+      "prompt": "一个清晰的主题句通常包含哪两个部分？",
+      "options": {
+        "A": "topic 与 controlling idea",
+        "B": "标题与作者",
+        "C": "三个例子",
+        "D": "只写关键词"
+      },
+      "answer": "A",
+      "explain": "主题句由 topic（话题）与 controlling idea（控制观点）构成。",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "Q10",
+      "node": "N2",
+      "kind": "rubric_task",
+      "phase": "posttest",
+      "difficulty": 3,
+      "points": 3,
+      "prompt": "为「城市公共交通（public transportation）」写一句 8–20 词英文主题句，包含清晰的 controlling idea。",
+      "rubric": [
+        {
+          "criterion": "控制观点清晰",
+          "weight": 0.5,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "只写话题，没有明确观点",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "有观点但含糊或包含多个中心",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "有一个明确、可论证的控制观点",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "语言与范围",
+          "weight": 0.5,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "语法错误影响理解，或过宽过窄",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "小错误但不影响理解，范围基本合适",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "语法准确，范围具体、适合展开一个段落",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "explain": "示例：Public transportation can reduce urban traffic congestion by moving more commuters in fewer vehicles. 该句 topic 是 public transportation，controlling idea 是减少城市拥堵。",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "A1",
+      "nodes": [
+        "N1",
+        "N2"
+      ],
+      "pattern": "worked_example",
+      "title": "拆解三个主题句",
+      "instructions": "读三段短文，分别圈出 topic 与 controlling idea；比较一个过宽、一个过窄、一个合适的主题句，并说明差别。",
+      "duration_min": 8,
+      "feedback": "用「是否可支持」和「是否只有一个中心」检查主题句判断。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "A2",
+      "nodes": [
+        "N2"
+      ],
+      "pattern": "guided_practice",
+      "title": "从宽到窄：改写主题句",
+      "instructions": "把三个过宽的主题句分别改写为 8–20 词、可支撑一段话的英文主题句，并与同伴交换检查。",
+      "duration_min": 10,
+      "feedback": "用 Q4 的 rubric 检查控制观点、范围与语言表达。",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "A3",
+      "nodes": [
+        "N3",
+        "N4"
+      ],
+      "pattern": "performance_task",
+      "title": "5–7 句段落 + 同伴反馈",
+      "instructions": "完成 Q6 段落，按 rubric 给同伴一条优点与一条修改建议，再据反馈改写主题句或开头句。",
+      "duration_min": 20,
+      "feedback": "检查支撑细节是否全部服务于主题句，并确认修改后更清晰。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Purdue OWL · Paragraphs and Paragraphing",
+      "kind": "web",
+      "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+      "accessed": "2026-12-25",
+      "notes": "段落结构、主题句与支撑细节。"
+    },
+    {
+      "id": "S2",
+      "title": "UNC Writing Center · Paragraph Development",
+      "kind": "web",
+      "url": "https://writingcenter.unc.edu/tips-and-tools/paragraph-development/",
+      "accessed": "2026-12-25",
+      "notes": "主题句、统一性、连贯性与段落发展。"
+    },
+    {
+      "id": "S3",
+      "title": "Wikipedia · Topic sentence",
+      "kind": "web",
+      "url": "https://en.wikipedia.org/wiki/Topic_sentence",
+      "accessed": "2026-12-25",
+      "notes": "主题句定义与 topic / controlling idea 的区分。"
+    }
+  ]
+}

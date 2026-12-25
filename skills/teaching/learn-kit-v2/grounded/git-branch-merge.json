@@ -1,0 +1,470 @@
+{
+  "schema_version": "0.1",
+  "id": "git-branch-merge",
+  "title": "Git 分支合并：从提交到安全撤销",
+  "language": "zh-CN",
+  "primary_pattern": "procedure",
+  "summary": "用四个能力节点走通 Git 核心操作：理解三个区域，创建与切换分支，合并并解决冲突，以及在共享历史中安全撤销。",
+  "outcome": "学习者能在本地仓库完成分支创建、提交、合并冲突解决，并在不破坏共享历史的前提下撤销错误提交。",
+  "version": "0.1",
+  "updated": "2026-12-25",
+  "tags": [
+    "Git",
+    "版本控制",
+    "程序性技能"
+  ],
+  "goals": [
+    "能区分工作区、暂存区和提交，并完成一次规范提交",
+    "能创建、切换分支并完成一次合并",
+    "能识别并解决合并冲突",
+    "能根据是否已推送选择安全的撤销方式"
+  ],
+  "review_policy": {
+    "intervals_days": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "mastery_threshold": 0.8
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "title": "提交与三个区域",
+      "type": "procedure",
+      "objective": "能区分工作区、暂存区和本地仓库，并用 status / add / commit / log 完成和检查一次提交。",
+      "prerequisites": [],
+      "misconceptions": [
+        "git add 就已经生成提交",
+        "工作区改动会自动进入下一次提交"
+      ],
+      "evidence": [
+        "能根据 git status 判断改动所处区域",
+        "能写出暂存、提交、查看历史的命令序列"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6"
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "分支创建与切换",
+      "type": "procedure",
+      "objective": "能创建并切换分支，理解分支只是指向提交的可移动指针。",
+      "prerequisites": [
+        "N1"
+      ],
+      "misconceptions": [
+        "创建分支会自动复制整个仓库目录",
+        "切换分支会丢失已提交历史"
+      ],
+      "evidence": [
+        "能写出创建并切换分支的命令",
+        "能解释分支指针随提交前移"
+      ],
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "合并与冲突解决",
+      "type": "procedure",
+      "objective": "能把分支合入当前分支，识别冲突标记，解决冲突并完成合并提交。",
+      "prerequisites": [
+        "N1",
+        "N2"
+      ],
+      "misconceptions": [
+        "冲突只能整段删除其中一方",
+        "解决冲突后不需要 git add 或提交"
+      ],
+      "evidence": [
+        "能复述冲突解决流程并在合并后验证",
+        "能解释冲突标记与双方改动"
+      ],
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "安全撤销：restore / revert / reset",
+      "type": "procedure",
+      "objective": "能根据改动所处区域与提交是否已推送，选择 restore、revert 或 reset，并说明风险。",
+      "prerequisites": [
+        "N1",
+        "N2"
+      ],
+      "misconceptions": [
+        "reset --hard 可以随意用于共享分支",
+        "revert 会删除原有提交历史"
+      ],
+      "evidence": [
+        "能为三个撤销场景选择合适命令",
+        "能说明 reset --hard 会丢弃哪些改动"
+      ],
+      "source_ids": [
+        "S1",
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q1",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 1,
+      "points": 1,
+      "prompt": "哪个命令把工作区的改动放入暂存区？",
+      "options": {
+        "A": "git add",
+        "B": "git commit",
+        "C": "git push",
+        "D": "git clone"
+      },
+      "answer": "A",
+      "explain": "git add 把改动放入暂存区；git commit 才生成提交。",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "Q2",
+      "node": "N1",
+      "kind": "short_answer",
+      "phase": "practice",
+      "difficulty": 1,
+      "points": 1,
+      "prompt": "写出一条查看简洁提交历史的命令。",
+      "answer": "git log --oneline",
+      "keywords": [
+        "git log",
+        "oneline"
+      ],
+      "explain": "--oneline 把每笔提交压缩成一行。",
+      "source_ids": [
+        "S6"
+      ]
+    },
+    {
+      "id": "Q3",
+      "node": "N2",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 1,
+      "points": 1,
+      "prompt": "创建并立即切换到新分支 feature/quiz，应使用哪个命令？",
+      "options": {
+        "A": "git switch -c feature/quiz",
+        "B": "git merge feature/quiz",
+        "C": "git branch feature/quiz",
+        "D": "git remote add feature/quiz"
+      },
+      "answer": "A",
+      "explain": "git switch -c 创建分支并切换；git branch 只创建不切换。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "node": "N2",
+      "kind": "short_answer",
+      "phase": "practice",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "写出一条从当前分支切到已存在分支 feature/quiz，再查看状态的命令序列。",
+      "answer": "git switch feature/quiz && git status",
+      "keywords": [
+        "git switch",
+        "git status"
+      ],
+      "explain": "git switch 切分支，git status 确认当前分支与工作区状态；用 git checkout 切换也可接受。",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "Q5",
+      "node": "N3",
+      "kind": "rubric_task",
+      "phase": "practice",
+      "difficulty": 3,
+      "points": 4,
+      "prompt": "场景：feature/a 与 main 都修改了 README 同一行。请给出解决冲突并完成合并的步骤，并说明如何验证合并结果。",
+      "rubric": [
+        {
+          "criterion": "冲突处理步骤",
+          "weight": 0.5,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "步骤缺失或直接强制覆盖",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "能打开冲突文件但未说明编辑与暂存",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "能打开冲突文件、保留/合并所需内容、git add 并提交",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "criterion": "验证与风险意识",
+          "weight": 0.5,
+          "levels": [
+            {
+              "label": "0",
+              "descriptor": "没有验证步骤",
+              "score": 0
+            },
+            {
+              "label": "1",
+              "descriptor": "只检查状态或只跑一次命令",
+              "score": 1
+            },
+            {
+              "label": "2",
+              "descriptor": "检查 status/log/文件内容，并说明必要时如何回退",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "explain": "参考流程：git switch main → git merge feature/a → 打开冲突文件并保留需要的内容 → git add README.md → git commit → git log --oneline 与 git status 验证。",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "Q6",
+      "node": "N4",
+      "kind": "short_answer",
+      "phase": "transfer",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "要撤销一笔已经推送到共享分支的提交，同时不改写历史，应使用什么命令？",
+      "answer": "git revert <commit>",
+      "keywords": [
+        "git revert"
+      ],
+      "explain": "git revert 会生成一笔反向提交，不改写已共享历史；git reset --hard 不适合已推送提交。",
+      "source_ids": [
+        "S4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "合并冲突解决后，为什么还需要 git add 冲突文件？",
+      "options": {
+        "A": "标记冲突已解决并暂存，之后才能完成合并提交",
+        "B": "删除整个仓库",
+        "C": "自动推送到远程",
+        "D": "撤销所有历史提交"
+      },
+      "answer": "A",
+      "explain": "解决冲突后要 git add 标记已解决，再 git commit 完成合并提交。",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "Q8",
+      "node": "N4",
+      "kind": "single_choice",
+      "phase": "diagnostic",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "想撤销一笔已经推送到共享分支的提交，又不想改写历史，应优先使用？",
+      "options": {
+        "A": "git revert",
+        "B": "git reset --hard",
+        "C": "git clean -fd",
+        "D": "rm -rf .git"
+      },
+      "answer": "A",
+      "explain": "git revert 生成反向提交，不改写已共享历史；reset --hard 会重写历史且风险高。",
+      "source_ids": [
+        "S4"
+      ]
+    },
+    {
+      "id": "Q9",
+      "node": "N1",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "difficulty": 1,
+      "points": 1,
+      "prompt": "执行 git add 后，改动位于哪个区域？",
+      "options": {
+        "A": "暂存区",
+        "B": "远程仓库",
+        "C": "回收站",
+        "D": "标签"
+      },
+      "answer": "A",
+      "explain": "git add 把改动放入暂存区；git commit 才生成提交。",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "Q10",
+      "node": "N2",
+      "kind": "short_answer",
+      "phase": "posttest",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "写出创建并切换到新分支 bugfix 的命令。",
+      "answer": "git switch -c bugfix",
+      "keywords": [
+        "git switch",
+        "-c",
+        "bugfix"
+      ],
+      "explain": "git switch -c 创建并切换分支；旧写法 git checkout -b 也可接受。",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "Q11",
+      "node": "N3",
+      "kind": "single_choice",
+      "phase": "posttest",
+      "difficulty": 2,
+      "points": 1,
+      "prompt": "文件中出现 <<<<<<< ======= >>>>>>> 冲突标记时，正确做法是？",
+      "options": {
+        "A": "编辑文件保留需要的内容，然后 git add 并提交",
+        "B": "直接删除整个文件",
+        "C": "忽略冲突并 force push",
+        "D": "重新安装 Git"
+      },
+      "answer": "A",
+      "explain": "冲突标记提示双方改动；手动合并后 git add 标记解决并提交。",
+      "source_ids": [
+        "S3"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "A1",
+      "nodes": [
+        "N1",
+        "N2"
+      ],
+      "pattern": "guided_practice",
+      "title": "从一次提交到 feature 分支",
+      "instructions": "在练习仓库中完成：git status → 修改文件 → git add → git commit → git switch -c feature/demo → 再提交一次 → git log --oneline --graph。",
+      "duration_min": 12,
+      "feedback": "对照每步后的 git status 与 log，检查提交是否在正确分支上。",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6"
+      ]
+    },
+    {
+      "id": "A2",
+      "nodes": [
+        "N3"
+      ],
+      "pattern": "performance_task",
+      "title": "制造并解决一次合并冲突",
+      "instructions": "让 main 与 feature 分支修改同一行，执行合并，手动解决冲突并完成合并提交；在 README 记录每一步命令与结果。",
+      "duration_min": 15,
+      "feedback": "用冲突标记、暂存记录和最终文件内容检查是否真正解决冲突。",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "A3",
+      "nodes": [
+        "N4"
+      ],
+      "pattern": "error_analysis",
+      "title": "给三条撤销命令选场景",
+      "instructions": "分别给 git restore work.txt、git restore --staged work.txt、git revert HEAD 与 git reset --hard 写适用场景和风险；挑错一条常见误用并改写。",
+      "duration_min": 8,
+      "feedback": "重点核对「是否改写历史」「影响工作区/暂存区/远程」两类风险。",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Pro Git（中文版）",
+      "kind": "book",
+      "url": "https://git-scm.com/book/zh/v2",
+      "accessed": "2026-12-25",
+      "notes": "Git 基础、分支、合并与撤销的系统教程。"
+    },
+    {
+      "id": "S2",
+      "title": "git-switch 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-switch",
+      "accessed": "2026-12-25",
+      "notes": "git switch -c 与切换分支的官方说明。"
+    },
+    {
+      "id": "S3",
+      "title": "git-merge 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-merge",
+      "accessed": "2026-12-25",
+      "notes": "合并、冲突与合并提交的官方说明。"
+    },
+    {
+      "id": "S4",
+      "title": "git-revert 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-revert",
+      "accessed": "2026-12-25",
+      "notes": "通过新提交撤销既有提交。"
+    },
+    {
+      "id": "S5",
+      "title": "git-restore 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-restore",
+      "accessed": "2026-12-25",
+      "notes": "恢复工作区或暂存区文件。"
+    },
+    {
+      "id": "S6",
+      "title": "git-log 文档",
+      "kind": "doc",
+      "url": "https://git-scm.com/docs/git-log",
+      "accessed": "2026-12-25",
+      "notes": "历史查看与 --oneline / --graph。"
+    }
+  ]
+}

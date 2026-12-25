@@ -458,6 +458,7 @@ pstack 与 `mattpocock/skills` 只有两个技能重名：
 
 
 - **learn-kit** — 把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 调用 OfficeCLI 生成 14/15 个工作表（公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），scripts/verify_pack.py 同样用 OfficeCLI 读回校验；用 scripts/build_word.py 调用 OfficeCLI 生成可选 Word 学习手册，scripts/build_ppt.py 生成可选 PPT 学习汇报；用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、package_zip.py、pack-schema 参考与样例。新电脑先 /set-officecli + /set-mindlm，附件抓取/海报另需 /set-excel 的 Python 库。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。
+- **learn-kit-v2** — 把任意知识/技能做成可学会的学习包：先写 Learning Blueprint（能力节点、前置、盲区、掌握证据、测验/rubric、活动、来源、复习策略），用来源流水线抓取真实资料并做引用/快照/答案质量质检；再用同一份蓝图生成单文件离线 HTML 交互学习主页（诊断、掌握度、学习路线、即时判分、rubric 自评、间隔复习、进度导出/导入）以及 Word 手册、PPT 讲课 deck、Excel 工作簿。支持概念/程序/语言/问题解决/项目等策略包、旧 learn-kit 学习包迁移（保留原 Excel/Word/PPT 资产并以附录保存原内容）、真实学习者试点工具。用户手动调用（/learn-kit-v2）。想把未知主题变成可诊断、可练习、可迁移、可跟踪学习效果的学习资料时用。
 - **mental-map** — 领域地图师：攻克概念型学科的三阶段学习法——全量灌料（材料清单确认制）→ 画地图（专家心智模型 + 根本性分歧 + 共识/开放问题，产出独立可复习的 map.md）→ 自测陪练（鉴别题逐题问答，答错触发追问纠错）。触发词：「帮我攻克」「画出这个领域的地图」「48小时学完」「mental-map」。不适用于实操型技能和单点概念澄清。
 
 - **learn-by-doing** — 项目驱动式技能学习：通过做出一个真实东西来习得实操技能（学 Rust、学 K8s、学某框架）。Agent 负责设计与写码并逐段讲解，用户带着「看懂每个动作」的目标旁观学习，每阶段以一个亲手小改动验收（可查资料，代码自己敲）。触发词：「带我做项目学 X」「learn-by-doing」「用项目带学」「我想做出来一个 X」 。不适用于概念型学科的地图式理解（那是灌料+心智模型的领地）。
@@ -658,6 +659,7 @@ skills/
 │   ├── eli5-zh/
 │   ├── learn-by-minimal/
 │   ├── learn-kit/    # 主题→思维导图+Excel 学习包（OfficeCLI 生成/校验；盲区自测/路线/练习/图表/链接/仪表盘）
+│   ├── learn-kit-v2/ # 通用学习蓝图：来源质检 + 单文件 HTML 学习主页 + Word/PPT/Excel + 旧包迁移 + 试点工具
 │   ├── mental-map/
 │   └── learn-by-doing/
 ├── kazik/             # 卡兹克 Prompt 合集（12 个方法 skill + 每日认知拓展）
