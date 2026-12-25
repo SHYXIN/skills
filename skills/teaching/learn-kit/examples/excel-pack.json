@@ -8,6 +8,12 @@
   "generated": "2026-12-23",
   "output_name": "Excel数据能力速通-学习包.xlsx",
   "mindmap_file": "Excel数据能力速通-学习地图.html",
+  "outputs": {
+    "xlsx": "Excel数据能力速通-学习包.xlsx",
+    "docx": "Excel数据能力速通-学习手册.docx",
+    "pptx": "Excel数据能力速通-汇报.pptx",
+    "mindmap": "Excel数据能力速通-学习地图.html"
+  },
   "quickref_title": "公式速查",
   "resources_note": "外链为公开页面，核对日期 2026-12-23；如打不开，把资料名当关键词搜索即可。本地链接需要资源与工作簿同目录。",
   "nav": [

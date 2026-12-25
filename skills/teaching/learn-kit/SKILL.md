@@ -1,6 +1,6 @@
 ---
 name: learn-kit
-description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 调用 OfficeCLI 生成 14/15 个工作表（公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），scripts/verify_pack.py 同样用 OfficeCLI 读回校验；用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、package_zip.py、pack-schema 参考与样例。新电脑先 /set-officecli + /set-mindlm，附件抓取/海报另需 /set-excel 的 Python 库。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
+description: "把任意主题或资料做成一套「思维导图 + Excel」学习包：先做 15 题盲区自测 → 盲区地图 → 6 模块学习路线 → 实战练习（自动判定）→ 图表实验室（5 种原生图表）→ 概念图解 → 资源链接 → 附件目录（agent 主动探索收集真实资料：网页 Markdown/PDF 快照、原始文件或来源 URL，记录来源与获取日期）→ 15 题后测 → 错题复盘 → 仪表盘；可选 Sheet「一页看懂」视觉海报与 zip 打包。用 学习包配置.json 驱动 scripts/build_pack.py 调用 OfficeCLI 生成 14/15 个工作表（公式、数据验证、条件格式、原生图表、隐藏答案表、相对路径链接、可选海报嵌入），scripts/verify_pack.py 同样用 OfficeCLI 读回校验；用 scripts/build_word.py 调用 OfficeCLI 生成可选 Word 学习手册，scripts/build_ppt.py 生成可选 PPT 学习汇报；用 Mindlm MCP 导出离线 HTML 思维导图；含 fetch_attachments.py、package_zip.py、pack-schema 参考与样例。新电脑先 /set-officecli + /set-mindlm，附件抓取/海报另需 /set-excel 的 Python 库。用户手动调用（/learn-kit）。想把未知主题变成可自测、可练习、可延伸阅读、带真实附件的学习资料时用。"
 disable-model-invocation: true
 ---
 
@@ -18,6 +18,8 @@ learn-kit 产物 {
     附件目录（本地离线附件 + 来源 URL，可点击）
     09 后测 / 10 复盘 / 11 仪表盘 / _答案(隐藏)
   }
+  Word 学习手册.docx（可选：6 模块导读 + 前测/后测留白 + 实战 + 概念 + 速查 + 答案 + 间隔复习）
+  PPT 学习汇报.pptx（可选：OfficeCLI 原生形状/图表与课堂小测页）
   一页看懂.png（可选：Sheet 导出视觉总览海报）
   附件/（真实资料的离线快照；仅在线条目只留 URL）
   使用说明.md …（可选）思维导图提纲.md、学习包配置.json、附件计划.json
@@ -86,6 +88,26 @@ python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "<主�
 ```
 
 内部把工作簿操作批量交给 `officecli batch`：生成 14 表、公式（OfficeCLI 自动求值）、数据验证、条件格式、8 张原生图表、隐藏 `_答案`、内部/外部/本地超链接与「附件目录」。
+
+### Step 3.5 —（可选）生成 Word 学习手册
+
+同一份 `学习包配置.json` 还可生成可打印的 Word 学习手册（独立于 Excel，不依赖 openpyxl）：
+
+```powershell
+python "$KIT\scripts\build_word.py" .\学习包配置.json --out . --name "<主题>-学习手册.docx"
+```
+
+内容包括：封面与使用说明、6 模块学习路线表、前测 15 题（留答题线）、实战任务与数据表、图表实验室数据、概念图解、速查、资源链接、附件目录、后测 15 题、错题复盘表、间隔复习打卡表、全部答案解析。由 OfficeCLI `docx` Markdown 导入生成原生可编辑 Word 段落/标题/表格；完成后可用 `officecli validate` 检查。
+
+### Step 3.6 —（可选）生成 PPT 学习汇报
+
+用同一份 spec 生成 20 页可编辑 PPT 学习汇报（原生形状与 OfficeCLI 图表）：
+
+```powershell
+python "$KIT\scripts\build_ppt.py" .\学习包配置.json --out . --name "<主题>-汇报.pptx"
+```
+
+页面包括封面、学习闭环、学习路线、6 个模块逐页精讲、2 页概念图解、柱形图/饼图、实战任务、速查、资源链接、2 页共 6 题课堂小测、间隔复习计划与收尾页；内容来自 `modules / concept_diagrams / chart_lab / practice / formulas / resources / pretest`。生成后跑 `officecli validate` / `view issues`，目标 0 issue。
 
 ### Step 4 — 校验（必须）
 

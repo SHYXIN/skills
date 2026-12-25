@@ -1335,7 +1335,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     out_dir = Path(args.out)
-    name = args.name or spec.get("output_name") or "learning-pack.xlsx"
+    name = args.name or (spec.get("outputs") or {}).get("xlsx") or spec.get("output_name") or "learning-pack.xlsx"
     out_path = out_dir / name
     build(spec, out_path)
     size = out_path.stat().st_size / 1024

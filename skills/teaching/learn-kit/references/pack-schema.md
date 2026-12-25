@@ -12,8 +12,9 @@
 | `duration` | 否 | 建议时长（显示在封面） |
 | `description` | 是 | 封面说明 |
 | `version` / `generated` | 否 | 版本、生成日期 |
-| `output_name` | 否 | 默认输出 xlsx 文件名 |
-| `mindmap_file` | 是 | 同目录思维导图文件名（用于本地链接与说明） |
+| `outputs` | 否 | 多格式输出文件名：`{"xlsx":"…","docx":"…","pptx":"…","mindmap":"…"}`；未填时回退到旧字段或默认名 |
+| `output_name` | 否 | 旧字段：默认输出 xlsx 文件名（`outputs.xlsx` 优先） |
+| `mindmap_file` | 否 | 旧字段：同目录思维导图文件名（`outputs.mindmap` 优先） |
 | `quickref_title` | 否 | 第 4 表名，默认「公式速查」 |
 | `resources_note` | 否 | 资源表底部说明 |
 | `nav` | 否 | 封面快速跳转 `[sheet_name, desc]` 数组；省略用默认 12 项（含「附件目录」） |

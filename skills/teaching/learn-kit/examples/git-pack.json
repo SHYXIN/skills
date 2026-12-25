@@ -8,6 +8,12 @@
   "generated": "2026-12-24",
   "output_name": "Git版本控制速通-学习包.xlsx",
   "mindmap_file": "Git版本控制速通-学习地图.html",
+  "outputs": {
+    "xlsx": "Git版本控制速通-学习包.xlsx",
+    "docx": "Git版本控制速通-学习手册.docx",
+    "pptx": "Git版本控制速通-汇报.pptx",
+    "mindmap": "Git版本控制速通-学习地图.html"
+  },
   "quickref_title": "命令速查",
   "local_links": [],
   "modules": [
