@@ -43,7 +43,7 @@ Node + Edge/Chrome（仅前端测试 web/e2e_check.py 需要，可选）
 | `build_html.py` + `web/` | 单文件交互式 HTML 学习主页 |
 | `engine/` | 无头学习引擎（判分、掌握度、诊断、路径、复习、策略包）与测试 |
 | `renderers/` | `render_word.py` / `render_ppt.py` / `render_xlsx.py` |
-| `adapters/` | 旧 `学习包配置.json` → 学习蓝图适配器与测试 |
+| `adapters/` | 旧 `学习包配置.json` → 学习蓝图适配器与测试（速通包默认也用它自动补交互 HTML） |
 | `examples/legacy/` | 旧版 Excel / GPU 学习包配置样例 |
 | `dist/` | 示例产物：3 个 HTML + Word/PPT/Excel |
 | `adapted/` | 旧包迁移后的蓝图与 HTML |

@@ -295,18 +295,24 @@ def adapt(spec: dict) -> dict:
     return bp
 
 
+def convert(spec_path: str | Path, out_path: str | Path, *, quiet: bool = False) -> tuple[dict, Path]:
+    spec = json.loads(Path(spec_path).expanduser().read_text(encoding="utf-8"))
+    bp = adapt(spec)
+    out = Path(out_path).expanduser().resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(bp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not quiet:
+        print(f"[ok] adapted {spec_path} -> {out} | nodes={len(bp['nodes'])} items={len(bp['items'])} "
+              f"activities={len(bp['activities'])} sources={len(bp['sources'])} appendices={len(bp['appendices'])}")
+    return bp, out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Convert legacy learn-kit spec to Learning Blueprint")
     ap.add_argument("spec", help="legacy 学习包配置.json")
     ap.add_argument("--out", required=True, help="output blueprint JSON path")
     args = ap.parse_args(argv)
-    spec = json.loads(Path(args.spec).expanduser().read_text(encoding="utf-8"))
-    bp = adapt(spec)
-    out = Path(args.out).expanduser().resolve()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(bp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[ok] adapted {args.spec} -> {out} | nodes={len(bp['nodes'])} items={len(bp['items'])} "
-          f"activities={len(bp['activities'])} sources={len(bp['sources'])} appendices={len(bp['appendices'])}")
+    convert(args.spec, args.out)
     return 0
 
 

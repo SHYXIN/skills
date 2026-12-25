@@ -7,6 +7,7 @@
 
 ```text
 learn-kit 产物 {
+  交互学习主页 HTML（自动：与 xlsx 同名 .html；单文件离线，含诊断/练习/rubric/复习/本地存储）
   思维导图 HTML（单文件离线，可折叠）
   Excel 学习包（无海报 14 表 = 13 可见 + 1 隐藏；有海报多「一页看懂」= 15 表） {
     一页看懂（可选：Sheet 设计导出的 PNG 海报，嵌入图片）
@@ -30,7 +31,7 @@ learn-kit 产物 {
   1. /set-officecli  OfficeCLI（build_pack.py / verify_pack.py 生成与校验 xlsx 的唯一 Excel 引擎）
   2. /set-mindlm     （导出思维导图 HTML）
   3. /set-excel      （可选：附件抓取的 bs4/markdownify、海报素材与 xlsx 技能）
-  4. /learn-kit      生成 学习包配置.json / 附件计划.json / xlsx / 导图 / 使用说明
+  4. /learn-kit      生成 学习包配置.json / 附件计划.json / xlsx / 交互 HTML / 导图 / 使用说明
 }
 ```
 
@@ -86,6 +87,8 @@ python "$KIT\scripts\build_pack.py" .\学习包配置.json --out . --name "<主�
 
 内部把工作簿操作批量交给 `officecli batch`：生成 14 表、公式（OfficeCLI 自动求值）、数据验证、条件格式、8 张原生图表、隐藏 `_答案`、内部/外部/本地超链接与「附件目录」。
 
+同目录还会**自动生成同名 `.html` 交互学习主页**（如 `主题-学习包.xlsx` → `主题-学习包.html`）：由 `blueprint/adapters/legacy_pack.py` 转成 Learning Blueprint，再用 `blueprint/build_html.py` 渲染；不需要时给 `build_pack.py` 加 `--no-html`。转换失败只会打印 `[warn] interactive HTML skipped`，不影响已生成的 xlsx。
+
 ### Step 3.5 —（可选）生成 Word 学习手册
 
 同一份 `学习包配置.json` 还可生成可打印的 Word 学习手册（独立于 Excel，不依赖 openpyxl）：
@@ -105,6 +108,18 @@ python "$KIT\scripts\build_ppt.py" .\学习包配置.json --out . --name "<主�
 ```
 
 页面包括封面、学习闭环、学习路线、6 个模块逐页精讲、2 页概念图解、柱形图/饼图、实战任务、速查、资源链接、2 页共 6 题课堂小测、间隔复习计划与收尾页；内容来自 `modules / concept_diagrams / chart_lab / practice / formulas / resources / pretest`。生成后跑 `officecli validate` / `view issues`，目标 0 issue。
+
+### Step 3.7 — 交互式学习主页 HTML（自动生成，可单独重跑）
+
+`build_pack.py` 默认已在 xlsx 同目录生成 `<同名>.html`。若需要换文件名、只重跑 HTML（例如改了 spec 没重建 xlsx），执行：
+
+```powershell
+python "$KIT\scripts\build_interactive_html.py" .\学习包配置.json --out . --name "<主题>-交互学习.html"
+```
+
+- 单文件离线，无外部 script/link；支持诊断、练习/rubric 自评、复习、进度 localStorage 与导出/导入。
+- 内容经 `legacy_pack.py` 适配：模块/前后测→节点/题目，公式、数据集、图表实验室、概念图解、附件目录、本地链接保留在 HTML「附录」视图；经典 xlsx 仍是公式/图表/附件的原始载体。
+- 依赖只有随包 Python 标准库（复用 `blueprint/build_html.py` 与 `adapters/legacy_pack.py`），不需要额外安装。
 
 ### Step 4 — 校验（必须）
 
@@ -141,9 +156,9 @@ mcp__mindlm__export_mindmap(
 
 ### Step 6 — 使用说明与交付
 
-写同目录 `使用说明.md`：文件清单（含 `附件/`）、7 步用法、工作表地图（含 `附件目录`）、附件真实性与核对说明、使用注意（黄色填写 / 绿色判定 / 隐藏答案表 / WPS 内部链接可正常跳转 / 本地相对链接 / 重算）、重新生成命令（含 fetch/build/verify）、来源与核对日期。
+写同目录 `使用说明.md`：文件清单（含 `附件/`、交互学习 HTML）、7 步用法、工作表地图（含 `附件目录`）、附件真实性与核对说明、使用注意（黄色填写 / 绿色判定 / 隐藏答案表 / WPS 内部链接可正常跳转 / 本地相对链接 / 重算）、重新生成命令（含 fetch/build/verify/build_interactive_html）、来源与核对日期。
 
-最终回复：产物路径、表/图表/附件/链接数量、校验结果、先做「02 诊断自测」、前测前别看 `_答案`。
+最终回复：产物路径（xlsx、交互 HTML、导图等）、表/图表/附件/链接数量、校验结果、先做「02 诊断自测」、前测前别看 `_答案`。
 
 ### Step 7 —（可选）最后打包 zip
 
@@ -153,7 +168,7 @@ mcp__mindlm__export_mindmap(
 python "$KIT\scripts\package_zip.py" . --folder-name "<主题>-学习包"
 ```
 
-完成标准：`ZIP_PASS`；zip 内含顶层文件夹 `<主题>-学习包/`（xlsx / 导图 HTML / 海报 PNG / 附件 / 说明 / spec），已自动排除 `~$*.xlsx` 临时锁文件、旧 zip、`__pycache__`、`.bak`。
+完成标准：`ZIP_PASS`；zip 内含顶层文件夹 `<主题>-学习包/`（xlsx / 交互 HTML / 导图 HTML / 海报 PNG / 附件 / 说明 / spec），已自动排除 `~$*.xlsx` 临时锁文件、旧 zip、`__pycache__`、`.bak`。
 
 ## 回归测试（改生成器/校验器后必跑）
 
@@ -162,7 +177,7 @@ $KIT = "$env:USERPROFILE\.agents\skills\learn-kit"
 python "$KIT\scripts\regression.py"
 ```
 
-- 基础分支（无海报）：临时目录用回归夹具 `examples/excel-pack.json` 构建、补两个本地链接占位文件、跑 `verify_pack.py`，断言 14 表、8 图表、298 公式、69 超链接（38 内部 / 15 外链 / 4 本地）、6 组数据验证、12 条附件（全 URL）、`_答案` 隐藏、`poster_sheet=no`。
+- 基础分支（无海报）：临时目录用回归夹具 `examples/excel-pack.json` 构建、补两个本地链接占位文件、跑 `verify_pack.py`，断言 14 表、8 图表、298 公式、69 超链接（38 内部 / 15 外链 / 4 本地）、6 组数据验证、12 条附件（全 URL）、`_答案` 隐藏、`poster_sheet=no`；同时断言自动生成的 `regression.html` 存在且为单文件（无 `__BLUEPRINT__` 占位、无外部 `script src`/`link`）。
 - 海报分支：临时生成最小 PNG 作为 `poster.file` 再构建，断言 15 表、71 超链接（40 内部 / 15 外链 / 4 本地）、`poster_sheet=yes images=1`；随后跑 `package_zip.py` 断言 `ZIP_PASS` 且 zip 内含 xlsx 与海报。
 - 负例：删掉基础分支的本地链接占位文件后重跑 `verify_pack.py`，必须失败（`PROBLEMS` / `local link target missing`）。
 - 不联网、不依赖 WPS/Excel，不覆盖附件抓取与 WPS/Excel COM 重算；输出 `LEARNKIT_REGRESSION_PASS` 才算通过。

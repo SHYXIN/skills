@@ -8,8 +8,10 @@ The layout is shared by every learn-kit pack:
   optional: 一页看懂 (when poster file exists)
 
 Requires: officecli (OfficeCLI binary; workbook is written via `officecli batch`).
+Also writes the interactive learning HTML `<same stem>.html` from the same spec
+unless `--no-html` is given.
 Usage:
-  python build_pack.py 学习包配置.json --out <dir> [--name <主题>-学习包.xlsx]
+  python build_pack.py 学习包配置.json --out <dir> [--name <主题>-学习包.xlsx] [--no-html]
 """
 from __future__ import annotations
 
@@ -1332,6 +1334,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--name", default=None, help="output xlsx filename")
     ap.add_argument("--verify", action="store_true", help="re-open and print verification counts")
+    ap.add_argument("--no-html", action="store_true", help="skip the automatically generated interactive HTML")
     args = ap.parse_args(argv)
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     out_dir = Path(args.out)
@@ -1342,6 +1345,14 @@ def main(argv=None) -> int:
     print(f"[ok] built {out_path} ({size:.0f} KB)")
     if args.verify:
         verify(out_path)
+    if not args.no_html:
+        try:
+            from build_interactive_html import build_interactive_html
+            html_path = build_interactive_html(args.spec, out_dir, out_path.with_suffix(".html").name)
+            html_size = html_path.stat().st_size / 1024
+            print(f"[ok] interactive HTML {html_path} ({html_size:.0f} KB)")
+        except Exception as exc:  # keep the classic xlsx usable even if HTML conversion fails
+            print(f"[warn] interactive HTML skipped: {exc}")
     return 0
 
 

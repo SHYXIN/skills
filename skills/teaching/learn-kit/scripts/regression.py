@@ -147,8 +147,14 @@ def main() -> int:
             check_metrics(metrics, expected)
             if poster_marker not in verify.stdout:
                 raise RuntimeError(f"[{case_name}] expected verify marker missing: {poster_marker}")
+            html_path = out_dir / "regression.html"
+            if not html_path.is_file():
+                raise RuntimeError(f"[{case_name}] interactive HTML not generated: {html_path}")
+            html_text = html_path.read_text(encoding="utf-8")
+            if "__BLUEPRINT__" in html_text or "<script src=" in html_text or "<link" in html_text:
+                raise RuntimeError(f"[{case_name}] interactive HTML is not self-contained")
             results[case_name] = (out_dir, xlsx, metrics)
-            print(f"[regression] {case_name}: {format_metrics(metrics)}")
+            print(f"[regression] {case_name}: {format_metrics(metrics)} + interactive HTML")
 
         # Zip packaging on the poster case (includes xlsx + poster PNG + local-link placeholders).
         poster_dir, _poster_xlsx, _metrics = results["poster"]
