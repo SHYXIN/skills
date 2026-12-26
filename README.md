@@ -149,6 +149,7 @@ npx skills@latest add SHYXIN/skills -y --copy -g -a codebuddy claude-code codex 
 - [RinDig/icm-architect](https://github.com/RinDig/icm-architect) — 文件夹结构即 agent 架构（ICM）
 - [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) — agent-native CLI 市场
 - [meta/astryx](https://github.com/meta/astryx) — Meta 开源 React 设计系统
+- [google-gemini/demolab](https://github.com/google-gemini/demolab) — Gemini 团队 skill 合集：deep-research / gemini-frontend-design / nano-banana-parallax / research-visuals（Apache-2.0；按需装，见 `set-skill-stack`）
 - [anthropics/skills](https://github.com/anthropics/skills) — frontend-design 等
 - [smartworldarafath/REA_Skill](https://github.com/smartworldarafath/REA_Skill) — antislop 等
 - [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) — visual-verdict
