@@ -68,7 +68,7 @@ npx skills add SHYXIN/skills
 npx skills add https://github.com/SHYXIN/skills
 
 # 3) 仓库内某个技能的直接路径（tree 链接）
-npx skills add https://github.com/SHYXIN/skills/tree/main/skills/productivity/socratic-tutor
+npx skills add https://github.com/SHYXIN/skills/tree/main/skills/teaching/socratic-tutor
 
 # 4) GitLab URL
 npx skills add https://gitlab.com/org/repo

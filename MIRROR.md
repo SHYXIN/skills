@@ -42,7 +42,7 @@ cursor/plugins/pstack (Cursor 原始)          ← 真·上游
 
 - `backnotprop/pstack` 本身就是 cursor/plugins/pstack 的镜像，其 `main` 已叠了 harness 中立化改动、`upstream` 分支存上游原样。本仓 GHA 只做二级原样镜像，不直接对接 cursor 原始仓。
 - **GHA 只维护 `upstream` 与 `base`，绝不写 `main`**，避免覆盖自洽定制层。每周一（UTC 03:00）自动拉 `backnotprop/pstack` 的 `upstream` 与 `main`、分别 `--force` 推到 Gitee `upstream` 与 `base`，也可在 Actions 页手动 `workflow_dispatch` 触发。复用本仓已有的 `GITEE_SSH_KEY` 密钥（与 `mirror-to-gitee.yml` 同一把），无需新配置。
-- **Gitee `main` = 自洽 agent 版**，由本仓库的 `/sync-pstack` 技能（`skills/pstack/sync-pstack/`）在本地从 `base` 重建：把与 matt 冲突的 `tdd`/`teach` 改名为 `tdd-pstack`/`teach-pstack` 并重写 pstack 内部全部引用，默认 harness 从 Cursor 改为通用 agent（`~/.agents/`），然后强推 Gitee `main`；推完自动用 `cn-skills add` 同步本机（`--no-install` 可跳过）。脚本带 dry-run 与改写自检，锚点失配会直接报错。
+- **Gitee `main` = 自洽 agent 版**，由本仓库的 `/sync-pstack` 技能（`skills/setup/sync-pstack/`）在本地从 `base` 重建：把与 matt 冲突的 `tdd`/`teach` 改名为 `tdd-pstack`/`teach-pstack` 并重写 pstack 内部全部引用，默认 harness 从 Cursor 改为通用 agent（`~/.agents/`），然后强推 Gitee `main`；推完自动用 `cn-skills add` 同步本机（`--no-install` 可跳过）。脚本带 dry-run 与改写自检，锚点失配会直接报错。
 - 上游 `backnotprop/pstack` 没有 tag/release，且 `npx skills add` 不支持 `@tag`/`--ref`：国外安装直接跟 `backnotprop/pstack` 的 `main`（原名 tdd/teach，仍与 matt 重名，安装顺序见 README）；国内安装跟 Gitee 自洽版 `main`。
 - 同步**只动分支、不搬 tag**：冻结版本 tag 不会被上游覆盖或前移。
 - pstack 迭代快且有过破坏性改版（其 README 记有 0.15.3 锁旧模型配置的先例），升级仍是显式动作：GHA 拉下新 `upstream`/`base` 后，本地跑一次 `/sync-pstack`（建议先 `--dry-run`）验证再推 `main`；需要冻结版时再手工打 tag。
