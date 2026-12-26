@@ -42,22 +42,36 @@ cn-skills add mattpocock/skills --copy --yes --global --agent "$AGENTS"
 # 注意：@jackwener/opencli 与 jackwener/opencli 均来自 GitHub/npm 官方源，国内直连可能慢或失败
 echo "📦 安装 opencli CLI + 全部 opencli 技能 -> $AGENTS"
 if ! command -v opencli >/dev/null 2>&1; then
-  npm install -g @jackwener/opencli --registry=https://registry.npmmirror.com
+  if ! npm install -g @jackwener/opencli --registry=https://registry.npmmirror.com; then
+    echo "⚠️  opencli CLI 安装失败，跳过 opencli 技能"
+  fi
 fi
-cn-skills add jackwener/opencli --copy --yes --global --agent "$AGENTS"
-echo "⚠️  opencli 还需 Chrome 扩展（无法静默安装）：https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk"
-echo "    装好扩展后运行 'opencli doctor' 验证；完整引导见 setup-opencli 技能"
+if command -v opencli >/dev/null 2>&1; then
+  if cn-skills add jackwener/opencli --copy --yes --global --agent "$AGENTS"; then
+    echo "⚠️  opencli 还需 Chrome 扩展（无法静默安装）：https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk"
+    echo "    装好扩展后运行 'opencli doctor' 验证；完整引导见 setup-opencli 技能"
+  else
+    echo "⚠️  opencli 技能安装失败（多半是 GitHub 代理不可用），已跳过；其余技能不受影响"
+  fi
+fi
 
 # anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层
 # 无 Gitee 镜像，直连 GitHub（国内可能慢）
 echo "📦 安装 anysearch (推荐搭配，GitHub 直连) -> $AGENTS"
-cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent "$AGENTS"
+if cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  anysearch 安装失败（多半是 GitHub 直连/代理超时），已跳过；其余技能不受影响"
+fi
 
 # last30days：话题深挖（过去 30 天 Reddit/X/HN/YouTube/Polymarket 社区讨论），ai-daily-brief 的深挖搭档
 # 无 Gitee 镜像，直连 GitHub（国内可能慢）；引擎要求 Python 3.12+，装完跑 /setup-last30days 配解释器与最小配置
 echo "📦 安装 last30days (推荐搭配，GitHub 直连) -> $AGENTS"
-cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent "$AGENTS"
-echo "⚠️  last30days 需要 Python 3.12+ 与环境配置，装完运行 /setup-last30days"
+if cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent "$AGENTS"; then
+  echo "⚠️  last30days 需要 Python 3.12+ 与环境配置，装完运行 /setup-last30days"
+else
+  echo "⚠️  last30days 安装失败（多半是 GitHub 直连/代理超时），已跳过；其余技能不受影响"
+fi
 
 # icm-architect：把文件夹结构当 agent 架构（ICM）。Build 模式从流程描述里搭最小工作区，
 # Restructure 模式审计已有目录；纯 Markdown + 标准库 Python、零依赖
@@ -100,8 +114,16 @@ fi
 # GitHub 直连；需 cn-skills-cli >= 0.1.22（稀疏拉取只检出技能目录，211MiB 仓库秒级；
 # 旧版会整仓浅克隆，慢但可用）；dsh-tui-guide 依赖技能发现递归扫描，同样需 >= 0.1.22
 echo "📦 安装 DSH 官方技能 dsh-doc + dsh-tui-guide (GitHub 直连，稀疏拉取) -> $AGENTS"
-cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent "$AGENTS"
-cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent "$AGENTS"
+if cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  dsh-doc 安装失败（多半是 GitHub 直连/代理超时），已跳过；其余技能不受影响"
+fi
+if cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  dsh-tui-guide 安装失败（多半是 GitHub 直连/代理超时），已跳过；其余技能不受影响"
+fi
 
 # 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限）
 # 内网不通时不中断脚本，跳过并提示
