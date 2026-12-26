@@ -39,37 +39,67 @@ npx skills@latest add mattpocock/skills -y --copy -g -a $AGENTS
 # 技能装全量（usage/browser/smart-search/autofix/adapter-author），它们成套互相引用
 echo "📦 安装 opencli CLI + 全部 opencli 技能 -> agents: $AGENTS"
 if ! command -v opencli >/dev/null 2>&1; then
-  npm install -g @jackwener/opencli
+  if ! npm install -g @jackwener/opencli; then
+    echo "⚠️  opencli CLI 安装失败，跳过 opencli 技能"
+  fi
 fi
-npx skills@latest add jackwener/opencli -y --copy -g -a $AGENTS
-echo "⚠️  opencli 还需 Chrome 扩展（无法静默安装）：https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk"
-echo "    装好扩展后运行 'opencli doctor' 验证；完整引导见 setup-opencli 技能"
+if command -v opencli >/dev/null 2>&1; then
+  if npx skills@latest add jackwener/opencli -y --copy -g -a $AGENTS; then
+    echo "⚠️  opencli 还需 Chrome 扩展（无法静默安装）：https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk"
+    echo "    装好扩展后运行 'opencli doctor' 验证；完整引导见 setup-opencli 技能"
+  else
+    echo "⚠️  opencli 技能安装失败，已跳过；其余技能不受影响"
+  fi
+fi
 
 # anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层
 echo "📦 安装 anysearch (推荐搭配) -> agents: $AGENTS"
-npx skills@latest add anysearch-ai/anysearch-skill -y --copy -g -a $AGENTS
+if npx skills@latest add anysearch-ai/anysearch-skill -y --copy -g -a $AGENTS; then
+  :
+else
+  echo "⚠️  anysearch 安装失败，已跳过；其余技能不受影响"
+fi
 
 # last30days：话题深挖（过去 30 天 Reddit/X/HN/YouTube/Polymarket 社区讨论），ai-daily-brief 的深挖搭档
 # 引擎要求 Python 3.12+，装完跑 /setup-last30days 配解释器与最小配置
 echo "📦 安装 last30days (推荐搭配) -> agents: $AGENTS"
-npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a $AGENTS
-echo "⚠️  last30days 需要 Python 3.12+ 与环境配置，装完运行 /setup-last30days"
+if npx skills@latest add mvanhorn/last30days-skill -y --copy -g -a $AGENTS; then
+  echo "⚠️  last30days 需要 Python 3.12+ 与环境配置，装完运行 /setup-last30days"
+else
+  echo "⚠️  last30days 安装失败，已跳过；其余技能不受影响"
+fi
 
 # icm-architect：把文件夹结构当 agent 架构（ICM）。Build 模式从流程描述里搭最小工作区，
 # Restructure 模式审计已有目录；纯 Markdown + 标准库 Python、零依赖，无 Gitee 镜像、直连 GitHub
 echo "📦 安装 icm-architect (推荐搭配，GitHub 直连) -> agents: $AGENTS"
-npx skills@latest add RinDig/icm-architect -y --copy -g -a $AGENTS
+if npx skills@latest add RinDig/icm-architect -y --copy -g -a $AGENTS; then
+  :
+else
+  echo "⚠️  icm-architect 安装失败，已跳过；其余技能不受影响"
+fi
 
 # frontend-design：Anthropic 设计品味 skill —— 生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格
 echo "📦 安装 anthropics/skills frontend-design (推荐搭配) -> agents: $AGENTS"
-npx skills@latest add anthropics/skills --skill frontend-design -y --copy -g -a $AGENTS
+if npx skills@latest add anthropics/skills --skill frontend-design -y --copy -g -a $AGENTS; then
+  :
+else
+  echo "⚠️  frontend-design 安装失败，已跳过；其余技能不受影响"
+fi
 
 # antislop：写 UI 前的硬性规则（硬门槛/目的门/质量锁 + 交付 pass/fail 报告），制止通用模板 UI
 echo "📦 安装 antislop (推荐搭配) -> agents: $AGENTS"
-npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g -a $AGENTS
+if npx skills@latest add smartworldarafath/REA_Skill --skill antislop -y --copy -g -a $AGENTS; then
+  :
+else
+  echo "⚠️  antislop 安装失败，已跳过；其余技能不受影响"
+fi
 
 # visual-verdict：截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值），源自 oh-my-claudecode
 echo "📦 安装 visual-verdict (推荐搭配) -> agents: $AGENTS"
-npx skills@latest add Yeachan-Heo/oh-my-claudecode --skill visual-verdict -y --copy -g -a $AGENTS
+if npx skills@latest add Yeachan-Heo/oh-my-claudecode --skill visual-verdict -y --copy -g -a $AGENTS; then
+  :
+else
+  echo "⚠️  visual-verdict 安装失败，已跳过；其余技能不受影响"
+fi
 
 echo "✅ 完成。运行 'npx skills list' 查看已安装技能。"
