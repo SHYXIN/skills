@@ -47,6 +47,19 @@ cursor/plugins/pstack (Cursor 原始)          ← 真·上游
 - 同步**只动分支、不搬 tag**：冻结版本 tag 不会被上游覆盖或前移。
 - pstack 迭代快且有过破坏性改版（其 README 记有 0.15.3 锁旧模型配置的先例），升级仍是显式动作：GHA 拉下新 `upstream`/`base` 后，本地跑一次 `/sync-pstack`（建议先 `--dry-run`）验证再推 `main`；需要冻结版时再手工打 tag。
 
+## bro 镜像（theshyxin/bro）
+
+```
+backnotprop/bro (GitHub) main
+   └─ 本仓 GHA 定时同步（sync-bro.yml）→ Gitee theshyxin/bro
+         base ← backnotprop/bro main（原样镜像）
+         main = base + 定制层（自洽 agent 版，/sync-bro 重建并强推）
+```
+
+- GHA 只维护 `base`，绝不写 `main`；每周一 UTC 03:30（北京时间 11:30）自动拉 `backnotprop/bro` 的 `main` 强推到 Gitee `base`，也可在 Actions 页手动 `workflow_dispatch` 触发；复用 `GITEE_SSH_KEY`。
+- Gitee `main` 由本仓库的 `/sync-bro` 技能（`skills/setup/sync-bro/`）从 `base` 重建：把与 pstack / dsh-tui 冲突的 `bro` / `sharpen` / `recap` 改名为 `bro-bro` / `sharpen-bro` / `recap-bro`，同步改 README、`plugin.json`、`skills.sh.json` 与各 `agents/openai.yaml`；推完自动 `cn-skills add` 本机（`--no-install` 可跳过），支持 `--dry-run` 与锚点自检。
+- 上游仓库根目录没有 LICENSE（仅 `skills/sharpen/LICENSE` 为 MIT），Gitee 镜像原样搬运，分发/再发布前请自行确认授权。
+
 ## 参考来源 / References
 
 > 每条技术断言的来源与信任等级见 `sources/cnb-mirror-setup.md`。下面仅列关键一手链接。

@@ -37,6 +37,14 @@ cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent "
 echo "📦 安装 mattpocock/skills (Gitee 镜像) -> $AGENTS"
 cn-skills add mattpocock/skills --copy --yes --global --agent "$AGENTS"
 
+# bro 整包，从 Gitee 拉取自洽 agent 版（bro-bro / sharpen-bro / recap-bro，避开 pstack 与 dsh-tui 内置命令重名）
+echo "📦 安装 bro 整包 (Gitee 自洽版 theshyxin/bro) -> $AGENTS"
+if cn-skills add https://gitee.com/theshyxin/bro --copy --yes --global --agent "$AGENTS"; then
+  :
+else
+  echo "⚠️  bro 安装失败（多半是 Gitee 不可达），已跳过；其余技能不受影响"
+fi
+
 # opencli：让 agent 操控用户日常 Chrome（带登录态）。CLI 是本体，技能是说明书，两者都装
 # 技能装全量（usage/browser/smart-search/autofix/adapter-author），它们成套互相引用
 # 注意：@jackwener/opencli 与 jackwener/opencli 均来自 GitHub/npm 官方源，国内直连可能慢或失败

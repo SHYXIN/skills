@@ -39,39 +39,42 @@ cn-skills add https://gitee.com/theshyxin/pstack --copy --yes --global --agent c
 # 4) 安装推荐搭配 mattpocock/skills（Gitee 镜像；pstack 自洽版已改名，安装顺序不再影响 tdd/teach）
 cn-skills add mattpocock/skills --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 5) 安装 opencli CLI + 全部 opencli 技能（让 agent 操控日常 Chrome；CLI 已装则跳过 npm 那步）
+# 5) 安装推荐搭配 bro 整包（Gitee 自洽 agent 版 theshyxin/bro；bro-bro / sharpen-bro / recap-bro 已避开重名）
+cn-skills add https://gitee.com/theshyxin/bro --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
+
+# 6) 安装 opencli CLI + 全部 opencli 技能（让 agent 操控日常 Chrome；CLI 已装则跳过 npm 那步）
 npm install -g @jackwener/opencli --registry=https://registry.npmmirror.com
 cn-skills add jackwener/opencli --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
 # 注意：还需手动装 Chrome 扩展（无法静默安装）
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
 
-# 6) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
+# 7) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add anysearch-ai/anysearch-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 7) last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（无 Gitee 镜像，直连 GitHub）
+# 8) last30days：话题深挖（过去 30 天 Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub 社区讨论），ai-daily-brief 的深挖搭档（无 Gitee 镜像，直连 GitHub）
 # 引擎要求 Python 3.12+，装完运行 /setup-last30days 配解释器与最小配置
 cn-skills add mvanhorn/last30days-skill --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 8) icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或重构已有目录（无 Gitee 镜像，直连 GitHub，可能慢）
+# 9) icm-architect：文件夹结构即 agent 架构（ICM），搭工作区或重构已有目录（无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add RinDig/icm-architect --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 9) frontend-design：Anthropic 设计品味 skill（生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格；无 Gitee 镜像，直连 GitHub，可能慢）
+# 10) frontend-design：Anthropic 设计品味 skill（生成 UI 前定美学方向/字体/排版/token，避开 AI 套话风格；无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add anthropics/skills --skill frontend-design --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 10) antislop：防模板化 UI 的硬性规则 skill（硬门槛/目的门/质量锁 + 交付 pass/fail 报告；无 Gitee 镜像，直连 GitHub，可能慢）
+# 11) antislop：防模板化 UI 的硬性规则 skill（硬门槛/目的门/质量锁 + 交付 pass/fail 报告；无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add smartworldarafath/REA_Skill --skill antislop --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 11) visual-verdict：截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值；无 Gitee 镜像，直连 GitHub，可能慢）
+# 12) visual-verdict：截图 vs 参考图的结构化视觉 QA 判定（严格 JSON，90+ 阈值；无 Gitee 镜像，直连 GitHub，可能慢）
 cn-skills add Yeachan-Heo/oh-my-claudecode --skill visual-verdict --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 12) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
+# 13) 公司内部 dp-* 技能（DeepWorks 工具链，从公司 GitLab 拉取，需内网权限；装完见 ask-dp 路由器说明）
 cn-skills add deepexi/skills/wangxin --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 13) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
+# 14) dsh-doc：DSH 本体问答（前提：本机装有 DSH）
 cn-skills add github:deepseek-ai/deepseek-harness --skill dsh-doc --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 14) dsh-tui-guide：TUI 使用手册
+# 15) dsh-tui-guide：TUI 使用手册
 cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 ```
 
@@ -134,6 +137,7 @@ npx skills@latest add SHYXIN/skills -y --copy -g -a codebuddy claude-code codex 
 - [mattpocock/skills](https://github.com/mattpocock/skills) — 社区高质量技能集（TS / 工程实践）
 - [humanlayer/skills](https://github.com/humanlayer/skills) — show-me：讲解自动配图表与 HTML artifact
 - [backnotprop/pstack](https://github.com/backnotprop/pstack) — 方法论底座（国内自洽版：[theshyxin/pstack](https://gitee.com/theshyxin/pstack)）
+- [backnotprop/bro](https://github.com/backnotprop/bro) — 日常 QoL 小工具合集（国内自洽版：[theshyxin/bro](https://gitee.com/theshyxin/bro)）
 - [jackwener/opencli](https://github.com/jackwener/opencli) — 让 agent 操控日常 Chrome（需另装 Chrome 扩展，完整引导见 `setup-opencli`）
 - [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) — ASD-STE100 受控英语改写
 - [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) — 从文档生成可编辑 PPTX
@@ -156,3 +160,4 @@ npx skills@latest add SHYXIN/skills -y --copy -g -a codebuddy claude-code codex 
 - [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) — dsh-tui-guide
 
 > 同名技能 `tdd` / `teach` 的取舍与国内自洽版说明见 `sync-pstack` 技能。
+> bro 的 Gitee 镜像与自洽版（`bro-bro` / `sharpen-bro` / `recap-bro`）说明见 `sync-bro` 技能。

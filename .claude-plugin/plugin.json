@@ -116,6 +116,7 @@
     "./skills/devops/dst-change-handoff",
     "./skills/setup/setup-feishu-cli",
     "./skills/setup/sync-pstack",
+    "./skills/setup/sync-bro",
     "./skills/setup/set-freefall"
   ]
 }

@@ -1,0 +1,63 @@
+name: Sync bro to Gitee
+
+# 把上游 backnotprop/bro 的 main 同步到国内 Gitee 镜像 theshyxin/bro 的 base 分支，
+# 供自洽 agent 版重建与 cn-skills 免翻墙安装。
+#
+# 分支分工：
+#   - Gitee base ← backnotprop/bro main（原样镜像）
+#   - Gitee main = 自洽 agent 版（bro→bro-bro、sharpen→sharpen-bro、recap→recap-bro），
+#                  由 SHYXIN/skills 的 /sync-bro 技能从 base 重建并强推。
+#
+# 本工作流**绝不写 Gitee main**，否则会覆盖自洽定制层。只镜像 base 分支，不搬 tag。
+on:
+  schedule:
+    - cron: '30 3 * * 1'   # 每周一 03:30 UTC（北京时间 11:30）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror upstream bro to Gitee (base)
+        env:
+          GITEE_SSH_KEY: ${{ secrets.GITEE_SSH_KEY }}
+        run: |
+          set -euo pipefail
+
+          # Gitee 认证走 SSH（与 mirror-to-gitee.yml / sync-pstack.yml 同一密钥）
+          mkdir -p ~/.ssh
+          printf '%s\n' "$GITEE_SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan gitee.com >> ~/.ssh/known_hosts 2>/dev/null
+
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          # 只拉上游 main（不搬 tag 与其他特性分支）
+          git clone --bare --single-branch --branch main https://github.com/backnotprop/bro.git bro.git
+          cd bro.git
+
+          before_base=$(git ls-remote https://gitee.com/theshyxin/bro.git refs/heads/base | cut -f1 || true)
+          after_base=$(git rev-parse main)
+          version=$(git show main:.codex-plugin/plugin.json | grep -o '"version"[^,]*' | head -1 || true)
+
+          # 只推 base 分支；--force：镜像语义，上游为唯一真源。
+          # 注意：不推 main（main 是自洽 agent 版，由 /sync-bro 生成）。
+          git push git@gitee.com:theshyxin/bro.git main:base --force
+
+          {
+            echo "## bro → Gitee 同步（base 分支）"
+            echo ""
+            echo "| 分支 | 同步前 | 同步后 | 变化 |"
+            echo "|------|--------|--------|------|"
+            if [ "$before_base" = "$after_base" ]; then s="—"; else s="✅ 已更新"; fi
+            echo "| base | \`${before_base:-（空）}\` | \`$after_base\` | $s |"
+            echo ""
+            echo "当前版本：$version"
+            echo ""
+            echo "> Gitee \`main\`（自洽 agent 版）不在此工作流内：如需跟随新 base，请本地运行 \`/sync-bro\` 重建并强推 main。"
+            echo "> tag 不随本同步移动；冻结版本需本地验证后手工打。"
+          } >> "$GITHUB_STEP_SUMMARY"
