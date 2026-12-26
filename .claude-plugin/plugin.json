@@ -22,6 +22,7 @@
     "./skills/setup/set-excel",
     "./skills/setup/set-officecli",
     "./skills/setup/set-video",
+    "./skills/setup/set-reverse-api",
     "./skills/setup/set-lightpanda",
     "./skills/setup/set-mindlm",
     "./skills/setup/set-openmausbot",
