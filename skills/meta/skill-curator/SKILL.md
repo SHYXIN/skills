@@ -1,23 +1,24 @@
 ---
 name: skill-curator
-description: 维护本技能市场的 plugin.json / README 与磁盘上 skills/ 目录三者一致。注册新 skill、移除旧 skill、重同步漂移的元数据。改动文件后自动 git commit（git push 由用户手动触发）。新建/改动 set-*/setup-* 时按门禁检查工具官方 skill（有则装/同步并验证，无则写明）。要注册/移除/同步 skill 时手动调用（/skill-curator）。
+description: 维护本技能市场的 plugin.json / 分类导航 README 与磁盘上 skills/ 目录三者一致。注册新 skill、移除旧 skill、新增或迁移分类。改动文件后自动 git commit（git push 由用户手动触发）。新建/改动 set-*/setup-* 时按门禁检查工具官方 skill（有则装/同步并验证，无则写明）。要注册/移除/同步 skill 时手动调用（/skill-curator）。
 disable-model-invocation: true
 ---
 
 # Skill Curator
 
-维护这个技能市场的 **三处真相源（three sources of truth）** 永远一致：
+维护这个技能市场的**三处真相源（three sources of truth）** 永远一致：
 
-1. **磁盘上的 `skills/<category>/<skill-name>/`** — 技能的实体（SKILL.md + references/）
-2. **`.claude-plugin/plugin.json`** — 市场的注册清单
-3. **`README.md`** — 用户的技能目录（技能列表 + 目录树）
-任一源头变动，另外两个必须跟着同步。本 skill 把这套同步自动化。
+1. **磁盘上的 `skills/<category>/<skill-name>/`** — 技能的实体（SKILL.md + scripts/references）
+2. **`.claude-plugin/plugin.json`** — 唯一的技能注册清单
+3. **`README.md`** — 只维护顶层**分类导航**（9 类目录链接 + 一句话用途）
 
-**核心概念 — curate（策展）**：你是一位技能策展人。策展人的职责不是创作作品，而是确保每件作品被**正确登记、归类、上架 / 下架**。本 skill 不动 SKILL.md 内容本身（那是作者 / 其他 skill 的事），只管**登记 + 归类 + 上架**。
+根 README **不再逐技能登记**：不写技能清单、不维护目录树、不抄 frontmatter description。技能清单以磁盘目录和 `plugin.json` 为准。`skills/setup/README.md` 是 `set-*` / `setup-*` 的编写参考，不是技能清单，curator 不改它。
+
+**核心概念 — curate（策展）**：策展人的职责不是创作作品，而是确保每件作品被**正确登记、归类、上架 / 下架**。本 skill 不动 SKILL.md 内容本身（那是作者 / 其他 skill 的事），只管**登记 + 归类 + 上架**。
 
 ---
 
-## 两处 README 同步点
+## 两处同步点
 
 ### plugin.json（注册清单）
 
@@ -25,18 +26,19 @@ disable-model-invocation: true
 
 - **新增 skill**：追加一行。
 - **移除 skill**：删除对应行。
-- **迁移 category**：改路径字符串（先 `mkdir` 新 path、`mv` 文件夹、再改注册）。
+- **迁移 category**：改路径字符串（先 `git mv` 目录、再改注册）。
 
-`GREEN:` `cat .claude-plugin/plugin.json | jq -r '.skills[]'` 的每一行都对应磁盘上一个真实存在的 `skills/<path>/SKILL.md`，没有缺失、没有悬空。
+`GREEN:` `jq -r '.skills[]' .claude-plugin/plugin.json` 的每一行都对应磁盘上一个真实存在的 `skills/<path>/SKILL.md`，没有缺失、没有悬空。
 
-### README.md（两处都要同步）
+### README.md（只维护分类导航）
 
-| 位置 | 同步什么 | 操作 |
-|---|---|---|
-| **技能列表区**（`## 技能列表` 下方各 `### 类别` | 标题行 `**skill-name** — 一句话描述`（描述从 SKILL.md frontmatter description 字段抄） | 增/删/改一条 |
-| **目录树区**（`## 目录结构` 下方代码块） | `skill-name/ # 备注` 行 | 增/删一行 |
+`## 分类导航` 下每类一行：`- [<category>](./skills/<category>/) — <一句话用途>`。
 
-`GREEN:` README.md 里两处新 skill 的信息都齐全，缺任何一个都算 not-green。
+- **新增 / 删除 / 重命名顶层分类**时才改这一行（以及目录 / 导航链接）。
+- **增删单个技能不动根 README**；也不在 README 写技能列表或目录树。
+- 分类文档（如 `skills/personal/README.md`）与编写参考（`skills/setup/README.md`）由各自 owner 维护。
+
+`GREEN:` README 的 `## 分类导航` 与 `skills/` 下的顶层目录集合一致；根 README 中没有逐技能 bullet 或目录树。
 
 ---
 
@@ -45,25 +47,24 @@ disable-model-invocation: true
 先把三处真相当前状态读出来：
 
 ```bash
-# A. 磁盘上的技能清单（含 frontmatter 名）
-find skills -name SKILL.md -maxdepth 3 | sort | while read f; do
-  dir=$(dirname "$f")
-  name=$(grep -m1 '^name:' "$f" | sed 's/name: *//')
-  echo "$dir  name=$name"
+# A. 磁盘上的技能清单（含目录名）
+find skills -name SKILL.md | sort | while read f; do
+  dir=$(dirname "$f"); name=$(basename "$dir"); echo "$dir  name=$name"
 done
 
 # B. 已注册的清单
 cat .claude-plugin/plugin.json | jq -r '.skills[]'
 
-# C. README 里出现的 skill 名（快节奏扫描）
-grep -oE '^\- \*\*[a-z-]+\*\*' README.md | sed 's/- \*\*//; s/\*\*//'
+# C. README 分类导航
+grep -oE '^\- \[[a-z0-9-]+\]\(\./skills/' README.md | sed -E 's/.*\[([^]]+)\].*/\1/'
 ```
 
 对比三份清单，得到一份 **diff**：
 - **在磁盘、不在 plugin.json** → 未注册的孤儿
 - **在 plugin.json、不在磁盘** → 已删除但没清理的悬空注册
-- **在 plugin.json、不在 README** → 注册了但用户看不到
-- **在 README、不在 plugin.json** → 文档里有但实际没登记
+- **磁盘有的顶层分类、不在 README 分类导航** → 导航漏类
+- **README 有类、磁盘无该目录** → 导航悬空
+- **本次涉及新建 / 改动的 `set-*` / `setup-*`** → 额外过 Step 2.5 官方 skill 必查门
 
 `GREEN:` diff 已算出，带着明确的增删改清单进 Step 2。
 
@@ -71,21 +72,21 @@ grep -oE '^\- \*\*[a-z-]+\*\*' README.md | sed 's/- \*\*//; s/\*\*//'
 
 ## Step 2 — 确认策展计划
 
-把 diff 展示给用户，生成一份**策展计划**：待注册清单、待移除清单、待同步清单。问一次"按这个走？还是要手动增删？"
+把 diff 展示给用户，生成一份**策展计划**：待注册清单、待移除清单、待同步清单、分类导航改动（如有）。问一次"按这个走？还是要手动增删？"
 
 `GREEN:` 用户确认了最终 plan。
 
 ---
 
-## Step 2.5 —— set-*/setup-* 官方 skill 必查门
+## Step 2.5 — set-*/setup-* 官方 skill 必查门
 
-注册或改动 `skills/setup/` 下的 `set-*` / `setup-*` 技能时，在改元数据/commit 前先过本门禁（规则源头见 `find-capability` §4）：
+注册或改动 `skills/setup/` 下的 `set-*` / `setup-*` 技能时，在改元数据 / commit 前先过本门禁（规则源头见 `find-capability` §4；编写细节见 `skills/setup/README.md`）：
 
-- **有官方 skill**：SKILL.md 写明名称/来源/安装或同步命令/落点/验证方式；工具自带安装器优先（如 `officecli skills install`、`splice-skill`、`dws skill setup`），否则 `cn-skills` / `npx skills` / 从原仓库复制。多个专项写明默认装全量还是核心/按需、如何跳过。
+- **有官方 skill**：SKILL.md 写明名称 / 来源 / 安装或同步命令 / 落点 / 验证方式；工具自带安装器优先（如 `officecli skills install`、`splice-skill`、`dws skill setup`），否则 `cn-skills` / `npx skills` / 从原仓库复制。多个专项写明默认装全量还是核心 / 按需、如何跳过。
 - **无官方 skill**：SKILL.md 明确写「原仓库无官方 skill」，不得静默省略；第三方 skill 标明非官方。
 - 不满足不发 commit：在策展报告里标红，先补 SKILL.md / 脚本再回到 Step 3/4。
 
-`GREEN:` 涉及的 `set-*` / `setup-*` SKILL.md 里能 grep 到官方 skill 的安装/验证说明，或明确的「原仓库无官方 skill」。
+`GREEN:` 涉及的 `set-*` / `setup-*` SKILL.md 里能 grep 到官方 skill 的安装 / 验证说明，或明确的「原仓库无官方 skill」。
 
 ---
 
@@ -96,34 +97,40 @@ grep -oE '^\- \*\*[a-z-]+\*\*' README.md | sed 's/- \*\*//; s/\*\*//'
 ### 3a. 注册新 skill（磁盘有、plugin.json 没有）
 
 ```bash
-# 1. 改 plugin.json —— 用 jq 追加，不要手写
+# 改 plugin.json —— 用 jq 追加，不要手写
 tmp=$(mktemp)
-jq --arg p "./skills/<category>/<new-skill>" '.skills += [$p]' .claude-plugin/plugin.json > "$tmp" && mv "$tmp" .claude-plugin/plugin.md
-
-# 2. 改 README —— 两处同步
-#    a) 技能列表区（描述从 SKILL.md frontmatter 取）
-#    b) 目录树区
+jq --arg p "./skills/<category>/<new-skill>" '.skills += [$p]' .claude-plugin/plugin.json > "$tmp" && mv "$tmp" .claude-plugin/plugin.json
 ```
 
-`GREEN:` plugin.json 里新条目存在，对应 SKILL.md 也存在；README 两处都改完。
+- 不逐技能改根 README；若新技能带来**全新的顶层分类**，再建目录并给 `## 分类导航` 补一行。
+- 新 `set-*` / `setup-*` 先按 Step 2.5 过门禁。
+
+`GREEN:` plugin.json 里新条目存在，对应 SKILL.md 也存在；分类导航与磁盘分类一致。
 
 ### 3b. 移除旧 skill（plugin.json 有、磁盘没有 或 用户要求下架）
 
 ```bash
-# 1. 改 plugin.json —— jq 过滤掉
 tmp=$(mktemp)
 jq --arg p "./skills/<category>/<old-skill>" '.skills = [.skills[] | select(. != $p)]' .claude-plugin/plugin.json > "$tmp" && mv "$tmp" .claude-plugin/plugin.json
-
-# 2. 改 README —— 两处同步删除
 ```
 
-`GREEN:` plugin.json 不再含该 skill；README 两处都不再含 SKILL.md frontmatter 里的 `name:`。
+若该分类已空且用户确认取消该分类：删目录并删 README 分类导航那一行。
 
-### 3c. 重同步漂移（status 还在但 README 描述过时）
+`GREEN:` plugin.json 不再含该 skill；无悬空注册；分类导航无空类。
 
-用 SKILL.md frontmatter 的 `description` 字段作权威值，覆盖 README 技能列表区的描述行。
+### 3c. 分类变更（迁移 / 新增 / 重命名顶层分类）
 
-`GREEN:` README 每条描述 = 对应 SKILL.md frontmatter `description` 字段。
+`git mv` 技能目录 → 批量改 `plugin.json` 里的路径 → 改 README `## 分类导航`；不要逐技能改 README。
+
+`GREEN:` 磁盘、plugin.json、README 分类导航三处一致。
+
+### 3d. 重同步漂移
+
+- `plugin.json` 路径与磁盘不一致 → 以磁盘实际目录为准修正。
+- README 分类导航与磁盘顶层分类不一致 → 改导航行。
+- 不再做「用 SKILL.md frontmatter description 重写 README 技能条目」——根 README 不承载技能清单。
+
+`GREEN:` 磁盘 = `plugin.json` = README 分类导航。
 
 ---
 
@@ -138,7 +145,8 @@ git status --short   # 给用户看一眼暂存了什么
 # 根据操作类型生成 commit msg
 #   新增: feat: add <skill-name>
 #   移除: chore: remove <skill-name>
-#   同步: chore: sync registry
+#   登记/分类同步: chore: sync registry
+#   分类重构: refactor(skills): ...
 git commit -m "..."
 ```
 
@@ -184,21 +192,21 @@ cn-skills add <仓库根路径> --skill <skill-b> --copy --yes --global --agent 
 
 ## Pitfalls
 
-### 坑 1 —— README 两处同步漏改
+### 坑 1 —— 根 README 又写回技能清单 / 目录树
 
-最常见的"半同步"：改了 plugin.json + 技能列表，忘了改目录树。每次操作后**两处同时 grep** 验证：
+根 README 只保留分类导航；技能清单以磁盘 + `plugin.json` 为准。每次操作后 grep 验证：
 
 ```bash
-grep -c "<skill-name>" .claude-plugin/plugin.json README.md    # 应都 > 0（注册状态一致）
+grep -oE '^\- \[[a-z0-9-]+\]\(\./skills/' README.md
 ```
 
 ### 坑 2 —— plugin.json 手工编辑引入语法错
 
 plugin.json 是 JSON，手滑少个逗号 / 引号就废。**始终用 jq 改**，不要直接改字符串。如果 jq 报错，立刻停下。
 
-### 坑 3 —— frontmatter description 提取失败
+### 坑 3 —— 加了新分类却忘了改 README 分类导航
 
-有些 SKILL.md 的 frontmatter 用的是 `description:` 单行、有的是多行。提取时遇到歧义，直接把原始 frontmatter 段展示给用户看，让用户确认哪句是描述。
+`skills/` 顶层目录与 README `## 分类导航` 要一一对应；新增 / 迁移 / 删除分类后两边都 grep 一次。
 
 ### 坑 4 —— commit msg 自动生成的偏差
 

@@ -318,4 +318,4 @@ INSTALL_INTERNAL_SKILLS=1 npx skills add SHYXIN/skills --list
 - Agent Skills 规范：<https://agentskills.io>
 - 技能发现目录：<https://skills.sh>
 - 本仓库国内免翻墙安装（cn-skills-cli）：见 `README.md` 的「国内安装」
-- 本仓库技能清单：见 `README.md` 的「技能列表」
+- 本仓库技能清单：见 `.claude-plugin/plugin.json` 与 `skills/` 下的各 `SKILL.md`

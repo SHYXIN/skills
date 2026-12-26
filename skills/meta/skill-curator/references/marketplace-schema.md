@@ -8,18 +8,21 @@
 
 | 权威源 | 文件 | 承载内容 | 何时为真 |
 |---|---|---|---|
-| 技能实体 | `skills/*/SKILL.md` | frontmatter (name + description) + 正文 | 用户创建 |
-| 注册清单 | `.claude-plugin/plugin.json` | `skills[]` 路径数组 | curator 同步 |
-| 用户文档 | `README.md` | 更新命令 + 技能列表 + 目录树 | curator 同步 |
+| 技能实体 | `skills/<category>/<name>/SKILL.md` | frontmatter (name + description) + 正文 + 脚本 | 用户创建 |
+| 注册清单 | `.claude-plugin/plugin.json` | `skills[]` 路径数组（唯一技能清单） | curator 同步 |
+| 分类导航 | `README.md` `## 分类导航` | 9 个顶层分类链接 + 一句话用途 | curator 同步（仅分类变更时） |
 
-任一技能的生命周期事件 → 至少两个权威源要跟着变：
+根 README 不逐技能列清单、不维护目录树、不抄 description；`skills/setup/README.md` 是 `set-*`/`setup-*` 编写参考，不是技能清单。
+
+任一路事件 → 哪些权威源跟着变：
 
 | 事件 | 变更的权威源 |
 |---|---|
-| 新建 skill | 实体（用户创建）+ 注册清单 + 用户文档（curator 同步后两者）|
-| 下架 skill | 注册清单 + 用户文档（curator 同步）；实体可选保留或删除（用户决定）|
-| category 迁移 | 实体（mv）+ 注册清单 + 用户文档 |
-| description 更新 | 实体（用户改）+ 用户文档（curator 同步）|
+| 新建 skill | 实体（用户创建）+ 注册清单（curator 同步）；根 README 不动（除非带来新分类） |
+| 下架 skill | 注册清单（curator 同步）；实体可选保留或删除（用户决定）；根 README 不动（除非分类变空） |
+| category 迁移 | 实体（git mv）+ 注册清单 + 分类导航 |
+| description 更新 | 只改实体；根 README 不承载描述，无需同步 |
+| 新增 / 删除 / 重命名顶层分类 | 分类目录 + 注册清单路径 + 分类导航 |
 
 ---
 
@@ -39,44 +42,30 @@
 
 ```bash
 # 追加
-jq --arg p "./skills/research/foo" '.skills += [$p]' plugin.json > tmp && mv tmp plugin.json
+jq --arg p "./skills/research/foo" '.skills += [$p]' .claude-plugin/plugin.json > tmp && mv tmp .claude-plugin/plugin.json
 
 # 移除
-jq --arg p "./skills/research/foo" '.skills = [.skills[] | select(. != $p)]' plugin.json > tmp && mv tmp plugin.json
+jq --arg p "./skills/research/foo" '.skills = [.skills[] | select(. != $p)]' .claude-plugin/plugin.json > tmp && mv tmp .claude-plugin/plugin.json
 ```
 
 ---
 
-## README.md 三处精确位置
+## README.md 分类导航位置
 
-### 1. 更新命令区（`## 更新` 下方）
+`## 分类导航` 下方每类一行：
 
-两个位置要改：
-- 每个单技能一行：`npx skills@latest update <skill-name>` （按字母序插入）
-- 批量更新行：末尾追加 `<skill-name>`
-
-### 2. 技能列表区（`## 技能列表` 下方各 `### 类别`）
-
-格式：
 ```
-- **<skill-name>** — <description>
+- [<category>](./skills/<category>/) — <一句话用途>
 ```
 
-`description` 取自对应 SKILL.md frontmatter 的 `description:` 字段。新类别没在 README 里出现过要新增 `### 类别名` 标题。
-
-### 3. 目录树区（`## 目录结构` 下方）
-
-格式：
-```
-│   └── <skill-name>/ # <备注>
-```
-
-按 category 的树形结构放置；缩进和延续线 `│` 对齐。
+- 只在新增 / 删除 / 重命名顶层分类时增删改这一行。
+- 不写技能列表（`- **<skill>** — ...`）、不写目录树、不写单技能更新命令清单。
+- 新增 / 迁移分类后确认：`skills/` 顶层目录集合 == 分类导航类别集合。
 
 ---
 
 ## Git 同步规范
 
-- commit message 类型：`feat: add <skill>` / `chore: remove <skill>` / `chore: sync registry`
+- commit message 类型：`feat: add <skill>` / `chore: remove <skill>` / `chore: sync registry` / `refactor(skills): ...`
 - 一次 curator 调用对应一个 commit（大改动也合一个）
 - push 永远由用户在外部触发（curator 不 push）
