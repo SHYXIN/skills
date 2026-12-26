@@ -8,9 +8,29 @@
 
 本仓库已镜像到 Gitee（`theshyxin/skills`），配合 [cn-skills-cli](https://github.com/SHYXIN/cn-skills-cli) 可从 Gitee 拉取，**无需翻墙**。仓库主平台是 CNB（`shy-xin/skills`），推送后自动镜像到 GitHub 与 Gitee（流向与密钥见 [MIRROR.md](MIRROR.md)）。`cn-skills-cli` 已内置别名：`SHYXIN/skills` / `mattpocock/skills` 会自动路由到 Gitee 镜像。
 
-> **Windows 用户请直接看「方式一 · 手动命令」**——纯 npm + cn-skills 命令，PowerShell / CMD / Git Bash 通吃，无需 bash。下面的「一键脚本」是 bash 脚本，仅适用于 macOS / Linux / 装了 Git Bash 的 Windows。
+> **Windows 用户请直接看「方式二 · 手动命令」**——纯 npm + cn-skills 命令，PowerShell / CMD / Git Bash 通吃，无需 bash。上面的「方式一 · 一键脚本」是 bash 脚本，仅适用于 macOS / Linux / 装了 Git Bash 的 Windows。
 
-**方式一 · 手动命令（推荐，全平台通用）**
+**方式一 · 一键脚本（macOS / Linux / Git Bash）**
+
+适合 bash 环境，一条命令拉取并安装全部：
+
+```bash
+git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh; rm -rf /tmp/skills-cn
+```
+
+默认装到 `codebuddy,claude-code,codex,workbuddy,opencode,dsh`（全局；未装 DeepexiWorks 的机器会自动跳过 `dsh`）。
+
+> `dsh` 目标 = **DeepexiWorks 桌面端**。它把技能复制到桌面端**当前活跃账号**的 `<DSH home>/skills`，即「发现 → 已安装技能」读取的位置；本机没装桌面端（或从没启动过）时会自动跳过，不报错、也不在当前目录留下东西；桌面端切换账号后需重跑一次。
+
+自定义 agent 列表（逗号分隔）：
+
+```bash
+git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh "codebuddy,claude-code,codex"; rm -rf /tmp/skills-cn
+```
+
+> ⚠️ Windows 注意：原生 cmd / PowerShell **没有 bash**，直接跑会报 `execvpe(/bin/bash) failed`（落到 WSL 且 WSL 未装 bash 时）。Windows 用户请用下面的「方式二 · 手动命令」。
+
+**方式二 · 手动命令（推荐，全平台通用）**
 
 在任意终端（PowerShell / CMD / bash）逐条执行：
 
@@ -31,7 +51,7 @@ cn-skills add mattpocock/skills --copy --yes --global --agent codebuddy,claude-c
 npm install -g @jackwener/opencli --registry=https://registry.npmmirror.com
 cn-skills add jackwener/opencli --copy --yes --global --agent codebuddy,claude-code,codex,workbuddy,opencode,dsh
 
-# 注意：还需手动装 Chrome 扩展（无法静默安装）；完整引导见 setup-opencli 技能
+# 注意：还需手动装 Chrome 扩展（无法静默安装）
 # 装好后 opencli doctor 验证，完整引导见 setup-opencli 技能
 
 # 6) anysearch：实时搜索引擎（通用/垂直域/批量/URL 提取），consensus-tech-research 等调研技能的搜索发现层（无 Gitee 镜像，直连 GitHub，可能慢）
@@ -65,27 +85,7 @@ cn-skills add github:ccch1mneyyy/dsh-TUI --skill dsh-tui-guide --copy --yes --gl
 
 > 说明：`--agent` 逗号分隔列表在 PowerShell / CMD / Git Bash 下均可直接使用（dsh-doc/dsh-tui-guide 走稀疏拉取）。装完可用 `cn-skills update` 随时更新（详见下方「更新（国内）」）。
 > 低频/按需推荐项（asd-ste100 / book-to-skill / rea / agent-reach / CLI-Anything / Orca 三件套 / Impeccable / UI craft / Design taste frontend / UI UX Pro Max）不在上面的默认清单里：想用时对 agent 说一声，由随包的 **set-skill-stack** 技能按需真装；各项目链接见下方「推荐搭配」。
-> 列表里的 `dsh` = **DeepexiWorks 桌面端**；装到哪个目录、各版本怎么读，见「方式二」下的说明。
-
-**方式二 · 一键脚本（macOS / Linux / Git Bash）**
-
-适合 bash 环境，一条命令拉取并安装全部：
-
-```bash
-git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh; rm -rf /tmp/skills-cn
-```
-
-默认装到 `codebuddy,claude-code,codex,workbuddy,opencode,dsh`（全局；未装 DeepexiWorks 的机器会自动跳过 `dsh`）。
-
-> `dsh` 目标 = **DeepexiWorks 桌面端**。它把技能复制到桌面端**当前活跃账号**的 `<DSH home>/skills`，即「发现 → 已安装技能」读取的位置；本机没装桌面端（或从没启动过）时会自动跳过，不报错、也不在当前目录留下东西；桌面端切换账号后需重跑一次。
-
-自定义 agent 列表（逗号分隔）：
-
-```bash
-git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh "codebuddy,claude-code,codex"; rm -rf /tmp/skills-cn
-```
-
-> ⚠️ Windows 注意：原生 cmd / PowerShell **没有 bash**，直接跑会报 `execvpe(/bin/bash) failed`（落到 WSL 且 WSL 未装 bash 时）。Windows 用户请用上面的「方式一 · 手动命令」。
+> 列表里的 `dsh` = **DeepexiWorks 桌面端**；装到哪个目录、各版本怎么读，见「方式一」下的说明。
 
 **更新（国内）**
 
