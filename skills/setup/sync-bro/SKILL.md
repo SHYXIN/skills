@@ -68,6 +68,7 @@ Windows 下 `python` 即可；Git Bash / macOS / Linux 用 `python3`。其他环
 | `overlay anchor not found in upstream base: ...` | 上游改了定制层依赖的文案（README 技能列表、`## Skills` 标题、plugin.json / skills.sh.json 结构、openai.yaml 字段）。对照 Gitee `base` 更新 `sync_bro.py` 里的对应片段后重跑；不要跳过自检 |
 | `overlay verification failed: ... still matches ...` | 上游新增了旧技能名的路径/命令引用但脚本没覆盖。看报错里的文件与模式，补进脚本再跑 |
 | `cannot fetch base ...` / `remote base branch is missing` | Gitee 仓库 `theshyxin/bro` 还没创建或还没镜像 `base`。在 Gitee 建空仓库后重跑（脚本会从上游 `main` 自动种 `base`），或在 Actions 手动触发 `Sync bro to Gitee` |
+| `Gitee default branch is not main` / 装出来是旧名 `bro`/`sharpen`/`recap` | 新仓库首次 push 时先推了 `base`，Gitee 默认分支被设成了 `base`；`cn-skills add` 默认克隆默认分支，于是装成上游未改名版。到 Gitee 仓库设置把默认分支改成 `main`（或 API `PATCH /repos/{owner}/{repo}` 带 `default_branch=main`）后重跑 `/sync-bro` |
 | `git push` 要求认证或 403 | 本机没有 Gitee 推送凭据；确认 SSH 能访问 `git@gitee.com:theshyxin/bro.git`，或用 `BRO_GITEE_URL` / `--repo-url` 指向有权限的 URL |
 | `cn-skills not found` 或安装失败 | 装 `cn-skills-cli` 后重跑，或先 `--no-install`；已推送过的 `main` 重跑会跳过推送只做安装 |
 

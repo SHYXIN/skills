@@ -316,6 +316,19 @@ def derive_install_url(repo_url: str) -> str:
     return repo_url.removesuffix(".git")
 
 
+def ensure_default_branch_main(repo: Path, repo_url: str) -> None:
+    """cn-skills clones the remote default branch; it must be main, not base."""
+    result = git(repo, "ls-remote", "--symref", repo_url, "HEAD", check=False, capture=True)
+    if result.returncode == 0 and "ref: refs/heads/main" in result.stdout:
+        return
+    raise RuntimeError(
+        "Gitee default branch is not main (probably base, the first pushed branch). "
+        "Set the repository default branch to main (Gitee repo settings or API "
+        "PATCH /repos/{owner}/{repo} with default_branch=main) and rerun; "
+        "otherwise cn-skills would install the upstream unrenamed skills from base."
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="build and verify the edition locally; do not push or install")
@@ -376,6 +389,8 @@ def main() -> int:
         if args.no_install:
             print("--no-install: skipped local cn-skills install")
             return 0
+
+        ensure_default_branch_main(workdir, args.repo_url)
 
         cn = shutil.which("cn-skills")
         if not cn:
