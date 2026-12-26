@@ -22,14 +22,6 @@ git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bas
 
 > `dsh` 目标 = **DeepexiWorks 桌面端**。它把技能复制到桌面端**当前活跃账号**的 `<DSH home>/skills`，即「发现 → 已安装技能」读取的位置；本机没装桌面端（或从没启动过）时会自动跳过，不报错、也不在当前目录留下东西；桌面端切换账号后需重跑一次。
 
-自定义 agent 列表（逗号分隔）：
-
-```bash
-git clone --depth 1 https://gitee.com/theshyxin/skills.git /tmp/skills-cn && bash /tmp/skills-cn/install-cn.sh "codebuddy,claude-code,codex"; rm -rf /tmp/skills-cn
-```
-
-> ⚠️ Windows 注意：原生 cmd / PowerShell **没有 bash**，直接跑会报 `execvpe(/bin/bash) failed`（落到 WSL 且 WSL 未装 bash 时）。Windows 用户请用下面的「方式二 · 手动命令」。
-
 **方式二 · 手动命令（推荐，全平台通用）**
 
 在任意终端（PowerShell / CMD / bash）逐条执行：
