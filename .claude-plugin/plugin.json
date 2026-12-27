@@ -125,6 +125,7 @@
     "./skills/design/app-sprite-forge-usage",
     "./skills/design/video-usage",
     "./skills/design/freefall-usage",
-    "./skills/setup/set-horizon"
+    "./skills/setup/set-horizon",
+    "./skills/setup/set-impeccable"
   ]
 }
