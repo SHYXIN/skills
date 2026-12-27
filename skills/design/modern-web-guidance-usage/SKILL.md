@@ -46,6 +46,7 @@ npx -y modern-web-guidance@latest legacy-scan <path> --include-docs-and-tests  #
 
 ## 与其他技能的边界
 
+- **ui-ux-pro-max**：当任务要先定视觉方向 / 风格 / 配色 / 字体 / 版式 / 设计系统时，先 load `ui-ux-pro-max`；它管审美与设计方向，本技能管现代 Web API / 兼容性 / 无障碍的实现正确性。两边冲突时，平台 API、Baseline 与 WCAG 以本技能为准。
 - **astryx-usage**：管「UI 组件从哪来」（Astryx 设计系统造组件）；本技能管「写出来的 Web 代码对不对」（平台 API 用法正确且现代）——互补不冲突
 - **firecrawl-usage**：管抓网页取数；本技能管 Web 开发知识注入——一个取外部数据，一个查内部最佳实践
 - **web-reader-wx**：读网页路由器，与本技能无交集
