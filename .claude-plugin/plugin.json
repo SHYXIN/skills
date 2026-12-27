@@ -122,6 +122,8 @@
     "./skills/setup/set-app-guidance",
     "./skills/design/app-guidance-usage",
     "./skills/setup/set-app-sprite-forge",
-    "./skills/design/app-sprite-forge-usage"
+    "./skills/design/app-sprite-forge-usage",
+    "./skills/design/video-usage",
+    "./skills/design/freefall-usage"
   ]
 }
