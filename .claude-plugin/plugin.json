@@ -118,6 +118,8 @@
     "./skills/setup/setup-feishu-cli",
     "./skills/setup/sync-pstack",
     "./skills/setup/sync-bro",
-    "./skills/setup/set-freefall"
+    "./skills/setup/set-freefall",
+    "./skills/setup/set-app-guidance",
+    "./skills/design/app-guidance-usage"
   ]
 }
