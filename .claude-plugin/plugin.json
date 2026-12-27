@@ -120,6 +120,8 @@
     "./skills/setup/sync-bro",
     "./skills/setup/set-freefall",
     "./skills/setup/set-app-guidance",
-    "./skills/design/app-guidance-usage"
+    "./skills/design/app-guidance-usage",
+    "./skills/setup/set-app-sprite-forge",
+    "./skills/design/app-sprite-forge-usage"
   ]
 }
