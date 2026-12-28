@@ -143,7 +143,7 @@ npx skills@latest add SHYXIN/skills -y --copy -g -a codebuddy claude-code codex 
 - [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) — 从文档生成可编辑 PPTX
 - [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) — 把书 / 资料蒸馏成技能
 - [morluto/rea](https://github.com/morluto/rea) — 全栈逆向（Reverse Engineer Anything）
-- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) — 15 平台互联网访问路由
+- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) — 14 渠道平台级只读访问（字幕/评论/登录内容）；按需安装见 `/set-agent-reach`
 - [anysearch-ai/anysearch-skill](https://github.com/anysearch-ai/anysearch-skill) — 实时搜索（通用 / 垂直 / 批量 / URL 提取）
 - [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) — 近 30 天社区讨论深挖（装后跑 `/setup-last30days`）
 - [RinDig/icm-architect](https://github.com/RinDig/icm-architect) — 文件夹结构即 agent 架构（ICM）
