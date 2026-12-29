@@ -83,7 +83,34 @@ engram delete <obs_id>                         # 软删；--hard 才真删
 
 **Claude Code / Codex**：各自的 MCP 注册机制同型——command 指到同一个 `engram.exe`，`args: ["mcp"]`。注册后用一条 `mem_search` 实测握手。
 
-**DSH / 其他没有 MCP 注册位的 agent**：CLI 就是兜底——agent 能跑命令就能 `engram save/search`，不依赖任何集成位。用 `--project` 或环境变量 `ENGRAM_PROJECT` 固定默认库。
+**DSH**：DSH 支持 MCP，但不会自动接管本地 MCP server，需要一条配置型 bundle（在工作区建目录，不要手改 profile 的 `cordis.patch.yml`）。bundle 目录里写 `package.json`：
+
+```json
+{
+  "name": "@local/dsh-engram-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
+```
+
+再写 `cordis.patch.yml`：
+
+```yaml
+- insert:
+    - id: mcp-engram
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: engram
+        transport: stdio
+        command: engram
+        args: ["mcp"]
+        failOnStartupError: true
+```
+
+用 `plugin_manager` 的 `install_bundle`（target 填 bundle 目录绝对路径）安装；没有该工具就让用户在 Plugins > Add plugin 安装本地目录。`command` 需指向 engram 可执行文件（PATH 里没有就写绝对路径）。启用后工具以 `mcp__engram__*` 出现。若 Host 的 cwd 下同时存在多个 Git 仓库，Engram 默认项目检测会报 `ambiguous_project`，调用时显式传 `project`（如 `machine`）或先 cd 进目标仓库。
+
+**其他没有 MCP 注册位的 agent**：CLI 就是兜底——agent 能跑命令就能 `engram save/search`，不依赖任何集成位。用 `--project` 或环境变量 `ENGRAM_PROJECT` 固定默认库。
 
 ## Step 4.5：幂等写入全局纪律（AGENTS.md，各 agent 通用）
 
