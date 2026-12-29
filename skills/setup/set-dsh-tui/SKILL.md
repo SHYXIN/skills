@@ -12,6 +12,18 @@ disable-model-invocation: true
 
 官方 skill 检查：上游 `deepseek-ai/deepseek-harness` 的 `.agents/skills/` 是 DSH 仓库自身开发维护技能，不是用户端安装 skill；本技能不安装它们。
 
+## 版本矩阵（2026-12-29 核对）
+
+| 用途 | DSH CLI | dsh-tui | 说明 |
+| --- | --- | --- | --- |
+| **DSH Go 当前对齐线** | `0.3.0-rc.5` | `0.21.4` | DSH Go 最新 2.3.3（2026-12-23）的插件模板 `skills/dsh-go-plugin/template-package.json` 只声明 `engines.dsh: >=0.2.1-rc.2 <0.3.0-0 \|\| >=0.3.0-alpha.1 <0.4.0-0`，自带指南也只提到 DSH 0.3.0 及以上——**DSH Go 还没声明适配 0.4** |
+| npm 最新线 | `0.4.0-rc.1` | `0.22.1` | dsh-tui 0.22.1 的验证基线是 DSH 0.4.0-rc.1；等 DSH Go 放开 0.4 后再切 |
+
+- **Node 门槛**：DSH 0.3.0-rc.5 与 0.4.0-rc.1 的 `engines.node` 都是 `^24.22.3 || >=26.13.1`——Node 24.x 要 24.22.3 以上（可装 24.24.0），24.9.0 这类早期 24.x 不够。
+- **DSH Go 不打包 dsh 引擎**：它的 DSH 后端调系统 PATH 里的 `dsh --profile acp`，所以装哪个 dsh 由系统里装的 CLI 决定，不受 DSH Go 版本号限制；但受上面 `engines.dsh` 兼容声明的约束。
+- **dsh 与 dsh-tui 必须成对选线**：`0.3.0-rc.5 ↔ 0.21.4`，`0.4.0-rc.1 ↔ 0.22.1`，不要混搭。
+- 核对方法：`npm view @deepseek-ai/dsh dist-tags`、`npm view @deepseek-ai/dsh@<ver> engines`；DSH Go 宿主查 `%LOCALAPPDATA%\Programs\DSH Go\data\flutter_assets\assets\skills\dsh-go-plugin\template-package.json` 的 `engines.dsh`。
+
 ## 核心认知：profile 体系
 
 DSH 用 profile 隔离不同入口的配置，**每个 profile 是独立的 Cordis 配置树**，互不继承：
@@ -35,16 +47,20 @@ DSH 用 profile 隔离不同入口的配置，**每个 profile 是独立的 Cord
 
 ## Step 1：安装 dsh CLI
 
+按上面的版本矩阵选线（DSH Go 宿主用 0.3 线；纯 CLI / 等 DSH Go 适配后再上 0.4 线）。先确认 Node 达标：
+
 ```bash
-npm install -g @deepseek-ai/dsh
+node -v   # 24.x 须 >= 24.22.3（如 24.24.0）
+nvm install 24.24.0 && nvm use 24.24.0   # nvm-windows 示例；其他装法装同版本即可
+```
+
+```bash
+npm install -g @deepseek-ai/dsh@0.3.0-rc.5   # DSH Go 宿主当前对齐线
+# npm install -g @deepseek-ai/dsh@0.4.0-rc.1  # npm 最新线（DSH Go 未适配，暂不用）
 dsh --version   # 确认版本
 ```
 
-**版本选型警告（2026-11-25 实测）**：**用 rc 版，避开 alpha 版**。npm 上的 `0.2.2-alpha.2` 包在 node 24 下实测是坏的——web 和 tui 同时报 `agent-preset/invalid: Cannot read properties of undefined (reading 'parent')`（新建会话必崩），同一版本号的源码构建却正常，是发布包自身的问题。装的时候明确指定 rc 版本：
-
-```bash
-npm install -g @deepseek-ai/dsh@0.2.2-rc.5   # 或当时的最新 rc
-```
+**版本选型警告（2026-11-25 实测）**：**用 rc 版，避开 alpha 版**。npm 上的 `0.2.2-alpha.2` 包在 node 24 下实测是坏的——web 和 tui 同时报 `agent-preset/invalid: Cannot read properties of undefined (reading 'parent')`（新建会话必崩），同一版本号的源码构建却正常，是发布包自身的问题。装的时候明确指定 rc 版本（当前目标线 `0.3.0-rc.5`）。
 
 ## Step 2：理解凭据服务
 
@@ -165,21 +181,15 @@ dsh --profile <name> --dump-config | grep -A4 "agent-default-model"
 
 ## Step 4：安装 TUI（两条路径二选一）
 
-TUI 不是内置的，必须装社区维护的 TUI 插件。**选型**：npm 上搜 `dsh-tui` 会撞到多个同名包，认准 `@deepseek-harness-tui/dsh-tui`（peerDeps 明确支持 0.2.x）。其他同名包（如 `@dsh-tui/dsh-tui`）锁死 0.1.x 且停更，装上会在 import 阶段报 `does not provide an export named ...` 的 API 断裂错误。
+TUI 不是内置的，必须装社区维护的 TUI 插件。**选型**：npm 上搜 `dsh-tui` 会撞到多个同名包，认准 `@deepseek-harness-tui/dsh-tui`（0.22.1 的 peerDeps 覆盖 `0.2.2-rc.5` 到 `0.4.0-rc.1`）。其他同名包（如 `@dsh-tui/dsh-tui`）锁死 0.1.x 且停更，装上会在 import 阶段报 `does not provide an export named ...` 的 API 断裂错误。
 
-**版本兼容注意（2026-11-25 实测）**：TUI 0.20.2 的兼容列表只声明到 `0.2.2-rc.5`，**不含 alpha 版**——dsh 是 alpha（如 0.2.2-alpha.2）时启动被版本闸拦截：
+**版本兼容注意（2026-12-29 核对）**：按版本矩阵成对装——`0.3.0-rc.5 ↔ 0.21.4`（DSH Go 线）、`0.4.0-rc.1 ↔ 0.22.1`（最新线）。版本不配对（或 dsh 为 alpha）时启动会被版本闸拦截，报 `skipping profile bundle ... incompatible`。
 
-```
-dsh: skipping profile bundle "@deepseek-harness-tui/dsh-tui": Error: Plugin ... is incompatible with dsh 0.2.2-alpha.2 ...
-```
-
-解法（确认风险后授予精确版本豁免）：
+确认风险后可用精确版本豁免绕过：
 
 ```bash
-dsh plugin --profile dsh-tui allow-version "@deepseek-harness-tui/dsh-tui@0.20.2" --dsh-version 0.2.2-alpha.2 --accept-risk
+dsh plugin --profile dsh-tui allow-version "@deepseek-harness-tui/dsh-tui@<TUI版本>" --dsh-version <dsh版本> --accept-risk
 ```
-
-（避开 alpha、按 Step 1 用 rc 版则不需要这一步。）
 
 ### 路径 A：全局启动器（推荐）
 
@@ -190,7 +200,7 @@ dsh-tui               # 首次运行自动自举独立 profile：~/.dsh/profiles
 ```
 
 - 启动器提供 `dsh-tui` / `dst` 两个命令，独立于官方 dsh 的 profile 体系（自建 `dsh-tui` profile，不碰 web/headless/tui）
-- **首跑自举可能撞版本闸**：自举内部调的还是 plugin-manager（`dsh plugin --profile dsh-tui add -w ...`）。被拦时启动器会打印修复命令，照跑 allow-version 后重跑 `dsh-tui` 即可（豁免包自带条件守卫不会实际加载，同路径 B 的说明）
+- **首跑自举可能撞版本闸**：自举内部调的还是 plugin-manager（`dsh plugin --profile dsh-tui add -w ...`）。被拦时启动器会打印修复命令，照跑 allow-version 后重跑 `dsh-tui` 即可
 - 自动化引擎 `dsh-tui run` 有独立验证基线，**不含 0.2.2-alpha**——alpha 上 `run` 报 `ADAPTER_UNAVAILABLE`，只影响无界面自动化，不影响交互式 TUI
 - 后续维护：`dsh-tui update` 一键对齐 TUI + dsh 引擎 + 启动器；`dsh-tui safe --rescue` 可建干净救援 profile；`dsh-tui doctor` 全绿（profile ✓ / config ✓）即自举完成
 - 自举出的 profile 同样默认 `llm-deepseek`——**Step 3 的模型 patch 仍要写**进 `~/.dsh/profiles/dsh-tui/cordis.patch.yml`
@@ -202,21 +212,11 @@ dsh-tui               # 首次运行自动自举独立 profile：~/.dsh/profiles
 dsh plugin --profile tui add "@deepseek-harness-tui/dsh-tui"
 ```
 
-装进官方 dsh 的 profile，启动用 `dsh --profile tui`。走 plugin-manager 会对整棵依赖树做版本兼容检查，**可能被拒：传递依赖是 0.1.x 旧包**——该插件的传递依赖里有两个 0.1.x 遗留包（`@deepseek-ai/dsh-code-runtime-worker-thread`、`@deepseek-ai/dsh-agent-presets`，均锁 `0.1.0-rc.6`）会被 0.2.x 早期版本拒绝：
+装进官方 dsh 的 profile，启动用 `dsh --profile tui`。走 plugin-manager 会对整棵依赖树做版本兼容检查。
 
-```
-dsh: installation rejected: Plugin ... is incompatible with dsh 0.2.2-rc.1
-```
+> 当前版本直接装即可；若被依赖兼容检查拒绝，再查依赖树，按上游提示做 allow-version 精确豁免。
 
-解法：对这两个包做**精确版本豁免**后重装：
-
-```bash
-dsh plugin --profile tui allow-version "@deepseek-ai/dsh-code-runtime-worker-thread@0.1.0-rc.6" --dsh-version 0.2.2-rc.1 --accept-risk
-dsh plugin --profile tui allow-version "@deepseek-ai/dsh-agent-presets@0.1.0-rc.6" --dsh-version 0.2.2-rc.1 --accept-risk
-dsh plugin --profile tui add "@deepseek-harness-tui/dsh-tui"
-```
-
-豁免的包**不会实际加载**：它们自带 `disabled: !!js` 条件守卫，检测到新版等价组件（`dsh-ptc-runtime-node` / `agent-preset-registry`）存在时自动禁用。0.2.x 运行时这两个组件都有，旧包被守卫挡住，风险可控。装完可验证：
+装完可验证：
 
 ```bash
 dsh --profile tui --dump-config | grep -A3 "sandbox-policy\|agent-default-model"
@@ -292,14 +292,14 @@ web 的模型配置写进 `~/.dsh/profiles/web/cordis.patch.yml`，结构与 tui
 | --- | --- | --- |
 | `MISSING_CREDENTIAL: llm-deepseek` | patch 没配自定义模型，回落到内置 DeepSeek 官方路由 | Step 3 patch（两条路径都要写） |
 | key 已存但报 MISSING_CREDENTIAL（headless） | headless 模板默认禁用 credentials 插件，凭据读不到 | Step 3 末尾的启用段 |
-| TUI 启动被版本闸拦截（`skipping profile bundle ... incompatible`） | TUI 0.20.2 兼容列表只到 rc.5，dsh 是 alpha | 用 rc 版 dsh；或对 TUI 做精确版本豁免（Step 4） |
+| TUI 启动被版本闸拦截（`skipping profile bundle ... incompatible`） | dsh 与 dsh-tui 版本线不配对（如 DSH Go 宿主上装了 0.4 线），或 dsh 是 alpha | 按版本矩阵成对重装（Step 1 / Step 4）；应急可对 TUI 做精确版本豁免 |
 | web/tui 同时报 `agent-preset/invalid: reading 'parent'`，新建会话必崩 | npm 发布的 alpha 包自身构建问题（node 24 实测） | 卸掉换 rc 版；同版本源码构建正常（Step 1 选型警告） |
 | 改了 patch 但模型列表/行为没变 | 配置只在进程启动时加载 | 重启 dsh web / 重开 dsh-tui |
 | 旧会话发消息报 `no configured model "xxx"` | 会话残留配置改版前的旧路由 | 会话内 `/model` 重选，或 `/new` 开新会话 |
-| 路径 B `installation rejected: incompatible` | 依赖树里有 0.1.x 旧包 | Step 4 路径 B 的 allow-version 豁免 |
+| 路径 B `installation rejected: incompatible` | 依赖树里有与本机 dsh 不兼容的包 | 先按版本矩阵对齐版本线；仍是旧 0.1.x 传递依赖时按上游提示做 allow-version 豁免 |
 | import 阶段 `does not provide an export named ...` | 装了锁死 0.1.x 的停更包（API 断裂，豁免救不了） | 认准 `@deepseek-harness-tui/dsh-tui` scope |
-| 路径 A 自举被拦（`installation rejected`） | 自举内部也走 plugin-manager，0.1.x 传递依赖被拒 | 按启动器打印的命令跑 allow-version（对 `dsh-tui` profile），重跑 `dsh-tui` |
-| 路径 A `ADAPTER_UNAVAILABLE`（仅 `dsh-tui run`） | 自动化引擎验证基线不含 0.2.2-alpha/rc.x 新版 | 不影响交互式 TUI；无界面自动化改用 `dsh --profile headless` |
+| 路径 A 自举被拦（`installation rejected`） | 自举内部也走 plugin-manager，版本线不配对或有旧传递依赖 | 按启动器打印的命令跑 allow-version（对 `dsh-tui` profile），重跑 `dsh-tui` |
+| 路径 A `ADAPTER_UNAVAILABLE`（仅 `dsh-tui run`） | 旧版（0.20.x 时代）自动化引擎验证基线不含 alpha/rc 新版；新版本线以实际验证为准 | 不影响交互式 TUI；无界面自动化改用 `dsh --profile headless` |
 | Web 面板配好模型但 headless/tui 没用上 | profile 配置隔离，各 profile 的 patch 独立 | 每个 profile 单独写 Step 3 / Step 6 |
 | TUI 启动报 `entry did not activate` | 插件与本机 dsh 版本 API 不匹配 | 查插件 peerDeps 是否覆盖你的 dsh 版本，不覆盖就换包 |
 

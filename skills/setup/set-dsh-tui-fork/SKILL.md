@@ -34,9 +34,15 @@ fresh clone 自己的 fork 天然只有 `origin`，补一条 `upstream` 即可�
 git remote rename origin upstream && git remote rename fork origin
 ```
 
+## 跟哪条上游线（2026-12-29 核对）
+
+- 上游 `main` 已到 **0.22.1** → 验证基线 **DSH 0.4.0-rc.1**。
+- DSH Go 最新 2.3.3 的插件模板只声明 `engines.dsh <0.4.0-0`（`skills/dsh-go-plugin/template-package.json`），DSH Go 还没声明适配 0.4。**以 DSH Go 为主要宿主时，fork 跟到 `v0.21.4`**（验证基线 **DSH 0.3.0-rc.5**）。
+- 等 DSH Go 放开 0.4 再跟 `v0.22.1`；不要默认 merge `upstream/main`。
+
 ## 安装（新机器 / 首次）
 
-前提：git + Node ≥24 + pnpm 11 + 已装 dsh（版本线见 /set-dsh-tui）。公司内网不通 GitHub 时：在能访问的机器上 `npm pack` 出 tarball 拷贝过去，直接跳到安装步。
+前提：git + Node ≥24.22.3（DSH 0.3.0-rc.5 起 engines 为 `^24.22.3 || >=26.13.1`，0.4.0-rc.1 相同）+ pnpm 11（仓库 packageManager 固定 `pnpm@11.21.0`）+ 已装 dsh（版本线见 /set-dsh-tui）。公司内网不通 GitHub 时：在能访问的机器上 `npm pack` 出 tarball 拷贝过去，直接跳到安装步。
 
 ```bash
 git clone https://github.com/SHYXIN/dsh-TUI.git
@@ -52,7 +58,9 @@ npm i -g ./deepseek-harness-tui-dsh-tui-<版本>.tgz
 ## 更新（跟随上游）
 
 ```bash
-git fetch upstream && git checkout fork-main && git merge upstream/main   # 真实 merge（fork-main 携带自有 delta，不是 ff）
+git fetch upstream --tags && git checkout fork-main
+git merge v0.21.4          # DSH Go 兼容线；真实 merge（fork-main 携带自有 delta，不是 ff）
+# git merge upstream/main  # 最新 0.22.1 线（DSH 0.4.0-rc.1，等 DSH Go 放开 0.4 再用）
 CI=true pnpm install --frozen-lockfile && pnpm build && npm pack
 npm i -g ./<新 tarball>
 git push origin fork-main:main          # 发布到 GitHub
@@ -60,7 +68,7 @@ git branch -f main upstream/main        # 本地 main（review 基线）顺手�
 ```
 
 - `fork-main` 跟踪 `origin/main`（不是 upstream/main）——跟踪没对齐先补：`git branch fork-main --set-upstream-to=origin/main`
-- 跟随频率：官方发版或有需要的上游改动时即可，无需定期空跑
+- 跟随频率：官方发版或有需要的上游改动时再跟，无需定期空跑；跟之前先看目标宿主声明的 DSH 上限（DSH Go 2.3.3 只声明 <0.4.0-0，所以当前停在 `v0.21.4`）。
 
 ## 回滚（一条命令回官方）
 
@@ -109,7 +117,7 @@ cordis.patch.yml  cordis.yml  package.json
 3. `Copy-Item` 到已存在的目录会**套一层嵌套**（`Copy-Item guide $pkg\guide` → `$pkg\guide\guide`）。同步子目录用 `Copy-Item "$src\*" $dst -Recurse -Force`，或事后检查并删掉嵌套。
 4. **不要碰** profile 级 `~/.dsh/profiles/dsh-tui/cordis.patch.yml`（用户自定义：模型路由、插件 patch）——它和包内那份是同名不同文件。
 
-另一种路径（版本标记触发自举：`package.json` 加本地标记如 `0.20.2-fork.1` 让启动器重装 profile）属「不自造版本号」的唯一受控例外，需先确认版本闸对带后缀的版本号仍放行。
+另一种路径（版本标记触发自举：`package.json` 加本地标记如 `0.21.4-fork.1` 让启动器重装 profile）属「不自造版本号」的唯一受控例外，需先确认版本闸对带后缀的版本号仍放行。
 
 收工标准（三条全过才算完）：
 
@@ -118,7 +126,7 @@ dsh-tui doctor                      # 全绿，且 launcher ↔ profile 已对�
 dsh --profile dsh-tui --dump-config # exit 0，无 no dsh-tui row
 ```
 
-再加一条人工确认：**关掉全部旧窗口 → 在新窗口看行为**（如 stdin 修复后的外部编辑器输入、技能带图、设置里能看到新项）。「模块能被 import」不算验证——把这句话当验证通过，正是 2026-12-11 那次把整台机器 dsh 搞不可用的直接原因。
+再加一条人工确认：**关掉全部旧窗口 → 在新窗口看行为**（如 stdin 修复后的外部编辑器输入、技能带图、设置里能看到新项）。「模块能被 import」不算验证。
 
 ## 官方 skill 检查
 

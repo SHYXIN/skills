@@ -19,7 +19,7 @@ disable-model-invocation: true
 | Gitee | `@theshyxin/dsh-tui-gitee-panel` | 1.0.2 | Gitee API v5 | `GITEE_TOKEN` 用户级环境变量 |
 | CNB | `dsh-tui-cnb-panel` | 0.1.0 | cnb CLI（OpenAPI） | `CNB_TOKEN` 用户级环境变量 |
 
-> **为什么 gitlab/gitee 是 scope 包**：无 scope 的 `dsh-tui-gitlab-panel` / `dsh-tui-gitee-panel` 会被 npm 以品牌冒用（brand-impersonation）**静默拦截**——gitlab 名发布直接失败，gitee 名实测被拦后改 `@theshyxin` scope 才过。gh 的 `gh` 是缩写不算品牌，无 scope 可用。
+> gitlab/gitee 必须用 `@theshyxin` scope 的包（`@theshyxin/dsh-tui-gitlab-panel` / `@theshyxin/dsh-tui-gitee-panel`）：无 scope 的包名会被 npm 品牌冒用拦截。gh 的 `gh` 是缩写不算品牌，无 scope 可用。
 
 ## Step 1：通用安装（一条命令一个面板）
 
@@ -122,7 +122,7 @@ git tag vX.Y.Z && git push origin vX.Y.Z   # tag 必须等于 v+package.json 版
 
 ## 来源
 
-- 实测环境：Windows 11 / dsh 0.2.2-rc.5 / @deepseek-harness-tui/dsh-tui 0.20.2 / node 24.9.0 / 公司 GitLab 15.2.5
+- 实测环境（2026-11 面板实测时）：Windows 11 / dsh 0.2.2-rc.5 / @deepseek-harness-tui/dsh-tui 0.20.2 / node 24.9.0 / 公司 GitLab 15.2.5；当前目标版本线（2026-12-29）：dsh 0.3.0-rc.5 + dsh-tui 0.21.4，面板未在新线上重测
 - 各面板 DESIGN.md（骨架来源 dsh-tui-gh-panel，三面板复用其准入模型与交互语义）
 - DSH 本体与 TUI 安装：[`/set-dsh-tui`](../set-dsh-tui/SKILL.md)
 
