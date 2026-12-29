@@ -54,6 +54,37 @@ description: "DSH（DeepSeek Harness）模型路由层的配置与排障：写/�
 2. **模型名按网关实测，别发明**——随手填的名字网关上可能不存在，发消息报 404 或 `no configured model`。
 3. **模型名大小写按网关**——不同网关规则不同，各测各的（同一网关内也可能大小写混用）。
 
+## dsh-tui profile 的两条额外坑（2026-12-29 实测）
+
+- **TUI 自己的部署默认路由也是 `provider + model` 一对**：dsh-tui profile 里 `dsh-tui` 条目（`@deepseek-harness-tui/dsh-tui`）的 `config.provider` / `config.model` 决定 TUI 的部署默认路由（`/model` 持久化到 `~/.dsh-tui/model.json` 的选型会整份盖过它）。**只写 `provider` 不写 `model` 的半对会被忽略**（源码注释 issue #67）。所以改 TUI 默认模型时，除了上面模板的 `agent-default-model`，还要同时覆盖 `dsh-tui` 条目这一对：
+
+```yaml
+- id: dsh-tui
+  name: "@deepseek-harness-tui/dsh-tui"
+  config:
+    provider: <provider-name>
+    model: <model-id>
+```
+
+- **id 命中条目的 `config:` 是整段替换，不是深合并**：给 `dsh-tui` 条目只写 `provider` 后，`--dump-config` 里原有的 `fullscreen`、`terminalImages`、`effort`、`preset`、`workspace`、`sessionId`、`backend` 会全部消失。覆盖前先 `--dump-config` 看该条目当前的默认 `config`，把要保留的键一并抄进 patch（`!!js` 表达式原样保留），例如：
+
+```yaml
+- id: dsh-tui
+  name: "@deepseek-harness-tui/dsh-tui"
+  config:
+    provider: <provider-name>
+    model: <model-id>
+    fullscreen: true
+    terminalImages: true
+    effort: max
+    preset: !!js process.env.DSH_TUI_PRESET ?? undefined
+    workspace: !!js process.env.DSH_TUI_WORKSPACE_TARGET ?? undefined
+    sessionId: !!js process.env.DSH_TUI_RESUME_SESSION ?? undefined
+    backend: !!js process.env.DSH_TUI_BACKEND || undefined
+```
+
+（上面是 0.22.1 的默认值示例，升级后先 dump 再抄。）
+
 ## 症状速查表
 
 | 症状 | 根因 | 修法 |
@@ -65,6 +96,7 @@ description: "DSH（DeepSeek Harness）模型路由层的配置与排障：写/�
 | 改了 patch 但模型列表/行为没变 | 配置只在进程启动时加载 | 重启对应入口（见核心认知） |
 | 想从模型下拉移除内置官方路由 | `llm-deepseek` 常驻模型目录 | 用下节禁用 patch |
 | 新会话默认模型不对 | `agent-default-model` 缺失或写错 | 改 patch 默认路由后重启 |
+| TUI 默认模型还是旧的 / 没换上 | 只改了 `agent-default-model`，没覆盖 `dsh-tui` 条目的 `provider+model`（或只写了半对） | 按「dsh-tui profile 的两条额外坑」同时覆盖 `dsh-tui` 条目，别丢其余 config 键 |
 | 一个入口配好、别的入口没用上 | profile 配置隔离 | 每个 profile 单独写 patch |
 
 ## 禁用内置官方路由
@@ -90,7 +122,8 @@ description: "DSH（DeepSeek Harness）模型路由层的配置与排障：写/�
 dsh --profile <name> --dump-config | grep -A3 "agent-default-model"
 ```
 
-- `--dump-config` 打印合并后的配置树（profile patch + `--patch` overlay），默认路由与 `input` 声明应与预期一致。
+- `--dump-config` 打印合并后的配置树（profile patch + `--patch` overlay），默认路由与 `input` 声明应与预期一致；改 `dsh-tui` 条目后也要看它的 `config` 是否只剩你写的那几个键。
+- 验证前先确认 `DSH_HOME` 指向 `~/.dsh`：在 DeepexiWorks/DSH 会话里它常被宿主设成别的目录，会报 profile 不存在。DSH 0.4.x 要求 Node `^24.22.3 || >=26.13.1`，PATH 第一个 node 太旧时用合格 Node 直接跑 `...\npm\node_modules\@deepseek-ai\dsh\lib\bin.js --profile dsh-tui --dump-config`。
 - TUI 类 profile 没有 headless 模式：`dsh --profile dsh-tui "提示词"` 会挂起。配置验证用 `--dump-config`，对话验证进真终端。
 
 ## 官方 skill 检查
