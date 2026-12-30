@@ -54,6 +54,15 @@ description: "DSH（DeepSeek Harness）模型路由层的配置与排障：写/�
 2. **模型名按网关实测，别发明**——随手填的名字网关上可能不存在，发消息报 404 或 `no configured model`。
 3. **模型名大小写按网关**——不同网关规则不同，各测各的（同一网关内也可能大小写混用）。
 
+## 验证模型是否真的支持贴图
+
+`GET {baseURL}/models` 只够核对型号和大小写，**通常不返回输入模态**；图片能力要自己探：
+
+1. 用 patch 里 `apiKeyEnv` 对应的那把 key，给 `/chat/completions` 发一张可控图片：纯色图，或左右/上下双色图，问「图片是什么颜色」。颜色、形状各换几种多测几次，答案都对得上才算支持。
+2. `usage` 里的图片 token 计数（如 `image_tokens` 或明显增长的 `prompt_tokens`）可作旁证，但不能只看它，有的网关不计。
+3. **返回 200 不等于真看了图**：网关可能静默丢掉 `image_url`，模型照常答但颜色乱猜；本地工具记录的 `supportsImages` 之类元数据也会过期，只当线索。
+4. 确认支持后才声明：`llm-pi-ai` 用 `input: ["text","image"]`，`llm-deepseek` 用 `inputModalities: ["text","image"]`；不支持就只留文本，别声明图片。
+
 ## dsh-tui profile 的两条额外坑（2026-12-29 实测）
 
 - **TUI 自己的部署默认路由也是 `provider + model` 一对**：dsh-tui profile 里 `dsh-tui` 条目（`@deepseek-harness-tui/dsh-tui`）的 `config.provider` / `config.model` 决定 TUI 的部署默认路由（`/model` 持久化到 `~/.dsh-tui/model.json` 的选型会整份盖过它）。**只写 `provider` 不写 `model` 的半对会被忽略**（源码注释 issue #67）。所以改 TUI 默认模型时，除了上面模板的 `agent-default-model`，还要同时覆盖 `dsh-tui` 条目这一对：
@@ -92,6 +101,7 @@ description: "DSH（DeepSeek Harness）模型路由层的配置与排障：写/�
 | `llm-deepseek: no API key for provider route "deepseek-official"` | 路由落在内置官方路由，凭据库里没有对应 key | 会话内切到自定义模型；或修 patch 默认模型后新开会话；或往凭据服务存对应 key |
 | `MISSING_CREDENTIAL: llm-deepseek` | patch 没配自定义模型，回落内置官方路由 | 按上面模板写 patch |
 | 贴图报「当前模型不支持图片」/ `does not declare image input` | pi-ai 行模型缺 `input:`（或写成了另一行的 key） | 给该模型条目加 `input: ["text", "image"]` |
+| 带图请求返回 200，但回答与图片无关、颜色乱报 | 网关静默丢图，或该模型实际不支持图片 | 按「验证模型是否真的支持贴图」用多张图复核；不支持就别声明 image |
 | `no configured model "xxx"` | 旧会话残留配置改版前的路由 | 会话内重选模型，或 `/new` 开新会话 |
 | 改了 patch 但模型列表/行为没变 | 配置只在进程启动时加载 | 重启对应入口（见核心认知） |
 | 想从模型下拉移除内置官方路由 | `llm-deepseek` 常驻模型目录 | 用下节禁用 patch |
