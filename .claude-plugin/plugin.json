@@ -6,6 +6,7 @@
     "./skills/design/image-to-svg-flowchart",
     "./skills/design/opengame-gui",
     "./skills/design/tui-diagram",
+    "./skills/design/c4-diagram",
     "./skills/design/visualise",
     "./skills/design/webshot",
     "./skills/setup/bot-skill-sync",
