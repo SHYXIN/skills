@@ -127,6 +127,7 @@
     "./skills/design/freefall-usage",
     "./skills/setup/set-horizon",
     "./skills/setup/set-impeccable",
-    "./skills/setup/set-agent-reach"
+    "./skills/setup/set-agent-reach",
+    "./skills/devops/troubleshoot-t3code-relay-client"
   ]
 }
